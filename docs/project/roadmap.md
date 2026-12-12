@@ -15,19 +15,29 @@ user fields), relations, Frontly DB, custom variables and content library, trans
 | Version | Content |
 |---|---|
 | **0.1.0** (now) | what is listed above |
-| **0.2.0** | **Research phase**: inventory of every Frontly V1 feature from the editor code, the live editor and Frontly's documentation, published as a coverage page (supported / partial / gap / out of scope); cheap gaps closed on the way |
-| **0.3.0** | the fundamental gaps chosen from that inventory (likely: users and access, navigation, data filtered by the signed-in user, the remaining action steps) |
+| *(unreleased)* | **Phase 10, research** (done 2026-12-12): every Frontly V1 feature inventoried on the [coverage page](../reference/coverage.md); cheap gaps closed on the way |
+| **0.2.0** | **Phase 11** (scope chosen by Roberto 2026-12-12): (1) users and access: sign-up and login settings, user groups, page access by group, user fields, test users with their login link, data filtered by the signed-in user; (2) display conditions and record permissions, as shorthand and validator rules; (3) data relations and refreshing data source headers; (4) a custom blocks tool, for modals and detail views; (5) `scaffold_crud`: list, detail, form and navigation in one call, built on 2–4; (6) translations of the public texts |
+| **0.3.0** | the rest of the Phase 10 proposal, listed below under "Pending after 0.2.0" |
 | later | the tools registered below |
 | **1.0.0** | every feature supported and verified, or explicitly out of scope; an agent builds a complete app (sign-in, list/detail/form, public form) from one prompt and it passes the phone and desktop test |
+
+## Pending after 0.2.0 (from the Phase 10 proposal, ranked by need)
+
+| # | Gap | Effort | Risk |
+|---|---|---|---|
+| 7 | Custom variables and content library | low | low |
+| 8 | Navigation sections and custom links, default page, logo and favicon | low | low |
+| 9 | Read the app's error log (useful for tests) | low | none |
+| 10 | Frontly DB tables | medium | medium: beta, operation limits |
+| 11 | Steps that send things out (`EMAIL`, `WEBHOOK`, `OPEN_AI`), tested against a test target | low | low–medium: they really send |
+| – | Map, Chart2 grouping, Chatbot (did not work on the demo) | unknown | low |
 
 ## Registered for later (not scheduled)
 
 | Tool | Why |
 |---|---|
-| **Scaffolds** (`scaffold_crud`, `scaffold_quote_calculator`, `scaffold_dashboard`) | list + detail + form pages with navigation for a data source in one call |
-| **Data source settings, complete** (refresh headers, relations, display columns) | column types are done; the rest is still in the editor |
-| **Frontly DB tables** | apps that do not depend on a Google account; no `frontly_id` column surprises |
-| **Navigation and access** (page order, hidden pages, default page, login, user groups) | done today with raw `update_app_settings` |
+| **Scaffolds** (`scaffold_quote_calculator`, `scaffold_dashboard`) | `scaffold_crud` moved to 0.2.0 |
+| **Data source settings, complete** (display columns) | relations and header refresh moved to 0.2.0 |
 | **App lint** (`lint_app`) | whole-app audit: links to missing pages, unused data sources, blocks pointing at deleted sources, pages never tested on a phone |
 | **Theme from a website** | extract colors and fonts from a URL into a theme file (done by hand so far) |
 | **Catalog refresh** | detect a new editor bundle, regenerate the block catalog, show what changed |

@@ -105,12 +105,29 @@ Read-only research; writes only on the demo app (35173), with backup and dry run
    risk. Build nothing big before he chooses.
 
 Status (2026-12-12): steps 1–4 done (coverage page, gallery pages, catalog fix, `set_navigation`, templating
-reference, validator rules; see `docs/PROGRESS.md`). Step 5 is waiting for Roberto.
+reference, validator rules; see `docs/PROGRESS.md`). Step 5 done: Roberto chose the scope of Phase 11.
 
 Done when every row has a status and a source, the site builds (`mkdocs build --strict`), tests pass.
 
 ## Phase 11 — Close the fundamental gaps chosen by Roberto (→ v0.2.0)
-Defined at the end of Phase 10.
+Scope chosen by Roberto on 2026-12-12 (items 1–6 of the Phase 10 proposal; the rest stays in
+`docs/project/roadmap.md`, "Pending after 0.2.0"). Each item: research in the bundle and the V1 help center, tool
+(MCP + CLI) with `dry_run`, test, live example on the demo app 35173, coverage row updated, `docs/PROGRESS.md` entry.
+
+1. **Users and access**: sign-up and login settings, user groups, page access by group (`userGroupPermissions`),
+   custom user fields (`user_schema`), test users on the demo app with their login link, data filtered by the
+   signed-in user (`{{ user.x }}`). Verify in the browser as a signed-in test user. Test users use invented
+   names and `example.com` addresses.
+2. **Display conditions and record permissions**: shorthand and validator rules.
+3. **Data relations** (`data_relations`) and **refreshing data source headers**. The data source save replaces the
+   whole object: start from the current one, `dry_run` first.
+4. **Custom blocks tool** (create, edit, list), used by `MODAL` and detail views.
+5. **`scaffold_crud`**: list, detail and form pages plus navigation for one data source, in one call (uses 2–4).
+6. **Translations** of the public texts (first find the format in the editor).
+7. 🛑 Release v0.2.0: changelog, version bump, tag; ask Roberto before pushing.
+
+Done when each item has a tool, a test, a live example and a `supported` row on the coverage page; the site builds
+(`mkdocs build --strict`); tests pass.
 
 ## v1.0.0 criteria
 - Every row of the coverage page is supported-and-verified or explicitly out of scope.
