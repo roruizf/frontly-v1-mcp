@@ -713,3 +713,43 @@ def test_condition_validator_rules(env):
     page["blocks"][0]["showDelete"] = False
     _, warns = f.validate_page(page, 1)
     assert not any("anyone can" in w for w in warns)
+
+
+# ---------------------------------------------------------------- relations and refresh fields
+def test_set_relations_and_relation_column_rule(env):
+    f, srv, _ = env
+    srv.cfg["app"]["data_relations"] = []
+    with pytest.raises(FrontlyError):
+        f.set_relations(1, [{"parent": "Walls", "parent_column": "nope", "child": "Layers",
+                             "child_column": "wall_id"}], dry_run=True)
+    with pytest.raises(FrontlyError):
+        f.set_relations(1, [{"parent": "Walls", "child": "Walls", "child_column": "wall"}], dry_run=True)
+    dry = f.set_relations(1, [{"parent": "walls", "parent_column": "frontly_id", "child": 10,
+                               "child_column": "wall_id", "display_column": "wall"}], dry_run=True)
+    assert srv.count("POST", "/app_settings/") == 0
+    assert "wall_id__U" in dry["relation_columns"]["10"]
+    f.set_relations(1, [{"parent": "Walls", "parent_column": "frontly_id", "child": "Layers",
+                         "child_column": "wall_id", "display_column": "wall"}])
+    rel = srv.cfg["app"]["data_relations"][0]
+    assert (rel["sheet1"], rel["sheet2"], rel["column2"], rel["display_column"], rel["id"]) == \
+        (11, 10, "wall_id", "wall", 1)
+    assert f.list_relations(1)[0]["parent"] == "Walls"
+    page = {"id": 100, "name": "Home", "route": "home", "blocks": [
+        {"id": 1, "componentId": "Table", "spreadsheet": 10,
+         "columnData": {"order": ["name", "wall_id__U", "other__x"], "config": {}}}], "actions": []}
+    _, warns = f.validate_page(page, 1)
+    assert any("other__x need a data relation" in w for w in warns)
+    assert not any("wall_id__U" in w and "relation" in w for w in warns)
+
+
+def test_refresh_fields_dry_run_and_refresh(tmp_path, monkeypatch):
+    f, srv, rows = _env_with_rows(tmp_path, monkeypatch)
+    dry = f.refresh_fields(1, "Layers", dry_run=True)
+    assert dry["added"] == [] and dry["removed"] == []
+    srv.cfg["spreadsheets"][0]["headers"] = ["frontly_id", "name"]  # stored headers are stale
+    dry = f.refresh_fields(1, 10, dry_run=True)
+    assert dry["added"] == ["thickness", "wall_id"]
+    r = f.refresh_fields(1, 10, disable_new_fields=True)
+    body = [c for c in srv.calls if c[1] == "/google_sheets/"][-1][2]
+    assert body["refresh_object"] == {"auto_detect_types": False, "disable_new_fields": True}
+    assert r["refreshed"] == "Layers"

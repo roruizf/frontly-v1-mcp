@@ -508,6 +508,32 @@ def set_signup_settings(authentication: dict | None = None, default_group: str |
                                     login_action=login_action, signup_action=signup_action, dry_run=dry_run)
 
 
+# ------------------------------------------------------------------ relations and fields
+@mcp.tool()
+def list_relations(app_id: int | None = None) -> list[dict]:
+    """Data relations (parent -> child data sources) and the relation columns each adds to the child
+    (`<child column>__<parent column>`, usable in tables, cards and {{ record.x }})."""
+    return fc().list_relations(_app(app_id))
+
+
+@mcp.tool()
+def set_relations(relations: list[dict], app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Define ALL data relations: [{"parent": "Projects", "parent_column": "Code", "child": "Tasks",
+    "child_column": "Project", "display_column": "Project"}] (data sources by id or title). A child row belongs to the
+    parent row whose parent_column equals its child_column. Left-out relations are removed. dry_run=True by default."""
+    return fc().set_relations(_app(app_id), relations, dry_run=dry_run)
+
+
+@mcp.tool()
+def refresh_fields(data_source: str, auto_detect_types: bool = False, disable_new_fields: bool = False,
+                   app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Re-read a data source's headers after its Google Sheet changed (the editor's "Refresh Fields"). The dry run
+    compares live and stored headers. auto_detect_types=True overwrites column types already set."""
+    ref = int(data_source) if str(data_source).isdigit() else data_source
+    return fc().refresh_fields(_app(app_id), ref, auto_detect_types=auto_detect_types,
+                               disable_new_fields=disable_new_fields, dry_run=dry_run)
+
+
 def main() -> None:
     mcp.run()
 

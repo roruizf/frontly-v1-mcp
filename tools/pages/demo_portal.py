@@ -54,7 +54,8 @@ LAYOUTS = {
                  stat("Hours planned", TASKS, "Sum", "Hours")], "label": "KPIs"},
         {"componentId": "Table", "label": "Tasks", "spreadsheet": TASKS, "showSearch": True, "showCreate": False,
          "resultsPerPage": 20, "onRecordClick": "default", "permissions": {"edit": False, "delete": False},
-         "columns": ["Task", "Project", "Owner", "Status", "Due", "Hours"]},
+         "columns": ["Task", "Project", {"key": "Project__Client", "label": "Client"}, "Owner", "Status", "Due",
+                     "Hours"]},
     ],
     "request": [
         {"componentId": "RichText", "content": "<h1>Request a project</h1><p>Tell us what you need. We reply "

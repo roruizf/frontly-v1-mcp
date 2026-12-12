@@ -26,14 +26,14 @@ Built in Phase 10 (2026-12-12) from three sources:
 |---|---|---|---|---|---|
 | App settings and navigation | 16 | 4 | 6 | 5 | 1 |
 | Users and access | 12 | 9 | 1 | 2 | 0 |
-| Data sources | 14 | 5 | 3 | 4 | 2 |
+| Data sources | 14 | 7 | 3 | 2 | 2 |
 | Blocks (34 types in 31 rows) | 31 | 24 | 4 | 3 | 0 |
 | Action steps | 25 | 14 | 11 | 0 | 0 |
 | Templating and logic | 10 | 8 | 1 | 1 | 0 |
 | Integrations | 7 | 0 | 3 | 1 | 3 |
 | Styling and mobile | 5 | 3 | 2 | 0 | 0 |
 | Publishing | 5 | 3 | 1 | 0 | 1 |
-| **Total** | **125** | **70** | **32** | **16** | **7** |
+| **Total** | **125** | **72** | **32** | **14** | **7** |
 
 Plan limits are described at the end.
 
@@ -90,8 +90,8 @@ The editor's Settings page has 15 sections (bundle: option list with `general`, 
 | Rows: list, get, create, update, delete | `/google_sheets/` | [Data](../guide/data.md) | row tools | yes | supported |
 | Quote sheets (write inputs, read results) | `UPDATE_AND_RETREIVE` | [Quote calculator](../examples/quote-calculator.md) | `quote` | yes | supported |
 | Data-source hidden filters (`hidden_filters`) | help A/7971258 | here | `set_data_source_options` (raw) | – | partial |
-| Relations (`app.data_relations`, `{{ record.child__parent }}`) | bundle `dd`; help A/8022597 | shorthand reads them | – | – | gap |
-| Refresh headers after the sheet changes | help A/9948879 | here | – | – | gap |
+| Relations (`app.data_relations`, `{{ record.child__parent }}`) | bundle `V2r`, `dd`; help A/8022597 | [Data](../guide/data.md#relations-between-data-sources) | `set_relations`, `list_relations`; `columns` shorthand; validator | yes: Tasks → Projects, `Project__Client` on the public Tasks page | supported |
+| Refresh headers after the sheet changes | bundle "Refresh Fields" (`GET_ALL` + `refresh_object`); help A/9948879 | [Data](../guide/data.md#when-the-sheets-columns-change) | `refresh_fields` | yes: column added, added switched off, removed; types kept | supported |
 | Frontly DB tables | `/add_frontly_db/`, `/copy_sheet_to_frontly_db/`; help A/10459666 (beta) | endpoint names | – | – | gap |
 | Supabase tables | `/import_supabase_table/`; help A/9204531 | endpoint names | – | – | partial (can be read once connected in the editor) |
 | Airtable | `/airtable/*`; help A/9868906 (beta, no relations) | endpoint names | – | – | out of scope |

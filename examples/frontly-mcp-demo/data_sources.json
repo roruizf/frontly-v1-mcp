@@ -36,6 +36,11 @@
      ],
      "type": "text"
     },
+    "Priority": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
     "Project": {
      "active": true,
      "componentId": "Select",
@@ -92,7 +97,8 @@
    "Owner",
    "Status",
    "Due",
-   "Hours"
+   "Hours",
+   "Priority"
   ],
   "hidden_filters": [],
   "id": 114985,

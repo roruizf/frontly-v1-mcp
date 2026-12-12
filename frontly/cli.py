@@ -6,6 +6,8 @@ JSON arguments (block, changes) accept inline JSON or @file.json.
 from __future__ import annotations
 
 import argparse
+
+import httpx
 import json
 import os
 import sys
@@ -154,6 +156,15 @@ def build_parser() -> argparse.ArgumentParser:
         lambda sp: sp.add_argument("--default-group"),
         lambda sp: sp.add_argument("--login-action", help="JSON list of steps"),
         lambda sp: sp.add_argument("--signup-action", help="JSON list of steps"), yes)
+    # relations and fields
+    cmd("relations", "data relations and the relation columns they add")
+    cmd("relations-set", "define ALL data relations: JSON [{parent, parent_column, child, child_column, "
+        "display_column}] or @file", lambda sp: sp.add_argument("relations"), yes)
+    cmd("fields-refresh", "re-read a data source's headers after the sheet changed",
+        lambda sp: sp.add_argument("data_source", help="id or title"),
+        lambda sp: sp.add_argument("--auto-detect-types", action="store_true",
+                                   help="overwrite column types (off: keep them)"),
+        lambda sp: sp.add_argument("--disable-new-fields", action="store_true"), yes)
     # apps as code
     base = lambda sp: sp.add_argument("--dir", default="apps", help="base folder (default: apps/)")  # noqa: E731
     cmd("pull", "write the app's pages, settings and data sources as JSON files", base)
@@ -329,6 +340,14 @@ def main(argv=None) -> int:
                                       login_action=load_json(a.login_action) if a.login_action else None,
                                       signup_action=load_json(a.signup_action) if a.signup_action else None,
                                       dry_run=dry))
+        elif c == "relations":
+            out(f.list_relations(app))
+        elif c == "relations-set":
+            out(f.set_relations(app, load_json(a.relations), dry_run=dry))
+        elif c == "fields-refresh":
+            ref = int(a.data_source) if a.data_source.isdigit() else a.data_source
+            out(f.refresh_fields(app, ref, auto_detect_types=a.auto_detect_types,
+                                 disable_new_fields=a.disable_new_fields, dry_run=dry))
         elif c in ("pull", "diff", "push"):
             from . import appcode
             if c == "pull":
@@ -338,7 +357,7 @@ def main(argv=None) -> int:
             else:
                 pages = [x.strip() for x in a.pages.split(",")] if a.pages else None
                 out(appcode.push(f, app, a.dir, pages=pages, dry_run=dry))
-    except (FrontlyError, ValueError, RuntimeError, FileNotFoundError) as e:
+    except (FrontlyError, ValueError, RuntimeError, FileNotFoundError, httpx.HTTPError) as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
     return 0

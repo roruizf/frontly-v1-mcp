@@ -208,6 +208,13 @@ def validate_page(page: dict, config: dict | None = None) -> tuple[list[str], li
                     if isinstance(b.get(key), str) and b[key]:
                         used.add(b[key])
                 missing = sorted(u for u in used if u not in headers and "__" not in u)
+                rel_prefixes = {r.get("relationId") or r.get("column2")
+                                for r in (config.get("app") or {}).get("data_relations") or []
+                                if r.get("sheet2") == b["spreadsheet"]}
+                bad_rel = sorted(u for u in used if "__" in u and u.split("__", 1)[0] not in rel_prefixes)
+                if bad_rel:
+                    warns.append(f"{tag}: relation columns {', '.join(bad_rel[:5])} need a data relation with "
+                                 f"'{src.get('title')}' as child (set_relations)")
                 cd = b.get("columnData") or {}
                 listed_all = set(cd.get("order") or []) >= {h for h in headers if h not in ("frontly_id", "frontly_data")}
                 if comp in ("Table", "DataGrid") and cd.get("order") and not listed_all and not any(

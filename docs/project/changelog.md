@@ -12,6 +12,10 @@
   shorthands; conditions as text (`"{{ user.Team }} == Design"`), lists or `{"any": [...]}`. Validator: unknown
   operators, AND/OR mixed, `date_in_range` without `start|end`, fixed-text comparisons, `{{ record.x }}` in record
   permissions (empty there), list blocks on public pages that let anyone edit or delete records.
+- **[Relations](../guide/data.md#relations-between-data-sources)** (`set_relations`, `list_relations`) and
+  **[refreshing fields](../guide/data.md#when-the-sheets-columns-change)** after the sheet changes
+  (`refresh_fields`, types kept unless `auto_detect_types`). Validator: `x__y` columns without a relation.
+- The CLI prints network errors (timeouts) as one line instead of a traceback.
 - Demo app: the public *Projects* and *Tasks* tables and the gallery Timeline let signed-out visitors edit and
   delete records (Frontly's default); their detail views are now read-only.
 - Validator: `userGroups` that are not groups of the app; `userGroupPermissions` (the editor's field name) saved

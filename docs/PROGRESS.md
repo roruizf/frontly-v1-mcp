@@ -108,3 +108,24 @@ detail view `v5n`, list block permission props), help A/8328474, A/7974066, A/85
   no design note; Omar with Team = Design (`/admin_edit_user/ {id, Team}`) got the note and editable fields; Team
   set back to Development.
 - Shorthand `show_if` / `run_if` / `permissions` and validator rules; tests: 45 pass.
+
+## 2026-12-12 — Phase 11.3: data relations and refreshing fields
+
+Sources: editor bundle (Settings › Data Relations `V2r`, relation columns `dd` / `Agn`, data source page "Refresh
+Fields" `y0r`, `GET_ALL` call), help A/8022597, A/9948879.
+
+- `POST /app_settings/ {data_relations: [{id: 1, sheet1: Projects, column1: "Code", sheet2: Tasks, column2:
+  "Project", display_column: "Project", relationId: ""}]}` → `{}`.
+- Public *Tasks* page with the column `Project__Client` (`tools/pages/demo_portal.py`): `check_page` signed out shows
+  the clients (Bluebird Bakery, Cedar Dental...) on desktop and phone (the first phone run caught the page still
+  loading; a second run passed).
+- Demo sheet, Tasks tab (Google Sheets connector): header `Priority` added (two values), then `Reviewer` added and
+  later cleared.
+- **Found:** a plain `GET_ALL` (`list_rows`) already updates the stored `headers` (Reviewer appeared without a
+  refresh, with no field settings). `GET_ALL` + `refresh_object {auto_detect_types: false, disable_new_fields:
+  false}` gave Priority `{type: text, componentId: Input, active: true}`; with `disable_new_fields: true` Reviewer got
+  `active: false`; after clearing the header the refresh dropped Reviewer. Owner kept its Select options
+  (`types_changed: []`).
+- One `/config/` read timed out (60 s) before a refresh; nothing was written; the retry worked. The CLI now reports
+  network errors in one line.
+- Tests: 47 pass.

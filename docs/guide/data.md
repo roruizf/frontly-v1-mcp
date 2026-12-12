@@ -42,6 +42,41 @@ filters and the row tools use them.
 Values typed into a `GOOGLE` step are entered as if typed in the sheet: a phone number such as `+56 9…` becomes a
 formula error. Prefix it with an apostrophe (`"'{{ form.phone }}"`) to store it as text.
 
+## When the sheet's columns change
+
+Add, rename or remove columns in the Google Sheet, then:
+
+```text
+refresh_fields("Tasks")                 # dry run: stored headers vs the sheet's
+refresh_fields("Tasks", dry_run=False)  # the editor's "Refresh Fields"
+```
+
+Verified on the demo app: any read of the data source (a live page loading a table, the dry run) already makes
+Frontly store the new headers; the refresh also gives new columns their field settings (text, `Input`) and drops
+removed ones. `disable_new_fields=True` adds new columns switched off, so they do not appear in blocks until you
+enable them. `auto_detect_types=True` (the editor's default) **overwrites** the column types you set with
+`set_column_types`; the tool leaves it off.
+
+## Relations between data sources
+
+A relation links a **child** data source to a **parent**: a child row belongs to the parent row whose
+`parent_column` equals the child's `child_column`.
+
+```text
+set_relations([{"parent": "Projects", "parent_column": "Code",
+                "child": "Tasks", "child_column": "Project", "display_column": "Project"}])
+```
+
+The child then has **relation columns** `<child column>__<parent column>`: on the demo's public *Tasks* page the
+table shows the client of each task's project with `{"key": "Project__Client", "label": "Client"}` (verified on
+desktop and phone). The editor also offers them in cards and as `{{ record.Project__Client }}` (not checked live).
+`display_column` is the parent column shown in forms instead of the raw value.
+
+`set_relations` takes the **whole list** (left-out relations are removed; `list_relations` shows the current ones
+and their columns). The validator warns when a block uses `x__y` columns without a matching relation. On the demo
+both data sources are public; whether a public page can show relation columns from a private parent was not
+checked.
+
 ## Quote calculators
 
 The `QuoteCalculator` block turns a sheet into a calculator. Its **inputs** are cells (`C16`, `C18`…) and its

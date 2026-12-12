@@ -59,6 +59,9 @@ usage: frontly [-h] [--app APP] command ...
 | [`page-access`](#page-access) | limit a page to user groups (no --groups = every signed-in user) |
 | [`user-fields`](#user-fields) | define ALL custom user fields: JSON [{name, type, options, ...}] or @file |
 | [`signup`](#signup) | login and sign-up settings |
+| [`relations`](#relations) | data relations and the relation columns they add |
+| [`relations-set`](#relations-set) | define ALL data relations: JSON [{parent, parent_column, child, child_column, display_column}] or @file |
+| [`fields-refresh`](#fields-refresh) | re-read a data source's headers after the sheet changed |
 | [`pull`](#pull) | write the app's pages, settings and data sources as JSON files |
 | [`diff`](#diff) | compare the local files with the live app |
 | [`push`](#push) | save changed pages from the local files (validated, backed up) |
@@ -728,6 +731,44 @@ frontly signup [-h] [--auth AUTH] [--default-group DEFAULT_GROUP]
 | `--default-group` |  |  |
 | `--login-action` | JSON list of steps |  |
 | `--signup-action` | JSON list of steps |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## relations
+
+data relations and the relation columns they add
+
+```text
+frontly relations [-h]
+```
+
+## relations-set
+
+define ALL data relations: JSON [{parent, parent_column, child, child_column, display_column}] or @file
+
+```text
+frontly relations-set [-h] [--yes] relations
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `relations` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## fields-refresh
+
+re-read a data source's headers after the sheet changed
+
+```text
+frontly fields-refresh [-h] [--auto-detect-types]
+                              [--disable-new-fields] [--yes]
+                              data_source
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `data_source` | id or title |  |
+| `--auto-detect-types` | overwrite column types (off: keep them) |  |
+| `--disable-new-fields` |  |  |
 | `--yes` | really write (otherwise dry run) |  |
 
 ## pull

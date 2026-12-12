@@ -134,6 +134,34 @@
      "Project": {
       "active": true
      },
+     "Project__Budget": {
+      "active": false
+     },
+     "Project__Client": {
+      "active": true,
+      "label": "Client"
+     },
+     "Project__Code": {
+      "active": false
+     },
+     "Project__Due": {
+      "active": false
+     },
+     "Project__Progress": {
+      "active": false
+     },
+     "Project__Project": {
+      "active": false
+     },
+     "Project__Start": {
+      "active": false
+     },
+     "Project__Status": {
+      "active": false
+     },
+     "Project__frontly_id": {
+      "active": false
+     },
      "Status": {
       "active": true
      },
@@ -144,6 +172,7 @@
     "order": [
      "Task",
      "Project",
+     "Project__Client",
      "Owner",
      "Status",
      "Due",
