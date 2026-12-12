@@ -11,11 +11,16 @@ Shorthand keys accepted on any block (removed after expansion):
   fields (``[{"key", "fontStyle", "label"}]``) and ``Kanban`` ``columns`` are the board columns
   (``[{"label", "value"}]``); those are stored as they are.
 - ``filters`` -> ``hiddenFilters``: ``{"construction_id": "1"}`` or a list of ``{"key", "value", ...}``.
+- ``show_if`` -> ``displayConditions`` (blocks, pages) or ``conditions`` (``fields`` / ``columns`` items, Menu
+  items); ``run_if`` -> ``conditions`` on action steps; ``permissions`` -> ``showCreate`` / ``showEdit`` /
+  ``showDelete`` + ``createConditions`` / ... (see ``frontly.conditions``).
 """
 from __future__ import annotations
 
 import copy
 from typing import Any
+
+from .conditions import conditions, expand_permissions
 
 FIELD_KEY = {"columns": "columnData", "fields": "fieldData"}
 
@@ -63,6 +68,8 @@ def _expand_fields(items: list, ds_keys: list[str], existing: dict | None) -> di
         else:
             raise ValueError(f"invalid column/field item: {it!r}")
         order.append(key)
+        if "show_if" in extra:
+            extra["conditions"] = conditions(extra.pop("show_if"))
         old = ((existing or {}).get("config") or {}).get(key, {})
         conf[key] = {**old, **extra, "active": True}
     for key in ds_keys:
@@ -102,12 +109,26 @@ def expand_block(block: dict, config: dict | None) -> dict:
             b[full] = _expand_fields(items, ds_keys, b.get(full))
     if "filters" in b:
         b["hiddenFilters"] = _expand_filters(b.pop("filters"))
+    if "show_if" in b:
+        b["displayConditions"] = conditions(b.pop("show_if"))
+    if "permissions" in b:
+        expand_permissions(b, b.pop("permissions"))
+    if b.get("componentId") == "Menu":
+        for it in b.get("items") or []:
+            if isinstance(it, dict) and "show_if" in it:
+                it["conditions"] = conditions(it.pop("show_if"))
     return b
 
 
 def expand_page(page: dict, config: dict | None) -> dict:
     p = copy.deepcopy(page)
     p["blocks"] = [expand_block(b, config) for b in p.get("blocks", []) or []]
+    if "show_if" in p:
+        p["displayConditions"] = conditions(p.pop("show_if"))
+    for a in p.get("actions") or []:
+        for st in (a.get("steps") or []) if isinstance(a, dict) else []:
+            if isinstance(st, dict) and "run_if" in st:
+                st["conditions"] = conditions(st.pop("run_if"))
     return p
 
 

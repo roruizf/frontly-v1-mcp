@@ -5,7 +5,9 @@ App 35173 (frontly-mcp-demo.frontly.ai), on top of tools/pages/demo_portal.py:
 - custom user field ``Team`` (Select: Design, Development);
 - user groups ``Team`` (default page my-tasks) and ``Managers`` (default page team-overview);
 - page ``my-tasks`` (groups Team + Managers): the signed-in user's tasks, filtered by ``{{ user.first_name }}``
-  against the Tasks ``Owner`` column, and a greeting with ``{{ user.Team }}``;
+  against the Tasks ``Owner`` column, and a greeting with ``{{ user.Team }}``; a note shown only to the Design
+  team (``show_if``); only the Design team can edit records, nobody can delete them (``permissions``; these conditions see the user,
+  not the record);
 - page ``team-overview`` (group Managers): every task;
 - login page header "Sign in to the Northwind portal"; new sign-ups go to the Team group;
 - test users: Omar Test (Team; owner of the task "Access review"), used by check_page --as-user; Sofia Demo and
@@ -36,9 +38,12 @@ PAGES = {
     "my-tasks": ("My tasks", ["Team", "Managers"], [
         {"componentId": "RichText", "content": "<h1>My tasks</h1><p>Hello {{ user.first_name }} "
          "({{ user.Team || no team }}): these are the tasks assigned to you.</p>"},
+        {"componentId": "RichText", "content": "<p><strong>Design team:</strong> check the style guide before "
+         "you start a task.</p>", "show_if": "{{ user.Team }} == Design"},
         {"componentId": "Table", "label": "Assigned to me", "spreadsheet": TASKS, "showSearch": False,
-         "showCreate": False, "resultsPerPage": 10, "onRecordClick": "none", "columns": TASK_COLUMNS,
-         "filters": {"Owner": "{{ user.first_name }}"}},
+         "showCreate": False, "resultsPerPage": 10, "onRecordClick": "default", "columns": TASK_COLUMNS,
+         "filters": {"Owner": "{{ user.first_name }}"},
+         "permissions": {"edit": "{{ user.Team }} == Design", "delete": False}},
     ]),
     "team-overview": ("Team overview", ["Managers"], [
         {"componentId": "RichText", "content": "<h1>Team overview</h1><p>Every task and who owns it "

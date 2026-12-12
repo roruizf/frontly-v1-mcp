@@ -12,6 +12,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from .conditions import check_block as check_block_conditions
+from .conditions import check_conditions, open_permissions
+
 CATALOG = Path(__file__).resolve().parent.parent / "docs" / "blocks" / "catalog.json"
 
 # Properties the editor sets on almost any block even if they are not in its panel.
@@ -22,6 +25,7 @@ COMMON_PROPS = {
     "borderRadius", "padding", "minHeight", "width", "height", "hideHeader", "labelColor", "fontColor",
     "visibleFiltersTheme", "showRecordCount", "isCustomBlock", "customBlock", "reusableBlockId",
     "fillRemainingSpace", "margin", "parentComponentId", "removeFromLayout", "content", "userGroups",
+    "showEdit", "showDelete",
 }
 # Components found in real pages even though they are not in the panel registry.
 EXTRA_COMPONENTS = {"DataGrid", "MultiForm", "CustomBlock", "Menu", "Layout"}
@@ -137,11 +141,19 @@ def validate_page(page: dict, config: dict | None = None) -> tuple[list[str], li
                 warns.append(f"{tag}: userGroups {missing} are not user groups of the app (ignored at runtime)")
 
     check_groups("page", page)
+    check_conditions("page displayConditions", page.get("displayConditions"), errs, warns)
 
     for b in blocks:
         bid, comp = b.get("id"), b.get("componentId")
         tag = f"block {bid} ({comp})"
         check_groups(tag, b)
+        check_block_conditions(tag, b, errs, warns)
+        opened = open_permissions(b)
+        if opened and sources and not page.get("requireLogin") and b.get("spreadsheet") in sources \
+                and sources[b["spreadsheet"]].get("allow_public_access"):
+            warns.append(f"{tag}: on this public page anyone can {' and '.join(opened)} records in the detail view "
+                         "(showEdit / showDelete default to true): set permissions={'edit': False, 'delete': False} "
+                         "or conditions")
         ds_ref = b.get("spreadsheet")
         if (sources and not page.get("requireLogin") and ds_ref in sources
                 and not sources[ds_ref].get("allow_public_access")
@@ -242,6 +254,7 @@ def validate_page(page: dict, config: dict | None = None) -> tuple[list[str], li
                     warns.append(f"{tag}: blockId={s['blockId']} is not a custom block of the app")
             if t == "FORM_VALUES" and not s.get("clear") and not s.get("blocks"):
                 warns.append(f"{tag}: FORM_VALUES needs blocks=[ids of the Form or input blocks] to set values")
+            check_conditions(f"{tag} run conditions", s.get("conditions"), errs, warns)
             if INCREMENT_PIPE_RE.search(json.dumps(s)):
                 warns.append(f"{tag}: '| increment' is not Frontly syntax; write {{{{ localState.n.increment.1 }}}}")
     return errs, warns

@@ -163,6 +163,8 @@
    "resultsPerPage": 20,
    "rowSpan": 1,
    "showCreate": false,
+   "showDelete": false,
+   "showEdit": false,
    "showSearch": true,
    "spreadsheet": 114985
   },

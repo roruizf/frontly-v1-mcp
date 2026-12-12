@@ -38,6 +38,7 @@ LAYOUTS = {
                  stat("Budget in progress (USD)", PROJECTS, "Sum", "Budget", Status="In progress")], "label": "KPIs"},
         {"row": [{"componentId": "Table", "label": "All projects", "spreadsheet": PROJECTS, "columnSpan": 3,
                   "showSearch": True, "showCreate": False, "resultsPerPage": 10, "onRecordClick": "default",
+                  "permissions": {"edit": False, "delete": False},  # public page: read-only detail view
                   "columns": [{"key": "Code", "label": "Code"}, {"key": "Project", "label": "Project"},
                               {"key": "Client", "label": "Client"}, {"key": "Status", "label": "Status"},
                               {"key": "Due", "label": "Due"}, {"key": "Progress", "label": "Progress (%)"}]},
@@ -52,7 +53,7 @@ LAYOUTS = {
                  Status="In progress"), stat("Blocked", TASKS, "Count", Status="Blocked"),
                  stat("Hours planned", TASKS, "Sum", "Hours")], "label": "KPIs"},
         {"componentId": "Table", "label": "Tasks", "spreadsheet": TASKS, "showSearch": True, "showCreate": False,
-         "resultsPerPage": 20, "onRecordClick": "default",
+         "resultsPerPage": 20, "onRecordClick": "default", "permissions": {"edit": False, "delete": False},
          "columns": ["Task", "Project", "Owner", "Status", "Due", "Hours"]},
     ],
     "request": [

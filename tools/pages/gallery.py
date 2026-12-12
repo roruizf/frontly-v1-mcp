@@ -103,7 +103,8 @@ def layouts(modal_block_id):
              "weekStart": "monday", "isPreventPastEvents": False},
             {"row": [
                 {"componentId": "Timeline", "label": "Timeline", "spreadsheet": PROJECTS, "leftContent": "Start",
-                 "rightContent": "Project", "sortingColumn": "Start", "sortingDirection": "asc"},
+                 "rightContent": "Project", "sortingColumn": "Start", "sortingDirection": "asc",
+                 "permissions": {"edit": False, "delete": False}},
                 {"componentId": "InfoList", "label": "InfoList (project 2)", "spreadsheet": PROJECTS, "rowId": "2",
                  "fields": ["Code", "Project", "Client", "Status", "Budget"]},
             ], "label": "Timeline and detail"},

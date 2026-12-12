@@ -648,3 +648,68 @@ def test_user_session_url_logs_in_with_test_password(tmp_path, monkeypatch):
         f.user_session_url(1, 1)  # not the owner
     monkeypatch.delenv("FRONTLY_TEST_USER_PASSWORD")
     assert "magic=secret" in f.user_session_url(1, new["id"])  # falls back to the login link
+
+
+# ---------------------------------------------------------------- display conditions and record permissions
+def test_condition_shorthand_forms():
+    from frontly.conditions import ConditionError, conditions
+    assert conditions("{{ user.Team }} == Design") == [
+        {"id": 1, "value1": "{{ user.Team }}", "operator": "equals", "value2": "Design", "conditionType": "and"}]
+    c = conditions({"any": [["{{ params.id }}", "exists"], "{{ record.Status }} not in Done,Blocked",
+                            {"left": "{{ user.Team }}", "op": "!=", "right": "Sales"}]})
+    assert [(x["operator"], x["conditionType"]) for x in c] == [
+        ("exists", "or"), ("not_in", "or"), ("does_not_equal", "or")]
+    assert c[0]["value2"] == "" and c[1]["value2"] == "Done,Blocked"
+    assert conditions(["{{ record.Due }}", "date in range", "2026-01-01|2026-12-31"])[0]["operator"] == \
+        "date_in_range"
+    assert conditions("{{ record.Hours }} > 3")[0]["operator"] == "greater_than"
+    assert conditions("{{ record.a == b }} contains x")[0]["value1"] == "{{ record.a == b }}"
+    with pytest.raises(ConditionError):
+        conditions(["{{ a }}", "resembles", "b"])
+    assert conditions(None) == []
+
+
+def test_conditions_expand_on_blocks_fields_pages_steps():
+    from frontly.shorthand import expand_page
+    page = {"id": 1, "name": "x", "route": "x", "show_if": "{{ user.Team }} == Design", "blocks": [
+        {"id": 1, "componentId": "Table", "spreadsheet": 10, "show_if": ["{{ params.view }}", "exists"],
+         "permissions": {"create": False, "edit": "{{ user.Team }} == Design", "delete": False},
+         "columns": [{"key": "name", "show_if": "{{ user.Team }} != Sales"}]},
+        {"id": 2, "componentId": "Menu", "items": [{"label": "a", "show_if": "{{ user.id }} exists"}]}],
+        "actions": [{"id": 1, "steps": [{"id": 1, "type": "NOTIFICATION", "run_if": "{{ form.ok }} is true"}]}]}
+    p = expand_page(page, None)
+    t, menu = p["blocks"]
+    assert p["displayConditions"][0]["value2"] == "Design" and "show_if" not in p
+    assert t["displayConditions"][0]["operator"] == "exists"
+    assert t["showCreate"] is False and t["showDelete"] is False and t["showEdit"] is True
+    assert t["editConditions"][0]["value1"] == "{{ user.Team }}" and "permissions" not in t
+    assert t["columnData"]["config"]["name"]["conditions"][0]["operator"] == "does_not_equal"
+    assert menu["items"][0]["conditions"][0]["operator"] == "exists"
+    assert p["actions"][0]["steps"][0]["conditions"][0]["operator"] == "is_true"
+
+
+def test_condition_validator_rules(env):
+    f, srv, _ = env
+    srv.cfg["spreadsheets"][0]["allow_public_access"] = True
+    page = {"id": 100, "name": "Home", "route": "home", "newLayoutSystem": True, "blocks": [
+        {"id": 1, "componentId": "Table", "spreadsheet": 10, "recordClickAction": "default",
+         "displayConditions": [{"value1": "{{ user.a }}", "operator": "equals", "value2": "x",
+                                "conditionType": "or"},
+                               {"value1": "{{ user.b }}", "operator": "resembles", "value2": "y",
+                                "conditionType": "and"}],
+         "editConditions": [{"value1": "{{ record.Status }}", "operator": "does_not_equal", "value2": "Done"}]},
+        {"id": 2, "componentId": "Text", "text": "t",
+         "displayConditions": [{"value1": "{{ record.Due }}", "operator": "date_in_range", "value2": "2026"},
+                               {"value1": "a", "operator": "equals", "value2": "b"}]}],
+        "actions": [{"id": 1, "steps": [{"id": 1, "type": "NOTIFICATION",
+                                         "conditions": [{"value1": "{{ x }}", "operator": "greater_than",
+                                                         "value2": "many"}]}]}]}
+    errs, warns = f.validate_page(page, 1)
+    text = " ".join(errs + warns)
+    assert "unknown operator 'resembles'" in text and "whole list as OR" in text
+    assert "without the record" in text and "needs value2 'start|end'" in text
+    assert "two fixed texts" in text and "is not a number" in text
+    assert "anyone can delete records" in text  # edit has conditions, delete is left open
+    page["blocks"][0]["showDelete"] = False
+    _, warns = f.validate_page(page, 1)
+    assert not any("anyone can" in w for w in warns)

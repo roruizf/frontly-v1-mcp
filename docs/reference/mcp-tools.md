@@ -124,7 +124,10 @@ Create an empty page and return its JSON (with id).
 Save the WHOLE page. dry_run=True by default (validate only; returns warnings and a block diff).
     Call again with dry_run=False to write. Backs up before saving.
     Shorthands on blocks (expanded before saving): `columns` (Table: listed columns only, every other column
-    incl. relation columns hidden), `fields` (Form/InfoList), `filters` ({"field": "value"} -> hiddenFilters).
+    incl. relation columns hidden), `fields` (Form/InfoList), `filters` ({"field": "value"} -> hiddenFilters),
+    `show_if` (display conditions, also on pages and fields/columns items), `permissions` ({"create"|"edit"|
+    "delete": bool or conditions}), `run_if` on action steps. Conditions: "{{ user.Team }} == Design",
+    ["{{ params.id }}", "exists"], a list (AND) or {"any": [...]} (OR).
 
 | Parameter | Type | Required | Default |
 |---|---|---|---|
@@ -217,7 +220,9 @@ EXPERIMENTAL: style one page with a theme: page padding/background, a one-line <
 Fastest way to build a page: replace its blocks/actions with a compact layout. Ids, Rows/Columns,
     layoutParent and actions are generated. Layout items, top to bottom:
       block dict (no id) | {"row": [items], ...props} | {"column": [items], ...props}
-    Children of a row share the width. Block shorthands: columns / fields / filters. Action shorthands:
+    Children of a row share the width. Block shorthands: columns / fields / filters / show_if / permissions
+    (see save_page). List blocks on public pages: set permissions={"edit": False, "delete": False} or visitors can
+    edit and delete records in the default detail view. Action shorthands (each step may add run_if):
       onClick / onRecordClick / onSubmit = step or list of steps, e.g. {"navigate": "<route>"},
       {"url": "https://..."}, {"notify": "Saved"}, {"refresh": [3]}, or a full step with "type".
     Example: [{"componentId":"RichText","content":"<h1>Projects</h1>"},

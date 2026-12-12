@@ -47,8 +47,7 @@ user's rows (help A/7971258). ✓ on the demo's *My tasks* page: the test user O
 
 ## Display conditions
 
-Pages, blocks, form fields, table columns and steps take `displayConditions` / `conditions`: a list of
-`{value1, operator, value2}` joined with AND/OR (help A/8328474). Operators (help A/7974066): equals, does not
-equal, exists, does not exist, length greater/less than, contains, does not contain, in, not in, is true,
-is false, greater/less than, date equals / before / after, and array contains / does not contain / contains any /
-contains all. Not verified yet; copy the exact keys from a block saved in the editor.
+Pages and blocks take `displayConditions`; form fields, table columns, menu items, steps and user groups take
+`conditions`: a list of `{value1, operator, value2, conditionType}`. Write them with the `show_if` / `run_if` /
+`permissions` shorthand: see [Conditions and record permissions](../guide/conditions.md) (operators, AND/OR rule,
+record permissions, what was verified).

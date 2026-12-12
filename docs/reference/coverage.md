@@ -25,15 +25,15 @@ Built in Phase 10 (2026-12-12) from three sources:
 | Area | Rows | Supported | Partial | Gap | Out of scope |
 |---|---|---|---|---|---|
 | App settings and navigation | 16 | 4 | 6 | 5 | 1 |
-| Users and access | 12 | 8 | 1 | 3 | 0 |
+| Users and access | 12 | 9 | 1 | 2 | 0 |
 | Data sources | 14 | 5 | 3 | 4 | 2 |
 | Blocks (34 types in 31 rows) | 31 | 24 | 4 | 3 | 0 |
 | Action steps | 25 | 14 | 11 | 0 | 0 |
-| Templating and logic | 10 | 7 | 1 | 2 | 0 |
+| Templating and logic | 10 | 8 | 1 | 1 | 0 |
 | Integrations | 7 | 0 | 3 | 1 | 3 |
 | Styling and mobile | 5 | 3 | 2 | 0 | 0 |
 | Publishing | 5 | 3 | 1 | 0 | 1 |
-| **Total** | **125** | **68** | **32** | **18** | **7** |
+| **Total** | **125** | **70** | **32** | **16** | **7** |
 
 Plan limits are described at the end.
 
@@ -78,7 +78,7 @@ The editor's Settings page has 15 sections (bundle: option list with `general`, 
 | App users: list, create, edit, delete | bundle `lKr`: `/admin_users_list/`, `/admin_create_user/`, `/admin_edit_user/`, `/admin_delete_user/` | [Users](../guide/users.md) | `list_users`, `create_user`, `update_user`, `delete_user` (end users only) | list, create, edit yes; delete offline only | supported |
 | Sign in as a user (test) / login link | `/client_login/` (live login form), `/client_user_magic_link/ {id}` | [Users](../guide/users.md) | `check_page(as_user=)`, `user_login_link` | login yes; the link answers "This feature is not enabled" on the demo's plan | supported |
 | Data filtered by the signed-in user (hidden filter `{{ user.<field> }}`) | help A/7971258 | [Users](../guide/users.md) | `filters` shorthand | yes: Omar sees only his task | supported |
-| Record permissions (create / edit / delete, conditional) | help A/8589605; block props `editConditions` etc. | catalog | `save_page` | – | gap |
+| Record permissions (create / edit / delete, conditional) | bundle detail view; help A/8589605 | [Conditions](../guide/conditions.md) | `permissions` shorthand; validator (open edit/delete on public pages, `record.` in conditions) | yes: read-only detail for signed-out visitors; edit by `{{ user.Team }}`; `{{ record.x }}` is empty there | supported |
 
 ## Data sources
 
@@ -190,7 +190,7 @@ Details and gotchas in [Templating](templating.md).
 | `{{ user.x }}`, `{{ user.user_group_names }}` | bundle | yes (`first_name`, custom field) | supported |
 | `{{ spreadsheets.<id>.<cell> }}`, `{{ block.<id>... }}`, `{{ row_count }}`, `{{ windowWidth }}`, `{{ env.x }}` | bundle; help A/11083720 | – | partial |
 | `{{ content.x }}`, `{{ custom.x }}` | bundle | – | gap (need content library / custom variables) |
-| Display conditions and operators (pages, blocks, fields, steps) | help A/8328474, A/7974066 | – | gap: shape known, no shorthand or validator |
+| Display conditions and operators (pages, blocks, fields, steps) | bundle `VF`, `id`; help A/8328474, A/7974066 | block yes (`show_if` on `{{ user.Team }}`); fields, steps offline | supported: [Conditions](../guide/conditions.md), `show_if` / `run_if`, validator |
 
 ## Integrations
 

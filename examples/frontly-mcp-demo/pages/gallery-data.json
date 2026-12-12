@@ -127,6 +127,8 @@
    "leftContent": "Start",
    "rightContent": "Project",
    "rowSpan": 1,
+   "showDelete": false,
+   "showEdit": false,
    "sortingColumn": "Start",
    "sortingDirection": "asc",
    "spreadsheet": 114984

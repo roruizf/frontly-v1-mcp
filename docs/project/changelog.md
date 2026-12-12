@@ -7,6 +7,13 @@
   `update_user`, `delete_user`), login and sign-up settings (`set_signup_settings`), `user_login_link`, and
   `check_page(as_user=..., absent=[...])` to visit a page signed in as a test user. Verified on the demo app:
   a signed-in user with **no group sees every page**.
+- **[Conditions and record permissions](../guide/conditions.md)**: `show_if` (pages, blocks, fields, columns, menu
+  items), `run_if` (action steps) and `permissions` (`create` / `edit` / `delete`: true, false or conditions)
+  shorthands; conditions as text (`"{{ user.Team }} == Design"`), lists or `{"any": [...]}`. Validator: unknown
+  operators, AND/OR mixed, `date_in_range` without `start|end`, fixed-text comparisons, `{{ record.x }}` in record
+  permissions (empty there), list blocks on public pages that let anyone edit or delete records.
+- Demo app: the public *Projects* and *Tasks* tables and the gallery Timeline let signed-out visitors edit and
+  delete records (Frontly's default); their detail views are now read-only.
 - Validator: `userGroups` that are not groups of the app; `userGroupPermissions` (the editor's field name) saved
   instead of `userGroups`.
 

@@ -89,3 +89,22 @@ Backup before writing: `backups/35173/20261212-130007-manual.json`; every later 
 - Sofia, Lucas, Elena and Nora were created before the test password existed: their password is random and cannot be
   changed, so they cannot be used with `check_page(as_user=)`. Omar is the test user.
 - Tests: 42 pass.
+
+## 2026-12-12 — Phase 11.2: display conditions and record permissions
+
+Sources: editor bundle (condition evaluator `id`, list evaluator `VF`, operator list of the filter editor, the
+detail view `v5n`, list block permission props), help A/8328474, A/7974066, A/8589605.
+
+- **Found (live, signed out):** on the public *Projects* page a click on a row opened the default detail view with
+  editable fields and a *Delete* button (`showEdit` / `showDelete` default to true; Delete was not pressed). Fixed
+  with `permissions={"edit": False, "delete": False}` on Projects, Tasks (`tools/pages/demo_portal.py`) and the
+  gallery Timeline (`tools/pages/gallery.py --only gallery-data`): `POST /page/` × 5, then the detail view showed a
+  read-only card with no buttons.
+- `POST /page/` my-tasks with `displayConditions [{value1: "{{ user.Team }}", operator: "equals", value2: "Design"}]`
+  on a RichText and `showEdit: true, showDelete: false, editConditions` on the Table.
+- **Found:** record permission conditions are evaluated without the record (`passesDisplayConditions({conditions})`,
+  no context). With `editConditions "{{ record.Status }} != Done"` the Done task "Permissions audit" (new demo row 12,
+  owner Omar) was still editable. With `"{{ user.Team }} == Design"`: Omar (Development) got a read-only detail and
+  no design note; Omar with Team = Design (`/admin_edit_user/ {id, Team}`) got the note and editable fields; Team
+  set back to Development.
+- Shorthand `show_if` / `run_if` / `permissions` and validator rules; tests: 45 pass.

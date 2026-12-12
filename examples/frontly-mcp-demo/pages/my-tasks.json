@@ -10,6 +10,23 @@
    "rowSpan": 1
   },
   {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<p><strong>Design team:</strong> check the style guide before you start a task.</p>",
+   "displayConditions": [
+    {
+     "conditionType": "and",
+     "id": 1,
+     "operator": "equals",
+     "value1": "{{ user.Team }}",
+     "value2": "Design"
+    }
+   ],
+   "id": 2,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
    "columnData": {
     "config": {
      "Due": {
@@ -48,6 +65,15 @@
     "blockContainer": "border-radius: 14px; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06); transition: box-shadow .2s ease, transform .2s ease; &:hover { box-shadow: 0 2px 4px rgba(16,24,40,.06), 0 12px 28px rgba(16,24,40,.10); transform: translateY(-1px); }",
     "blockLabel": "font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b7280;"
    },
+   "editConditions": [
+    {
+     "conditionType": "and",
+     "id": 1,
+     "operator": "equals",
+     "value1": "{{ user.Team }}",
+     "value2": "Design"
+    }
+   ],
    "hiddenFilters": [
     {
      "id": 1,
@@ -56,13 +82,15 @@
      "value": "{{ user.first_name }}"
     }
    ],
-   "id": 2,
+   "id": 3,
    "label": "Assigned to me",
    "layoutParent": null,
-   "recordClickAction": "none",
+   "recordClickAction": "default",
    "resultsPerPage": 10,
    "rowSpan": 1,
    "showCreate": false,
+   "showDelete": false,
+   "showEdit": true,
    "showSearch": false,
    "spreadsheet": 114985
   },
@@ -70,7 +98,7 @@
    "columnSpan": 4,
    "componentId": "RichText",
    "content": "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); body, body * { font-family: 'Inter', system-ui, -apple-system, sans-serif !important; } h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #111827; margin: 0; } h2 { font-size: 20px; font-weight: 700; color: #1f2937; margin: 0; } p { color: #4b5563; line-height: 1.55; } table th { text-transform: uppercase; font-size: 12px !important; letter-spacing: .04em; color: #6b7280 !important; }</style>",
-   "id": 3,
+   "id": 4,
    "label": "__theme__",
    "layoutParent": null,
    "rowSpan": 1

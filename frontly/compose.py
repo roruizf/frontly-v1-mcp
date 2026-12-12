@@ -51,6 +51,10 @@ def _resolve_page(ref: Any, config: dict | None) -> Any:
 def _step(s: Any, config: dict | None) -> dict:
     if not isinstance(s, dict):
         raise ComposeError(f"invalid step {s!r}")
+    if "run_if" in s and "type" not in s:  # keep the run condition on a shorthand step
+        st = _step({k: v for k, v in s.items() if k != "run_if"}, config)
+        st["run_if"] = s["run_if"]
+        return st
     if "type" in s:
         return dict(s)
     if "navigate" in s:
