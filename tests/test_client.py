@@ -821,3 +821,69 @@ def test_custom_blocks_create_place_modal_update_delete(tmp_path, monkeypatch):
         other.delete_custom_block(1, "Card")  # not created in that session
     f.delete_custom_block(1, "Card")
     assert [c["name"] for c in srv.cfg["custom_blocks"]] == ["Help"]
+
+
+# ---------------------------------------------------------------- scaffold_crud
+def test_on_record_click_steps_use_custom_record_click_action():
+    from frontly.compose import compose
+    from frontly.validate import validate_page
+    blocks, actions = compose([{"componentId": "Table", "spreadsheet": 10,
+                                "onRecordClick": {"navigate": 100, "params": {"id": "{{ record.frontly_id }}"}}},
+                               {"componentId": "Grid", "spreadsheet": 10, "onRecordClick": "none"}], make_config())
+    assert blocks[0]["recordClickAction"] == "action" and blocks[0]["customRecordClickAction"] == actions[0]["id"]
+    assert blocks[1]["recordClickAction"] == "none" and "customRecordClickAction" not in blocks[1]
+    errs, warns = validate_page({"id": 1, "name": "x", "route": "x", "blocks": [
+        {"id": 1, "componentId": "Table", "spreadsheet": 10, "recordClickAction": 1}],
+        "actions": [{"id": 1, "steps": []}]}, make_config())
+    assert any("treats it as 'default'" in w for w in warns)
+
+
+def test_scaffold_crud_dry_run_and_write(tmp_path, monkeypatch):
+    monkeypatch.setattr(fclient, "BACKUP_DIR", tmp_path / "backups")
+    srv = FakeServer()
+    srv.cfg["app"]["user_groups"] = [{"id": 1, "name": "Managers"}]
+    f = Frontly(token="test-token", transport=httpx.MockTransport(srv))
+    with pytest.raises(FrontlyError):
+        f.scaffold_crud(1, "Layers", columns=["name", "colour"], dry_run=True)  # unknown column
+    with pytest.raises(FrontlyError):
+        f.scaffold_crud(1, "Layers", fields=["name", "wall_id__wall"], dry_run=True)  # relation column in a form
+    dry = f.scaffold_crud(1, "Layers", columns=["name", "wall_id__wall"], fields=["name", "thickness"],
+                          allow={"delete": True}, groups=["Managers"], dry_run=True)
+    assert set(dry["pages"]) == {"layers", "layers-detail", "layers-form"}
+    assert all(not p["warnings"] for p in dry["pages"].values()), dry
+    assert srv.count("POST", "/create_page/") == 0 and srv.count("POST", "/page/") == 0
+    res = f.scaffold_crud(1, "Layers", columns=["name", "wall_id__wall"], fields=["name", "thickness"],
+                          allow={"delete": True}, groups=["Managers"], theme=None)
+    pages = {p["route"]: p for p in srv.cfg["pages"] if not p.get("deleted_at")}
+    lst, det, frm = pages["layers"], pages["layers-detail"], pages["layers-form"]
+    assert all(p["userGroups"] == [1] and p["requireLogin"] for p in (lst, det, frm))
+    table = next(b for b in lst["blocks"] if b["componentId"] == "Table")
+    assert table["recordClickAction"] == "action" and table["showEdit"] is False and table["showDelete"] is False
+    nav = next(a for a in lst["actions"] if a["id"] == table["customRecordClickAction"])["steps"][0]
+    assert nav["page"] == det["id"] and nav["urlParams"] == [{"key": "id", "value": "{{ record.frontly_id }}"}]
+    forms = [b for b in frm["blocks"] if b["componentId"] == "Form"]
+    assert [b["mode"] for b in forms] == ["create", "edit"] and forms[1]["rowId"] == "{{ params.id }}"
+    assert [c["operator"] for b in forms for c in b["displayConditions"]] == ["does_not_exist", "exists"]
+    steps = [s for a in det["actions"] for s in a["steps"]]
+    assert any(s["type"] == "GOOGLE" and s["actionType"] == "delete" and s["rowId"] == "{{ params.id }}"
+               for s in steps)
+    hidden = {o["value"] for o in srv.cfg["app"]["navigation"]["pageOrder"] if o["hidePage"]}
+    assert hidden == {det["id"], frm["id"]} and res["navigation"]["saved"]
+    with pytest.raises(FrontlyError):
+        f.scaffold_crud(1, "Layers", dry_run=True)  # routes taken
+    again = f.scaffold_crud(1, "Layers", allow={"create": False, "edit": False}, update_existing=True,
+                            dry_run=True)
+    assert "layers-form" not in again["pages"] and all(p["exists"] for p in again["pages"].values())
+
+
+def test_scaffold_crud_cards_view_creates_a_repeating_block(tmp_path, monkeypatch):
+    f, srv = _cb_env(tmp_path, monkeypatch)
+    dry = f.scaffold_crud(1, "Walls", view="cards", dry_run=True)
+    assert dry["custom_block"] == "Walls card" and not srv.cfg["custom_blocks"]
+    f.scaffold_crud(1, "Walls", view="cards", allow={"create": False, "edit": False}, theme=None)
+    cb = srv.cfg["custom_blocks"][0]
+    assert cb["name"] == "Walls card" and cb["repeating"] and cb["blocks"][1]["text"] == "{{ record.wall }}"
+    lst = next(p for p in srv.cfg["pages"] if p["route"] == "walls")
+    custom = next(b for b in lst["blocks"] if b["componentId"] == "Custom")
+    assert custom["customBlock"] == cb["id"] and custom["spreadsheet"] == 11
+    assert not any(p["route"] == "walls-form" for p in srv.cfg["pages"])

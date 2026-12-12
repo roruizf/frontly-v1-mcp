@@ -20,6 +20,7 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from .shorthand import expand_page, page_diff
 from .customblocks import CustomBlocksMixin
 from .relations import RelationsMixin
+from .scaffold import ScaffoldMixin
 from .users import UsersMixin
 from .validate import validate_page
 
@@ -82,7 +83,7 @@ def _env_apps(value: str | None) -> set[int] | None:
     return ids or None
 
 
-class Frontly(UsersMixin, RelationsMixin, CustomBlocksMixin):
+class Frontly(UsersMixin, RelationsMixin, CustomBlocksMixin, ScaffoldMixin):
     def __init__(self, token: str | None = None, timeout: float = 60.0,
                  transport: httpx.BaseTransport | None = None,
                  allowed_apps: set[int] | None = None, read_only: bool | None = None):

@@ -19,6 +19,12 @@
   standard, reusable or repeating), `update_custom_block`, `list_custom_blocks` (with the pages using each),
   `get_custom_block`, `delete_custom_block` (refused while used). `compose_page`: `{"custom_block": ...}` items and
   the `{"modal": ...}` step. Validator: Custom blocks pointing at missing, standard or data-less repeating blocks.
+- **[`scaffold_crud`](../guide/building-pages.md#a-whole-crud-in-one-call-scaffold_crud)**: list, detail and form
+  pages plus navigation and group access for one data source, in one call (table or repeating cards).
+- Fix: `compose_page` saved `onRecordClick` steps as `recordClickAction: <id>`, which the live app treats as the
+  default detail view; they are now `recordClickAction: "action"` + `customRecordClickAction`. Validator rule.
+- `check_page(as_user=...)` comes back to the requested page after the sign-in sends the user to their group's
+  default page.
 - The CLI prints network errors (timeouts) as one line instead of a traceback.
 - Demo app: the public *Projects* and *Tasks* tables and the gallery Timeline let signed-out visitors edit and
   delete records (Frontly's default); their detail views are now read-only.

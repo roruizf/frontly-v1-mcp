@@ -117,6 +117,31 @@
     "hidePage": true,
     "label": "Gallery: layout",
     "value": 100870
+   },
+   {
+    "hidePage": true,
+    "label": "Client details",
+    "value": 100879
+   },
+   {
+    "hidePage": true,
+    "label": "Client form",
+    "value": 100880
+   },
+   {
+    "hidePage": false,
+    "label": "Clients",
+    "value": 100878
+   },
+   {
+    "hidePage": false,
+    "label": "My tasks",
+    "value": 100876
+   },
+   {
+    "hidePage": false,
+    "label": "Team overview",
+    "value": 100877
    }
   ],
   "textColor": "light",
@@ -150,7 +175,7 @@
  "timezone": "",
  "total_asset_storage": 0,
  "translations": null,
- "updated_date": "2026-12-12 17:25:46.032868+00:00",
+ "updated_date": "2026-12-12 17:39:37.930651+00:00",
  "user_groups": [
   {
    "defaultPage": 100876,

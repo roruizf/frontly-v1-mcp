@@ -165,6 +165,20 @@ def build_parser() -> argparse.ArgumentParser:
         lambda sp: sp.add_argument("--auto-detect-types", action="store_true",
                                    help="overwrite column types (off: keep them)"),
         lambda sp: sp.add_argument("--disable-new-fields", action="store_true"), yes)
+    # scaffold
+    cmd("scaffold-crud", "list, detail and form pages + navigation for one data source",
+        lambda sp: sp.add_argument("data_source", help="id or title"), lambda sp: sp.add_argument("--title"),
+        lambda sp: sp.add_argument("--route"),
+        lambda sp: sp.add_argument("--columns", help="comma-separated list columns"),
+        lambda sp: sp.add_argument("--fields", help="comma-separated detail/form fields"),
+        lambda sp: sp.add_argument("--no-create", action="store_true"),
+        lambda sp: sp.add_argument("--no-edit", action="store_true"),
+        lambda sp: sp.add_argument("--delete", action="store_true", help="allow deleting from the detail page"),
+        lambda sp: sp.add_argument("--groups", help="comma-separated user groups (ids or names)"),
+        lambda sp: sp.add_argument("--public", action="store_true", help="no login (only without --groups)"),
+        lambda sp: sp.add_argument("--filters", help='JSON, e.g. {"Owner": "{{ user.first_name }}"}'),
+        lambda sp: sp.add_argument("--view", choices=["table", "cards"], default="table"),
+        lambda sp: sp.add_argument("--update-existing", action="store_true"), yes)
     # custom blocks
     cbref = lambda sp: sp.add_argument("custom_block", help="id or name")  # noqa: E731
     cmd("custom-blocks", "custom blocks: id, name, kind, pages using them")
@@ -361,6 +375,15 @@ def main(argv=None) -> int:
             ref = int(a.data_source) if a.data_source.isdigit() else a.data_source
             out(f.refresh_fields(app, ref, auto_detect_types=a.auto_detect_types,
                                  disable_new_fields=a.disable_new_fields, dry_run=dry))
+        elif c == "scaffold-crud":
+            split = lambda v: [x.strip() for x in v.split(",") if x.strip()] if v else None  # noqa: E731
+            ds = int(a.data_source) if a.data_source.isdigit() else a.data_source
+            out(f.scaffold_crud(app, ds, title=a.title, route=a.route, columns=split(a.columns),
+                                fields=split(a.fields), allow={"create": not a.no_create, "edit": not a.no_edit,
+                                                               "delete": a.delete},
+                                groups=split(a.groups), require_login=not a.public,
+                                filters=load_json(a.filters) if a.filters else None, view=a.view,
+                                update_existing=a.update_existing, dry_run=dry))
         elif c.startswith("custom-block"):
             ref = getattr(a, "custom_block", None)
             ref = int(ref) if ref and ref.isdigit() else ref

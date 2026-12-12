@@ -62,6 +62,7 @@ usage: frontly [-h] [--app APP] command ...
 | [`relations`](#relations) | data relations and the relation columns they add |
 | [`relations-set`](#relations-set) | define ALL data relations: JSON [{parent, parent_column, child, child_column, display_column}] or @file |
 | [`fields-refresh`](#fields-refresh) | re-read a data source's headers after the sheet changed |
+| [`scaffold-crud`](#scaffold-crud) | list, detail and form pages + navigation for one data source |
 | [`custom-blocks`](#custom-blocks) | custom blocks: id, name, kind, pages using them |
 | [`custom-block-get`](#custom-block-get) | full JSON of a custom block |
 | [`custom-block-create`](#custom-block-create) | create a custom block from a compact layout (JSON list or @file) |
@@ -774,6 +775,37 @@ frontly fields-refresh [-h] [--auto-detect-types]
 | `data_source` | id or title |  |
 | `--auto-detect-types` | overwrite column types (off: keep them) |  |
 | `--disable-new-fields` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## scaffold-crud
+
+list, detail and form pages + navigation for one data source
+
+```text
+frontly scaffold-crud [-h] [--title TITLE] [--route ROUTE]
+                             [--columns COLUMNS] [--fields FIELDS]
+                             [--no-create] [--no-edit] [--delete]
+                             [--groups GROUPS] [--public] [--filters FILTERS]
+                             [--view {table,cards}] [--update-existing]
+                             [--yes]
+                             data_source
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `data_source` | id or title |  |
+| `--title` |  |  |
+| `--route` |  |  |
+| `--columns` | comma-separated list columns |  |
+| `--fields` | comma-separated detail/form fields |  |
+| `--no-create` |  |  |
+| `--no-edit` |  |  |
+| `--delete` | allow deleting from the detail page |  |
+| `--groups` | comma-separated user groups (ids or names) |  |
+| `--public` | no login (only without --groups) |  |
+| `--filters` | JSON, e.g. {"Owner": "{{ user.first_name }}"} |  |
+| `--view` |  | `table` |
+| `--update-existing` |  |  |
 | `--yes` | really write (otherwise dry run) |  |
 
 ## custom-blocks

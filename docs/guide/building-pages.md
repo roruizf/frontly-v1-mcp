@@ -99,3 +99,35 @@ page uses it. Inputs of reusable blocks (`{{ input.x }}`) are not covered by the
 | Loading data | Google Sheets data can take 20–30 s on first load | wait before judging a screenshot |
 | Restoring history | `restore_page_version` creates a **new** page | rename or delete the extra page afterwards |
 | Custom JavaScript | blocked unless your Frontly organization allows it | don't rely on it |
+
+## A whole CRUD in one call: scaffold_crud
+
+`scaffold_crud` builds the list, detail and form pages of one data source, links them and adds the list to the
+navigation:
+
+```text
+scaffold_crud("Clients", columns=["Client", "Contact", "City", "Since"],
+              fields=["Client", "Contact", "Email", "City", "Since"],
+              allow={"create": True, "edit": True, "delete": True}, groups=["Managers"])
+```
+
+| Page | Contents |
+|---|---|
+| `clients` | title, *New client* button, read-only Table; a click on a row opens the detail with `?id={{ record.frontly_id }}` |
+| `clients-detail` | InfoList of the record `{{ params.id }}`; *Back*, *Edit*, *Delete* (a `GOOGLE` delete step, then back to the list) |
+| `clients-form` | a create Form shown when there is no `id`, an edit Form (`rowId = {{ params.id }}`) when there is; both go back to the list |
+
+Verified on the demo app as a *Managers* user, on desktop: create a client, open it, edit it, delete it (the sheet
+ends as it started). A *Team* user does not get the pages, and a signed-out visitor is sent to `/login`.
+
+- `allow` defaults to create and edit, no delete. Without create and edit there is no form page.
+- `columns` may include relation columns (`Project__Client`); `fields` may not (they cannot be edited).
+- `filters` adds hidden filters to the list, e.g. `{"Owner": "{{ user.first_name }}"}`
+  ([Users and access](users.md)).
+- `view="cards"` shows the list as a repeating custom block "*&lt;title&gt;* card" (first three columns). Cards have
+  no click to the detail page yet.
+- `groups` limits the three pages to those user groups (login required); without groups the pages need login
+  unless `require_login=False` (CLI `--public`). Detail and form are hidden from the navigation.
+- A route that already exists is refused; `update_existing=True` rebuilds those pages from scratch.
+- Required columns (set in the data source's field settings) are required in the form too: fill them or the form
+  shows "This field is required".

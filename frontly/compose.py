@@ -10,7 +10,9 @@ Layout = list of items, top to bottom:
 Action shorthands on any block (turned into ``page.actions`` + the right reference):
 
 - ``onClick``       -> ``clickAction``        (Button, Text, Stat, Icon, Image, Row, Column...)
-- ``onRecordClick`` -> ``recordClickAction``  (Table, Grid, Kanban, Calendar...)
+- ``onRecordClick`` -> ``recordClickAction``  (Table, Grid, Kanban, Calendar...): "default" (detail view), "none",
+  or steps, saved as ``recordClickAction: "action"`` + ``customRecordClickAction: <action id>`` (the live app treats
+  any other value as "default"; ``{{ record.x }}`` is available in the steps)
 - ``onSubmit``      -> ``submitAction``       (Form)
 
 A string ("default", "none") or an int (existing action id) is passed through unchanged.
@@ -141,6 +143,14 @@ class _Builder:
             if short in b:
                 v = b.pop(short)
                 # "default" / "none" / an existing action id are passed through as they are
+                if short == "onRecordClick":
+                    if isinstance(v, str):
+                        b[full] = v
+                    else:
+                        b[full] = "action"
+                        b["customRecordClickAction"] = v if isinstance(v, int) else \
+                            self.action(v, f"{b.get('label') or b['componentId']} {short}")
+                    continue
                 b[full] = v if isinstance(v, (str, int)) else \
                     self.action(v, f"{b.get('label') or b['componentId']} {short}")
         self.blocks.append(b)

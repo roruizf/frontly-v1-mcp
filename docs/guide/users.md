@@ -77,7 +77,8 @@ check_page(<page id>, as_user="omar.test@example.com",
 
 `as_user` signs in through the live app's own login (`/client_login/`) with the password in
 `FRONTLY_TEST_USER_PASSWORD` (environment or `.env`), then opens the page on desktop and phone. `absent` lists
-texts that must **not** be visible: another user's rows, a page that group must not see.
+texts that must **not** be visible: another user's rows, a page that group must not see. Signing in sends the
+user to their group's default page; `check_page` then opens the requested page again, still signed in.
 
 > [!IMPORTANT]
 > Set `FRONTLY_TEST_USER_PASSWORD` **before** creating test users: `create_user` gives them that password, and

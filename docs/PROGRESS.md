@@ -148,3 +148,25 @@ Sources: editor bundle (save-as-custom-block dialog, Settings › Custom Blocks,
   custom detail views (`recordClickAction: "custom"`, which uses blocks with `parent: <list block>`, not custom
   blocks).
 - Tests: 48 pass.
+
+## 2026-12-12 — Phase 11.5: scaffold_crud
+
+- `frontly scaffold-crud Clients --columns Client,Contact,City,Since --fields Client,Contact,Email,City,Since
+  --delete --groups Managers` (dry run, then `--yes`): `POST /create_page/` ×3 → clients 100878, clients-detail
+  100879, clients-form 100880; `POST /page/` ×3 (composed, theme modern-light, `userGroups [2]`, requireLogin);
+  `POST /app_settings/ {navigation}` (detail and form hidden). Also in `tools/pages/demo_users.py`.
+- **Bug found and fixed in `compose`:** `onRecordClick` with steps was saved as `recordClickAction: <action id>`.
+  The live app (bundle `recordClick`) only knows `default`, `custom`, `action`, `none` and treats anything else as
+  `default`: the row click opened the built-in detail view instead of navigating. Now `recordClickAction:
+  "action"` + `customRecordClickAction: <id>`. No other demo page used it. Validator warns on other values.
+- **Found:** signing in through `?magic=<token>` sends the user to their group's default page (team-overview for
+  Managers); earlier checks happened to test that page. `check_page --as-user` now opens the requested page again.
+- Playwright flow as Omar (moved to Managers, then back to Team), desktop: list shows the 5 clients and *New
+  client* → create form only → filled (Client "Zephyr Test Studio", Contact, `mia@example.com`, City, Since;
+  without Since the form says "This field is required") → *Create* → back on the list with the new row → row click
+  → `/clients-detail?id=6` with the e-mail → *Edit* → edit form prefilled → City changed, *Save* → list shows it →
+  *Delete* → back on the list. Debug runs had left two more test rows; they were deleted the same way. Clients
+  sheet back to its 5 rows. No JS errors.
+- As Omar in Team: `/clients` shows the first page (Projects), not the clients list or *New client*. Signed out:
+  `/login` on desktop and phone.
+- Tests: 51 pass (scaffold dry run and write, cards view, onRecordClick mapping).

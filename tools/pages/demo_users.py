@@ -11,6 +11,7 @@ App 35173 (frontly-mcp-demo.frontly.ai), on top of tools/pages/demo_portal.py:
 - page ``team-overview`` (group Managers): every task, a "How we work" button that opens the standard custom block
   "Team guidelines" in a modal, and the repeating custom block "Task card" (one card per task, ``{{ record.x }}``);
 - login page header "Sign in to the Northwind portal"; new sign-ups go to the Team group;
+- pages ``clients``, ``clients-detail``, ``clients-form`` (group Managers): built with ``scaffold_crud``;
 - test users: Omar Test (Team; owner of the task "Access review"), used by check_page --as-user; Sofia Demo and
   Lucas Demo (Team), Elena Ward (Managers), Nora Nogroup (no group: a signed-in user without groups sees every
   page). Users get FRONTLY_TEST_USER_PASSWORD when it is set (needed to sign in as them; the API cannot change a
@@ -115,3 +116,10 @@ if __name__ == "__main__":
         else:
             r = f.create_user(A, email, first, last, groups=groups, fields={"Team": team}, dry_run=dry)
         show(f"user {email}", r)
+    # CRUD pages for Clients, managers only (scaffold_crud); rebuilt from scratch on every run
+    crud = f.scaffold_crud(A, "Clients", columns=["Client", "Contact", "City", "Since"],
+                           fields=["Client", "Contact", "Email", "City", "Since"],
+                           allow={"create": True, "edit": True, "delete": True}, groups=["Managers"],
+                           update_existing=True, dry_run=dry)
+    show("crud clients", {r: {"warnings": v["warnings"], "saved": v.get("saved", False)}
+                          for r, v in crud["pages"].items()})

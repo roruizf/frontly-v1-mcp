@@ -1,0 +1,143 @@
+{
+ "actions": [
+  {
+   "id": 1,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "destination": "page",
+     "id": 1,
+     "page": 100880,
+     "parent": null,
+     "type": "NAVIGATE"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "label": "Clients onRecordClick",
+   "steps": [
+    {
+     "destination": "page",
+     "id": 1,
+     "page": 100879,
+     "parent": null,
+     "type": "NAVIGATE",
+     "urlParams": [
+      {
+       "key": "id",
+       "value": "{{ record.frontly_id }}"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "space-between",
+   "id": 1,
+   "label": "Header",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "center"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "RichText",
+   "content": "<h1>Clients</h1>",
+   "fillRemainingSpace": true,
+   "id": 2,
+   "layoutParent": 1,
+   "rowSpan": 1
+  },
+  {
+   "clickAction": 1,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "customCss": {
+    "buttonContainer": "border-radius: 10px; font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,40,.08); transition: transform .15s ease; &:hover { transform: translateY(-1px); }"
+   },
+   "fillRemainingSpace": true,
+   "icon": "FiPlus",
+   "id": 3,
+   "layoutParent": 1,
+   "rowSpan": 1,
+   "text": "New client"
+  },
+  {
+   "columnData": {
+    "config": {
+     "City": {
+      "active": true
+     },
+     "Client": {
+      "active": true
+     },
+     "Contact": {
+      "active": true
+     },
+     "Email": {
+      "active": false
+     },
+     "Phone": {
+      "active": false
+     },
+     "Since": {
+      "active": true
+     }
+    },
+    "order": [
+     "Client",
+     "Contact",
+     "City",
+     "Since"
+    ]
+   },
+   "columnSpan": 4,
+   "componentId": "Table",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06); transition: box-shadow .2s ease, transform .2s ease; &:hover { box-shadow: 0 2px 4px rgba(16,24,40,.06), 0 12px 28px rgba(16,24,40,.10); transform: translateY(-1px); }",
+    "blockLabel": "font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b7280;"
+   },
+   "customRecordClickAction": 2,
+   "id": 4,
+   "label": "Clients",
+   "layoutParent": null,
+   "recordClickAction": "action",
+   "resultsPerPage": 20,
+   "rowSpan": 1,
+   "showCreate": false,
+   "showDelete": false,
+   "showEdit": false,
+   "showSearch": true,
+   "spreadsheet": 114983
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); body, body * { font-family: 'Inter', system-ui, -apple-system, sans-serif !important; } h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #111827; margin: 0; } h2 { font-size: 20px; font-weight: 700; color: #1f2937; margin: 0; } p { color: #4b5563; line-height: 1.55; } table th { text-transform: uppercase; font-size: 12px !important; letter-spacing: .04em; color: #6b7280 !important; }</style>",
+   "id": 5,
+   "label": "__theme__",
+   "layoutParent": null,
+   "rowSpan": 1
+  }
+ ],
+ "customCss": {
+  "root": "padding: 32px 40px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px; background: #f6f7fb; min-height: 100vh;"
+ },
+ "deleted_at": null,
+ "id": 100878,
+ "name": "Clients",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": true,
+ "route": "clients",
+ "userGroups": [
+  2
+ ]
+}

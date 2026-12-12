@@ -1,0 +1,189 @@
+{
+ "actions": [
+  {
+   "id": 1,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "destination": "page",
+     "id": 1,
+     "page": 100878,
+     "parent": null,
+     "type": "NAVIGATE"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "destination": "page",
+     "id": 1,
+     "page": 100880,
+     "parent": null,
+     "type": "NAVIGATE",
+     "urlParams": [
+      {
+       "key": "id",
+       "value": "{{ params.id }}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "actionType": "delete",
+     "id": 1,
+     "parent": null,
+     "rowId": "{{ params.id }}",
+     "spreadsheet": 114983,
+     "successNotificationText": "Client deleted",
+     "type": "GOOGLE"
+    },
+    {
+     "destination": "page",
+     "id": 2,
+     "page": 100878,
+     "parent": 1,
+     "type": "NAVIGATE"
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Client</h1>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "InfoList",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06); transition: box-shadow .2s ease, transform .2s ease; &:hover { box-shadow: 0 2px 4px rgba(16,24,40,.06), 0 12px 28px rgba(16,24,40,.10); transform: translateY(-1px); }",
+    "blockLabel": "font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b7280;"
+   },
+   "fieldData": {
+    "config": {
+     "City": {
+      "active": true
+     },
+     "Client": {
+      "active": true
+     },
+     "Contact": {
+      "active": true
+     },
+     "Email": {
+      "active": true
+     },
+     "Phone": {
+      "active": false
+     },
+     "Since": {
+      "active": true
+     }
+    },
+    "order": [
+     "Client",
+     "Contact",
+     "Email",
+     "City",
+     "Since"
+    ]
+   },
+   "id": 2,
+   "label": "Client",
+   "layoutParent": null,
+   "rowId": "{{ params.id }}",
+   "rowSpan": 1,
+   "spreadsheet": 114983
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 3,
+   "label": "Buttons",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "clickAction": 1,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "customCss": {
+    "buttonContainer": "border-radius: 10px; font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,40,.08); transition: transform .15s ease; &:hover { transform: translateY(-1px); }"
+   },
+   "fillRemainingSpace": true,
+   "icon": "FiArrowLeft",
+   "id": 4,
+   "layoutParent": 3,
+   "rowSpan": 1,
+   "text": "Back",
+   "type": "basic"
+  },
+  {
+   "clickAction": 2,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "customCss": {
+    "buttonContainer": "border-radius: 10px; font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,40,.08); transition: transform .15s ease; &:hover { transform: translateY(-1px); }"
+   },
+   "fillRemainingSpace": true,
+   "icon": "FiEdit",
+   "id": 5,
+   "layoutParent": 3,
+   "rowSpan": 1,
+   "text": "Edit"
+  },
+  {
+   "clickAction": 3,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "customCss": {
+    "buttonContainer": "border-radius: 10px; font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,40,.08); transition: transform .15s ease; &:hover { transform: translateY(-1px); }"
+   },
+   "fillRemainingSpace": true,
+   "icon": "FiTrash",
+   "id": 6,
+   "layoutParent": 3,
+   "rowSpan": 1,
+   "text": "Delete",
+   "type": "basic"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); body, body * { font-family: 'Inter', system-ui, -apple-system, sans-serif !important; } h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #111827; margin: 0; } h2 { font-size: 20px; font-weight: 700; color: #1f2937; margin: 0; } p { color: #4b5563; line-height: 1.55; } table th { text-transform: uppercase; font-size: 12px !important; letter-spacing: .04em; color: #6b7280 !important; }</style>",
+   "id": 7,
+   "label": "__theme__",
+   "layoutParent": null,
+   "rowSpan": 1
+  }
+ ],
+ "customCss": {
+  "root": "padding: 32px 40px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px; background: #f6f7fb; min-height: 100vh;"
+ },
+ "deleted_at": null,
+ "id": 100879,
+ "name": "Client details",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": true,
+ "route": "clients-detail",
+ "userGroups": [
+  2
+ ]
+}

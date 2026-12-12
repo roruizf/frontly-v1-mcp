@@ -106,6 +106,11 @@ def check_page(subdomain: str, route: str, out_dir: str | Path, signed_in: bool 
                 if login_link and "magic=" in login_link:  # a session token: open the page with it directly
                     pg.goto(url + "?magic=" + login_link.split("magic=", 1)[1].split("&")[0],
                             wait_until="networkidle", timeout=60000)
+                    pg.wait_for_timeout(3000)
+                    if pg.url.split("?")[0].rstrip("/") != url.rstrip("/"):
+                        # signing in sends the user to their group's default page: come back, still signed in
+                        js_errors.clear()
+                        pg.goto(url, wait_until="networkidle", timeout=60000)
                 else:
                     if login_link:
                         pg.goto(login_link, wait_until="networkidle", timeout=60000)

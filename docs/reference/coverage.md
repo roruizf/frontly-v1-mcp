@@ -24,7 +24,7 @@ Built in Phase 10 (2026-12-12) from three sources:
 
 | Area | Rows | Supported | Partial | Gap | Out of scope |
 |---|---|---|---|---|---|
-| App settings and navigation | 16 | 5 | 5 | 5 | 1 |
+| App settings and navigation | 17 | 6 | 5 | 5 | 1 |
 | Users and access | 12 | 9 | 1 | 2 | 0 |
 | Data sources | 14 | 7 | 3 | 2 | 2 |
 | Blocks (34 types in 31 rows) | 31 | 25 | 4 | 2 | 0 |
@@ -33,7 +33,7 @@ Built in Phase 10 (2026-12-12) from three sources:
 | Integrations | 7 | 0 | 3 | 1 | 3 |
 | Styling and mobile | 5 | 3 | 2 | 0 | 0 |
 | Publishing | 5 | 3 | 1 | 0 | 1 |
-| **Total** | **125** | **74** | **31** | **13** | **7** |
+| **Total** | **126** | **75** | **31** | **13** | **7** |
 
 Plan limits are described at the end.
 
@@ -60,6 +60,7 @@ The editor's Settings page has 15 sections (bundle: option list with `general`, 
 | Content library (`{{ content.key }}`) | bundle `O0r`, `/content/`; help A/9875740 | [Templating](templating.md) | – | – | gap |
 | Custom variables (`{{ custom.key }}`) | bundle `R0r` (`app.custom_variables`); help A/8797034 | [Templating](templating.md) | – | – | gap |
 | Custom blocks (standard, reusable, repeating; modal content) | bundle `/custom_blocks/` (POST `{config}`, PATCH, DELETE, duplicate); help A/9302501, A/9341549 | [Building pages](../guide/building-pages.md#custom-blocks) | `create_custom_block`, `update_custom_block`, `list_custom_blocks`, `delete_custom_block`; compose `custom_block`, `{"modal": ...}` | yes: modal content, repeating cards, update; inputs of reusable blocks not covered | supported |
+| CRUD pages for a data source (list, detail, form, navigation) | built from Table, InfoList, Form, `NAVIGATE` with `urlParams`, `GOOGLE` delete | [Building pages](../guide/building-pages.md#a-whole-crud-in-one-call-scaffold_crud) | `scaffold_crud` | yes: Clients for Managers, create/edit/delete as a user | supported |
 | Full-screen forms (`/forms/`) | bundle `/forms/`; help A/8809733 | key only | – | – | gap |
 | Custom JavaScript (`app.custom_javascript`) | app key; org flag `allow_custom_javascript` | here | `update_app_settings` | – | partial |
 

@@ -24,13 +24,14 @@ COMMON_PROPS = {
     "fieldData", "columnData", "clickAction", "recordClickAction", "borderStyle", "borderColor",
     "borderRadius", "padding", "minHeight", "width", "height", "hideHeader", "labelColor", "fontColor",
     "visibleFiltersTheme", "showRecordCount", "isCustomBlock", "customBlock", "reusableBlockId",
-    "fillRemainingSpace", "margin", "parentComponentId", "removeFromLayout", "content", "userGroups", "inputs",
+    "fillRemainingSpace", "margin", "parentComponentId", "removeFromLayout", "content", "userGroups", "inputs", "customRecordClickAction",
     "resultsPerPage", "showSearch", "showCreate", "sortingColumn", "sortingDirection",
     "showEdit", "showDelete",
 }
 # Components found in real pages even though they are not in the panel registry.
 EXTRA_COMPONENTS = {"DataGrid", "MultiForm", "CustomBlock", "Menu", "Layout"}
-ACTION_REF_PROPS = ("clickAction", "recordClickAction", "submitAction", "rowClickAction", "buttonAction")
+ACTION_REF_PROPS = ("clickAction", "recordClickAction", "submitAction", "rowClickAction", "buttonAction",
+                    "customRecordClickAction")
 
 
 @lru_cache(maxsize=1)
@@ -183,6 +184,12 @@ def validate_page(page: dict, config: dict | None = None) -> tuple[list[str], li
             v = b.get(ref)
             if isinstance(v, int) and v not in action_ids:
                 errs.append(f"{tag}: {ref}={v} does not point to any action in page.actions")
+        rca = b.get("recordClickAction")
+        if rca is not None and rca not in ("default", "custom", "action", "none"):
+            warns.append(f"{tag}: recordClickAction={rca!r}: the live app treats it as 'default' (detail view); for "
+                         "steps use recordClickAction 'action' + customRecordClickAction <action id> (onRecordClick)")
+        elif rca == "action" and not isinstance(b.get("customRecordClickAction"), int):
+            errs.append(f"{tag}: recordClickAction 'action' needs customRecordClickAction (an action id)")
         # Menu items and TextButtonRow buttons point to page actions too (TextButtonRow shows the action's label)
         for it in (b.get("items") or []) if comp == "Menu" else []:
             if isinstance(it, dict) and isinstance(it.get("clickAction"), int) and it["clickAction"] not in action_ids:

@@ -578,6 +578,27 @@ def delete_custom_block(custom_block: str, confirm_name: str | None = None, app_
     return fc().delete_custom_block(_app(app_id), ref, confirm_name=confirm_name, dry_run=dry_run)
 
 
+# ------------------------------------------------------------------ scaffold
+@mcp.tool()
+def scaffold_crud(data_source: str, title: str | None = None, route: str | None = None,
+                  columns: list | None = None, fields: list | None = None, allow: dict | None = None,
+                  groups: list | None = None, require_login: bool = True, filters: dict | None = None,
+                  view: str = "table", theme: str | None = "modern-light", update_existing: bool = False,
+                  app_id: int | None = None, dry_run: bool = True) -> dict:
+    """List, detail and form pages plus navigation for one data source (id or title), in one call.
+
+    <route> (list: Table, or view="cards" = a repeating custom block; click opens the detail), <route>-detail
+    (InfoList + Back/Edit/Delete) and <route>-form (create form, or edit form with ?id=). columns: list columns
+    (relation columns like "Project__Client" allowed); fields: detail and form fields (default all columns).
+    allow: {"create": True, "edit": True, "delete": False}. groups: user groups allowed (pages need login).
+    filters: hidden filters of the list, e.g. {"Owner": "{{ user.first_name }}"}. The list page goes in the
+    navigation, the others are hidden. Existing routes are refused unless update_existing. dry_run=True by default."""
+    ref = int(data_source) if str(data_source).isdigit() else data_source
+    return fc().scaffold_crud(_app(app_id), ref, title=title, route=route, columns=columns, fields=fields,
+                              allow=allow, groups=groups, require_login=require_login, filters=filters, view=view,
+                              theme=theme, update_existing=update_existing, dry_run=dry_run)
+
+
 def main() -> None:
     mcp.run()
 
