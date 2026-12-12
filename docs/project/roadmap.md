@@ -30,6 +30,7 @@ user fields), relations, Frontly DB, custom variables and content library, trans
 | 9 | Read the app's error log (useful for tests) | low | none |
 | 10 | Frontly DB tables | medium | medium: beta, operation limits |
 | 11 | Steps that send things out (`EMAIL`, `WEBHOOK`, `OPEN_AI`), tested against a test target | low | low–medium: they really send |
+| 12 | Users table from a data source (`users_sheet_config`) and profile editing settings | low | low |
 | – | Map, Chart2 grouping, Chatbot (did not work on the demo) | unknown | low |
 
 ## Registered for later (not scheduled)

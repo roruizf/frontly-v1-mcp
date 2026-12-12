@@ -48,6 +48,7 @@ MCP tool `block_reference("Table")` or `frontly block-ref Table`. Regenerate wit
 | `fieldData` / `columnData` | `{order:[fields...], config:{field:{active, label, type, componentId, isNumber...}}}` |
 | `displayConditions`, `hiddenFilters` | visibility and filters |
 | `clickAction` / `recordClickAction` | id of an action in `page.actions`, or `"default"` |
+| `userGroups` | user group ids that may see the block (also on the page); none = everyone ([Users and access](guide/users.md)) |
 
 ## Block types (componentId)
 

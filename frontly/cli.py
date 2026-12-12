@@ -126,7 +126,34 @@ def build_parser() -> argparse.ArgumentParser:
         lambda sp: sp.add_argument("--viewports", default="desktop,phone"),
         lambda sp: sp.add_argument("--fill", help='JSON {"Field label": value} or @file'),
         lambda sp: sp.add_argument("--submit", help="text of the button to press"),
-        lambda sp: sp.add_argument("--expect", action="append", help="text that must be visible at the end"))
+        lambda sp: sp.add_argument("--expect", action="append", help="text that must be visible at the end"),
+        lambda sp: sp.add_argument("--absent", action="append", help="text that must NOT be visible"),
+        lambda sp: sp.add_argument("--as-user", help="visit signed in as this end user (id or e-mail; uses "
+                                   "FRONTLY_TEST_USER_PASSWORD)"))
+    # users and access
+    uid = lambda sp: sp.add_argument("user_id", type=int)  # noqa: E731
+    groups = lambda sp: sp.add_argument("--groups", help="comma-separated group names or ids")  # noqa: E731
+    cmd("users", "app users and their groups (personal data: keep out of public files)")
+    cmd("user-create", "create an end user (no password is shown; use user-link)", lambda sp: sp.add_argument("email"),
+        lambda sp: sp.add_argument("--first-name", default=""), lambda sp: sp.add_argument("--last-name", default=""),
+        groups, lambda sp: sp.add_argument("--fields", help="JSON {custom field: value}"), yes)
+    cmd("user-update", "change an end user's name, groups (replaced) or custom fields", uid,
+        lambda sp: sp.add_argument("--first-name"), lambda sp: sp.add_argument("--last-name"), groups,
+        lambda sp: sp.add_argument("--fields"), yes)
+    cmd("user-delete", "delete an end user (irreversible; needs the exact e-mail)", uid,
+        lambda sp: sp.add_argument("--confirm-email", required=True), yes)
+    cmd("user-link", "one-click login link of an end user (signs in as them: do not share)", uid)
+    cmd("user-groups", "define ALL user groups: JSON [{name, defaultPage, conditions}] or @file",
+        lambda sp: sp.add_argument("groups"), yes)
+    cmd("page-access", "limit a page to user groups (no --groups = every signed-in user)",
+        lambda sp: sp.add_argument("page", help="page id, route or name"), groups,
+        lambda sp: sp.add_argument("--require-login", choices=["yes", "no"]), yes)
+    cmd("user-fields", "define ALL custom user fields: JSON [{name, type, options, ...}] or @file",
+        lambda sp: sp.add_argument("fields"), yes)
+    cmd("signup", "login and sign-up settings", lambda sp: sp.add_argument("--auth", help="JSON authentication keys"),
+        lambda sp: sp.add_argument("--default-group"),
+        lambda sp: sp.add_argument("--login-action", help="JSON list of steps"),
+        lambda sp: sp.add_argument("--signup-action", help="JSON list of steps"), yes)
     # apps as code
     base = lambda sp: sp.add_argument("--dir", default="apps", help="base folder (default: apps/)")  # noqa: E731
     cmd("pull", "write the app's pages, settings and data sources as JSON files", base)
@@ -264,11 +291,44 @@ def main(argv=None) -> int:
             sub = (cfg.get("app") or {}).get("subdomain")
             r = check_page(sub, f.page(app, a.page_id)["route"], a.output_dir, signed_in=a.signed_in,
                            viewports=tuple(v.strip() for v in a.viewports.split(",")),
-                           fill=load_json(a.fill) if a.fill else None, submit=a.submit, expect=a.expect)
+                           fill=load_json(a.fill) if a.fill else None, submit=a.submit, expect=a.expect,
+                           absent=a.absent,
+                           login_link=None if a.as_user is None else f.user_session_url(
+                               app, int(a.as_user) if a.as_user.isdigit() else a.as_user))
             for v in r["viewports"].values():
                 v["text"] = v["text"][:400] + ("…" if len(v["text"]) > 400 else "")
             out(r)
             return 0 if r["ok"] else 1
+        elif c == "users":
+            out(f.list_users(app))
+        elif c in ("user-create", "user-update"):
+            split = lambda v: None if v is None else [x.strip() for x in v.split(",") if x.strip()]  # noqa: E731
+            fields = load_json(a.fields) if a.fields else None
+            if c == "user-create":
+                out(f.create_user(app, a.email, a.first_name, a.last_name, groups=split(a.groups) or [],
+                                  fields=fields, dry_run=dry))
+            else:
+                out(f.update_user(app, a.user_id, a.first_name, a.last_name, groups=split(a.groups),
+                                  fields=fields, dry_run=dry))
+        elif c == "user-delete":
+            out(f.delete_user(app, a.user_id, confirm_email=a.confirm_email, dry_run=dry))
+        elif c == "user-link":
+            print(f.user_login_link(app, a.user_id))
+        elif c == "user-groups":
+            out(f.set_user_groups(app, load_json(a.groups), dry_run=dry))
+        elif c == "page-access":
+            pref = int(a.page) if a.page.isdigit() else a.page
+            gs = [x.strip() for x in a.groups.split(",") if x.strip()] if a.groups else []
+            rl = None if a.require_login is None else a.require_login == "yes"
+            out(f.set_page_access(app, pref, gs, require_login=rl, dry_run=dry))
+        elif c == "user-fields":
+            out(f.set_user_fields(app, load_json(a.fields), dry_run=dry))
+        elif c == "signup":
+            out(f.set_signup_settings(app, authentication=load_json(a.auth) if a.auth else None,
+                                      default_group=a.default_group,
+                                      login_action=load_json(a.login_action) if a.login_action else None,
+                                      signup_action=load_json(a.signup_action) if a.signup_action else None,
+                                      dry_run=dry))
         elif c in ("pull", "diff", "push"):
             from . import appcode
             if c == "pull":

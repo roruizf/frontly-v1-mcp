@@ -21,7 +21,7 @@ COMMON_PROPS = {
     "fieldData", "columnData", "clickAction", "recordClickAction", "borderStyle", "borderColor",
     "borderRadius", "padding", "minHeight", "width", "height", "hideHeader", "labelColor", "fontColor",
     "visibleFiltersTheme", "showRecordCount", "isCustomBlock", "customBlock", "reusableBlockId",
-    "fillRemainingSpace", "margin", "parentComponentId", "removeFromLayout", "content",
+    "fillRemainingSpace", "margin", "parentComponentId", "removeFromLayout", "content", "userGroups",
 }
 # Components found in real pages even though they are not in the panel registry.
 EXTRA_COMPONENTS = {"DataGrid", "MultiForm", "CustomBlock", "Menu", "Layout"}
@@ -120,9 +120,28 @@ def validate_page(page: dict, config: dict | None = None) -> tuple[list[str], li
     new_layout = bool(page.get("newLayoutSystem"))
     containers = {b.get("id") for b in blocks if b.get("componentId") in ("Row", "Column", "Layout")}
 
+    group_ids = {g.get("id") for g in ((config or {}).get("app") or {}).get("user_groups") or []}
+
+    def check_groups(tag: str, obj: dict) -> None:
+        if "userGroupPermissions" in obj:
+            warns.append(f"{tag}: userGroupPermissions is only the editor's field name; the stored key is "
+                         "userGroups: [group ids] (set_page_access)")
+        ug = obj.get("userGroups")
+        if ug is None:
+            return
+        if not isinstance(ug, list):
+            errs.append(f"{tag}: userGroups must be a list of user group ids")
+        elif config is not None:
+            missing = [g for g in ug if g not in group_ids]
+            if missing:
+                warns.append(f"{tag}: userGroups {missing} are not user groups of the app (ignored at runtime)")
+
+    check_groups("page", page)
+
     for b in blocks:
         bid, comp = b.get("id"), b.get("componentId")
         tag = f"block {bid} ({comp})"
+        check_groups(tag, b)
         ds_ref = b.get("spreadsheet")
         if (sources and not page.get("requireLogin") and ds_ref in sources
                 and not sources[ds_ref].get("allow_public_access")

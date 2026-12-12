@@ -526,3 +526,125 @@ def test_validator_modal_form_values_menu_rules():
     text = " ".join(errs + warns)
     assert "menu item" in text and "button value=8" in text and "set blockId" in text
     assert "FORM_VALUES needs blocks" in text and "increment.1" in text
+
+
+# ---------------------------------------------------------------- users and access (Phase 11)
+def _users_env(tmp_path, monkeypatch):
+    monkeypatch.setattr(fclient, "BACKUP_DIR", tmp_path / "backups")
+    srv = FakeServer()
+    users = [{"id": 1, "email": "owner@example.com", "role": "owner", "user_groups": {}}]
+    orig = srv.__class__.__call__
+
+    def handler(req):
+        body = json.loads(req.content) if req.content else None
+        path = req.url.path
+        if path.startswith("/admin_") or path == "/client_user_magic_link/":
+            srv.calls.append((req.method, path, body))
+        if path == "/admin_users_list/":
+            return httpx.Response(200, json=users)
+        if path == "/admin_create_user/":
+            assert body["role"] == "user" and body["password"]
+            u = {"id": 100 + len(users), **{k: v for k, v in body.items() if k != "password"}}
+            users.append(u)
+            return httpx.Response(200, json={"new_user": u})
+        if path == "/admin_edit_user/":
+            u = next(u for u in users if u["id"] == body["id"])
+            u.update(body)
+            return httpx.Response(200, json={})
+        if path == "/admin_delete_user/":
+            users[:] = [u for u in users if u["id"] != body["id"]]
+            return httpx.Response(200, json={})
+        if path == "/client_user_magic_link/":
+            return httpx.Response(200, json={"link": f"https://test.frontly.ai?magic=secret{body['id']}"})
+        if path == "/client_login/":
+            assert "Authorization" not in req.headers and body["domain"] == "test.frontly.ai"
+            ok = body["password"] == "pw-test"
+            return httpx.Response(200, json={"token": "tok", "user": {}} if ok else
+                                  {"error": "Invalid email or password", "code": 1})
+        return orig(srv, req)
+    return Frontly(token="test-token", transport=httpx.MockTransport(handler)), srv, users
+
+
+def test_user_groups_page_access_and_fields(tmp_path, monkeypatch):
+    f, srv, _ = _users_env(tmp_path, monkeypatch)
+    dry = f.set_user_groups(1, [{"name": "Managers", "defaultPage": "home"}, {"name": "Team"}], dry_run=True)
+    assert srv.count("POST", "/app_settings/") == 0
+    assert [(g["id"], g.get("defaultPage")) for g in dry["user_groups"]] == [(1, 100), (2, None)]
+    f.set_user_groups(1, [{"name": "Managers", "defaultPage": "home"}, {"name": "Team"}])
+    # same names keep their ids; a left-out group is reported as removed
+    r = f.set_user_groups(1, [{"name": "team", "defaultPage": None}, {"name": "Clients"}], dry_run=True)
+    assert [g["id"] for g in r["user_groups"]] == [2, 3] and r["removed"] == ["Managers"]
+    with pytest.raises(FrontlyError):
+        f.set_page_access(1, "home", ["Nobody"], dry_run=True)
+    res = f.set_page_access(1, "home", ["Managers"], require_login=True)
+    page = next(p for p in srv.cfg["pages"] if p["id"] == 100)
+    assert page["userGroups"] == [1] and page["requireLogin"] is True and res["saved"]
+    f.set_page_access(1, 100, [])
+    assert "userGroups" not in next(p for p in srv.cfg["pages"] if p["id"] == 100)
+    with pytest.raises(FrontlyError):
+        f.set_user_fields(1, [{"name": "email"}], dry_run=True)
+    with pytest.raises(FrontlyError):
+        f.set_user_fields(1, [{"name": "Team", "type": "Select"}], dry_run=True)
+    f.set_user_fields(1, [{"name": "Team", "type": "Select", "options": [{"label": "A", "value": "A"}]}])
+    assert srv.cfg["app"]["user_schema"][0]["id"] == 1
+
+
+def test_users_create_update_delete_link(tmp_path, monkeypatch):
+    f, srv, users = _users_env(tmp_path, monkeypatch)
+    f.set_user_groups(1, [{"name": "Team"}])
+    f.set_user_fields(1, [{"name": "Team role"}])
+    assert f.create_user(1, "ana@example.com", "Ana", groups=["team"], dry_run=True)["would_create"][
+        "user_groups"] == {"1": [1]}
+    assert srv.count("POST", "/admin_create_user/") == 0
+    with pytest.raises(FrontlyError):
+        f.create_user(1, "ana@example.com", fields={"Unknown": 1})
+    new = f.create_user(1, "ana@example.com", "Ana", groups=["Team"], fields={"Team role": "lead"})["created"]
+    assert "password" not in new and new["Team role"] == "lead"
+    assert f.list_users(1)[1]["groups"] == ["Team"]
+    up = f.update_user(1, new["id"], groups=[], dry_run=True)
+    assert up["changes"]["user_groups"]["to"] == {"1": []} and srv.count("POST", "/admin_edit_user/") == 0
+    f.update_user(1, new["id"], last_name="Example")
+    assert users[1]["last_name"] == "Example"
+    assert "magic=" in f.user_login_link(1, new["id"])
+    with pytest.raises(FrontlyError):
+        f.user_login_link(1, 1)  # never for the owner
+    with pytest.raises(FrontlyError):
+        f.delete_user(1, 1, confirm_email="owner@example.com")  # never the owner
+    other = Frontly(token="test-token", transport=f.http._transport)
+    with pytest.raises(FrontlyError):
+        other.delete_user(1, new["id"])  # not created in that session, no confirmation
+    assert f.delete_user(1, new["id"], dry_run=True)["dry_run"]
+    f.delete_user(1, new["id"])
+    assert len(users) == 1
+
+
+def test_signup_settings_and_group_validation(tmp_path, monkeypatch):
+    f, srv, _ = _users_env(tmp_path, monkeypatch)
+    srv.cfg["app"]["authentication"] = {"enableSignup": False, "loginHeader": "Hi"}
+    f.set_user_groups(1, [{"name": "Team"}])
+    with pytest.raises(FrontlyError):
+        f.set_signup_settings(1, authentication={"nope": 1}, dry_run=True)
+    r = f.set_signup_settings(1, authentication={"enableSignup": True}, default_group="Team",
+                              signup_action=[{"type": "NAVIGATE", "destination": "page", "page": 100}])
+    app = srv.cfg["app"]
+    assert app["authentication"] == {"enableSignup": True, "loginHeader": "Hi"}
+    assert app["default_user_group"] == 1 and app["user_signup_action"]["steps"][0]["id"] == 1 and r["saved"]
+    page = {"id": 100, "name": "Home", "route": "home", "userGroups": [1, 9], "blocks": [
+        {"id": 1, "componentId": "Text", "userGroupPermissions": [1]}], "actions": []}
+    _, warns = f.validate_page(page, 1)
+    text = " ".join(warns)
+    assert "[9] are not user groups" in text and "stored key is userGroups" in text
+
+
+def test_user_session_url_logs_in_with_test_password(tmp_path, monkeypatch):
+    f, srv, _ = _users_env(tmp_path, monkeypatch)
+    monkeypatch.setenv("FRONTLY_TEST_USER_PASSWORD", "pw-test")
+    new = f.create_user(1, "omar@example.com", "Omar")["created"]
+    assert next(c for c in srv.calls if c[1] == "/admin_create_user/")[2]["password"] == "pw-test"
+    assert f.user_session_url(1, "omar@example.com") == "https://test.frontly.ai/?magic=tok"
+    with pytest.raises(FrontlyError):
+        f.user_session_url(1, new["id"], password="wrong")
+    with pytest.raises(FrontlyError):
+        f.user_session_url(1, 1)  # not the owner
+    monkeypatch.delenv("FRONTLY_TEST_USER_PASSWORD")
+    assert "magic=secret" in f.user_session_url(1, new["id"])  # falls back to the login link

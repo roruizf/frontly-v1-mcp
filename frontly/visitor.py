@@ -67,8 +67,12 @@ def _fill(pg, label: str, value) -> str:
 def check_page(subdomain: str, route: str, out_dir: str | Path, signed_in: bool = False,
                viewports: tuple[str, ...] = ("desktop", "phone"), fill: dict | None = None,
                submit: str | None = None, wait: float = 8.0, after_submit_wait: float = 15.0,
-               expect: list[str] | None = None) -> dict:
-    """expect: texts that must be visible at the end (a result label, an error message for a negative test)."""
+               expect: list[str] | None = None, login_link: str | None = None,
+               absent: list[str] | None = None) -> dict:
+    """expect: texts that must be visible at the end (a result label, an error message for a negative test).
+    absent: texts that must NOT be visible (another user's rows, a page link a group must not see).
+    login_link: a user's login link (user_login_link): the page is visited signed in as that user. The link is
+    never returned or written to the report."""
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as e:  # pragma: no cover
@@ -83,8 +87,8 @@ def check_page(subdomain: str, route: str, out_dir: str | Path, signed_in: bool 
         url += f"?magic={token}"
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    report: dict = {"page": f"https://{subdomain}.frontly.ai/{route.strip('/')}", "signed_in": signed_in,
-                    "viewports": {}}
+    report: dict = {"page": f"https://{subdomain}.frontly.ai/{route.strip('/')}",
+                    "signed_in": "as an end user" if login_link else signed_in, "viewports": {}}
     with sync_playwright() as p:
         try:
             b = p.chromium.launch()
@@ -99,7 +103,14 @@ def check_page(subdomain: str, route: str, out_dir: str | Path, signed_in: bool 
                 pg.on("pageerror", lambda e: js_errors.append(str(e)[:200]))
                 pg.on("response", lambda r: failed.append(f"{r.status} {r.url.split('?')[0]}")
                       if r.status >= 400 else None)
-                pg.goto(url, wait_until="networkidle", timeout=60000)
+                if login_link and "magic=" in login_link:  # a session token: open the page with it directly
+                    pg.goto(url + "?magic=" + login_link.split("magic=", 1)[1].split("&")[0],
+                            wait_until="networkidle", timeout=60000)
+                else:
+                    if login_link:
+                        pg.goto(login_link, wait_until="networkidle", timeout=60000)
+                        pg.wait_for_timeout(4000)
+                    pg.goto(url, wait_until="networkidle", timeout=60000)
                 pg.wait_for_timeout(int(wait * 1000))
                 r: dict = {"final_url": pg.url.split("?")[0]}
                 if fill:
@@ -121,8 +132,10 @@ def check_page(subdomain: str, route: str, out_dir: str | Path, signed_in: bool 
                 r["required_messages"] = len(REQUIRED_RE.findall(text))
                 r["text"] = re.sub(r"\n{2,}", "\n", text)[:3000]
                 r["missing_expected"] = [e for e in (expect or []) if e not in text]
+                r["unexpected_present"] = [e for e in (absent or []) if e in text]
                 r["js_errors"] = js_errors[:5]
-                r["failed_requests"] = [f for f in failed if "magic=" not in f][:10]
+                r["failed_requests"] = [f for f in failed if "magic=" not in f
+                                        and not (login_link and f.endswith(login_link.split("?")[0]))][:10]
                 shot = out_dir / f"{route.strip('/').replace('/', '_') or 'home'}-{vp}.png"
                 pg.screenshot(path=str(shot), full_page=True)
                 r["screenshot"] = str(shot)
@@ -131,7 +144,7 @@ def check_page(subdomain: str, route: str, out_dir: str | Path, signed_in: bool 
         finally:
             b.close()
     report["ok"] = all(not v["js_errors"] and not v.get("not_filled") and v.get("submitted", True)
-                       and not v["missing_expected"]
+                       and not v["missing_expected"] and not v["unexpected_present"]
                        and (not submit or expect or v["required_messages"] == 0)
                        for v in report["viewports"].values())
     return report

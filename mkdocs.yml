@@ -75,6 +75,7 @@ nav:
       - guide/building-pages.md
       - Data and Google Sheets: guide/data.md
       - Forms, field types and validation: guide/fields.md
+      - Users and access: guide/users.md
       - Testing like a visitor: guide/testing.md
       - Apps as code: guide/apps-as-code.md
       - Themes and design: guide/themes.md

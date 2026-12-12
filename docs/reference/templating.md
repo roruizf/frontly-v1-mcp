@@ -27,7 +27,7 @@ params. Read from the editor bundle's template resolver and checked live on the 
 | `step.<N>` / `step.<N>.<field>` | output of the N-th step of the running action (1-based). `GOOGLE get` returns the row, `JAVASCRIPT` its `return` value, `LOGIC` the new list, `OPEN_AI` `response` (or the object fields), `WEB_SCRAPER` the page text | ✓ (GOOGLE, JAVASCRIPT, LOGIC) |
 | `cookies.<key>` | browser cookie (`SET_COOKIE`) | ✓ |
 | `time.now`, `time.today` | current date-time / date in the app date format | ✓ (`time.now` in the quote page) |
-| `user.<field>` | signed-in user: `id`, `email`, `first_name`, `last_name`, `role`, `user_groups`, `user_group_names`, custom user fields, users-table columns | |
+| `user.<field>` | signed-in user: `id`, `email`, `first_name`, `last_name`, `role`, `user_groups`, `user_group_names`, custom user fields (by name), users-table columns ([Users and access](../guide/users.md)) | ✓ (`first_name`, custom field `Team`) |
 | `content.<key>` | content library text | |
 | `custom.<key>` | custom variable (app settings) | |
 | `spreadsheets.<data source id>.<cell>` | a cell of a Google Sheet | |
@@ -41,8 +41,9 @@ calculator](../examples/quote-calculator.md)).
 
 ## Filtering by the signed-in user
 
-A hidden filter such as `{"Owner": "{{ user.email }}"}` (with the `filters` shorthand) limits a block to the user's
-rows (help A/7971258). Not verified yet: the demo app has no users.
+A hidden filter such as `{"Owner": "{{ user.first_name }}"}` (with the `filters` shorthand) limits a block to the
+user's rows (help A/7971258). ✓ on the demo's *My tasks* page: the test user Omar sees only his task. See
+[Users and access](../guide/users.md).
 
 ## Display conditions
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased (Phase 11 → 0.2.0)
+
+- **[Users and access](../guide/users.md)**: custom user fields (`set_user_fields`), user groups with a default
+  page (`set_user_groups`), page access by group (`set_page_access`), end users (`list_users`, `create_user`,
+  `update_user`, `delete_user`), login and sign-up settings (`set_signup_settings`), `user_login_link`, and
+  `check_page(as_user=..., absent=[...])` to visit a page signed in as a test user. Verified on the demo app:
+  a signed-in user with **no group sees every page**.
+- Validator: `userGroups` that are not groups of the app; `userGroupPermissions` (the editor's field name) saved
+  instead of `userGroups`.
+
 ## Unreleased (Phase 10: coverage)
 
 - **[Coverage of Frontly V1](../reference/coverage.md)**: 125 features from the editor code, Frontly's help center and

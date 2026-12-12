@@ -25,15 +25,15 @@ Built in Phase 10 (2026-12-12) from three sources:
 | Area | Rows | Supported | Partial | Gap | Out of scope |
 |---|---|---|---|---|---|
 | App settings and navigation | 16 | 4 | 6 | 5 | 1 |
-| Users and access | 12 | 1 | 2 | 9 | 0 |
+| Users and access | 12 | 8 | 1 | 3 | 0 |
 | Data sources | 14 | 5 | 3 | 4 | 2 |
 | Blocks (34 types in 31 rows) | 31 | 24 | 4 | 3 | 0 |
 | Action steps | 25 | 14 | 11 | 0 | 0 |
-| Templating and logic | 10 | 6 | 2 | 2 | 0 |
+| Templating and logic | 10 | 7 | 1 | 2 | 0 |
 | Integrations | 7 | 0 | 3 | 1 | 3 |
 | Styling and mobile | 5 | 3 | 2 | 0 | 0 |
 | Publishing | 5 | 3 | 1 | 0 | 1 |
-| **Total** | **125** | **60** | **34** | **24** | **7** |
+| **Total** | **125** | **68** | **32** | **18** | **7** |
 
 Plan limits are described at the end.
 
@@ -68,16 +68,16 @@ The editor's Settings page has 15 sections (bundle: option list with `general`, 
 | Feature | Source | Understood | Tool | Verified live | Status |
 |---|---|---|---|---|---|
 | Page `requireLogin` | page props; help A/7971488 | [Building pages](../guide/building-pages.md) | `save_page`, `compose_page` | yes | supported |
-| Enable sign-up (`authentication.enableSignup`), default user group | bundle `K0r` | here | `update_app_settings` (raw) | – | partial |
-| Login and sign-up action chains (`user_login_action`, `user_signup_action`) | bundle `K0r`; help A/8534250 | here | – | – | gap |
-| User groups (`app.user_groups`) | bundle `n2r`; help A/7982162 | here | – | – | gap |
-| Page access by group (`userGroupPermissions` on pages and blocks) | bundle page panel; help A/7982162 | here | – | – | gap |
-| Custom user fields (`user_schema`) | bundle `F0r`; help A/8768132 | here | – | – | gap |
+| Enable sign-up (`authentication.enableSignup`), default user group, login page texts | bundle `K0r`, `X0r` | [Users](../guide/users.md) | `set_signup_settings` | login header and default group set; header shown on `/login` | supported |
+| Login and sign-up action chains (`user_login_action`, `user_signup_action`) | bundle `K0r`; help A/8534250 | [Users](../guide/users.md) | `set_signup_settings(login_action=, signup_action=)` | – (saved shape tested offline) | partial |
+| User groups (`app.user_groups`, default page per group, conditions) | bundle `n2r`, runtime `ud`; help A/7982162 | [Users](../guide/users.md) | `set_user_groups` | yes: Team, Managers | supported |
+| Page and block access by group (stored `userGroups`; the panel calls it `userGroupPermissions`) | bundle page panel, runtime `ud`; help A/7982162 | [Users](../guide/users.md) | `set_page_access`, `update_block`; validator | yes: as a Team, Managers and group-less user | supported |
+| Custom user fields (`user_schema`) | bundle `F0r`; help A/8768132 | [Users](../guide/users.md) | `set_user_fields`, `create_user(fields=)` | yes: `{{ user.Team }}` shown | supported |
 | Users table from a data source (`users_sheet_config`) | bundle; help A/8768132 | here | – | – | gap |
 | Profile editing (`enable_edit_profile`, `users_sheet_edit_profile_fields`) | bundle `P0r`; help A/8938381 | here | – | – | gap |
-| App users: list, create, edit, delete | bundle `/admin_users_list/`, `/admin_create_user/`, `/admin_edit_user/`, `/admin_delete_user/` | endpoint names | – | – | gap |
-| Login link for a user (magic link) | bundle `/client_user_magic_link/ {id}`; not in help | here | `check_page(signed_in)` uses the editor's own link | signed-in visit yes | partial |
-| Data filtered by the signed-in user (hidden filter `{{ user.<field> }}`) | help A/7971258 | [Templating](templating.md) | `filters` shorthand | – | gap (needs users to test) |
+| App users: list, create, edit, delete | bundle `lKr`: `/admin_users_list/`, `/admin_create_user/`, `/admin_edit_user/`, `/admin_delete_user/` | [Users](../guide/users.md) | `list_users`, `create_user`, `update_user`, `delete_user` (end users only) | list, create, edit yes; delete offline only | supported |
+| Sign in as a user (test) / login link | `/client_login/` (live login form), `/client_user_magic_link/ {id}` | [Users](../guide/users.md) | `check_page(as_user=)`, `user_login_link` | login yes; the link answers "This feature is not enabled" on the demo's plan | supported |
+| Data filtered by the signed-in user (hidden filter `{{ user.<field> }}`) | help A/7971258 | [Users](../guide/users.md) | `filters` shorthand | yes: Omar sees only his task | supported |
 | Record permissions (create / edit / delete, conditional) | help A/8589605; block props `editConditions` etc. | catalog | `save_page` | – | gap |
 
 ## Data sources
@@ -187,7 +187,7 @@ Details and gotchas in [Templating](templating.md).
 | `{{ step.N... }}` | bundle | yes | supported |
 | `{{ cookies.x }}`, `{{ time.now }}`, `{{ time.today }}` | bundle; help A/8437663 | yes | supported |
 | `{{ x \|\| fallback }}` | bundle regex | yes | supported |
-| `{{ user.x }}`, `{{ user.user_group_names }}` | bundle | – | partial (needs users) |
+| `{{ user.x }}`, `{{ user.user_group_names }}` | bundle | yes (`first_name`, custom field) | supported |
 | `{{ spreadsheets.<id>.<cell> }}`, `{{ block.<id>... }}`, `{{ row_count }}`, `{{ windowWidth }}`, `{{ env.x }}` | bundle; help A/11083720 | – | partial |
 | `{{ content.x }}`, `{{ custom.x }}` | bundle | – | gap (need content library / custom variables) |
 | Display conditions and operators (pages, blocks, fields, steps) | help A/8328474, A/7974066 | – | gap: shape known, no shorthand or validator |

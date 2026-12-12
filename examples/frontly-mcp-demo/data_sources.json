@@ -28,6 +28,10 @@
       {
        "label": "Lucas",
        "value": "Lucas"
+      },
+      {
+       "label": "Omar",
+       "value": "Omar"
       }
      ],
      "type": "text"

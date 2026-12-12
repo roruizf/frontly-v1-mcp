@@ -373,10 +373,14 @@ def set_data_source_options(data_source_id: int, options: dict, app_id: int | No
 @mcp.tool()
 def check_page(page_id: int, app_id: int | None = None, signed_in: bool = False,
                viewports: list[str] | None = None, fill: dict | None = None, submit: str | None = None,
-               expect: list[str] | None = None) -> list:
-    """Visitor test of the LIVE page on desktop and phone: signed out by default (a public visitor), optional
-    fill ({"Field label": value}; True switches a switch on) and submit (button text), then reports JS errors,
-    failed requests, 'required' messages, missing expected texts, and returns the phone screenshot.
+               expect: list[str] | None = None, absent: list[str] | None = None,
+               as_user: str | None = None) -> list:
+    """Visitor test of the LIVE page on desktop and phone: signed out by default (a public visitor),
+    signed_in=True as the editor user, or as_user=<end user id or e-mail> signed in as that app user (to test user
+    groups and data filtered by {{ user.x }}; uses FRONTLY_TEST_USER_PASSWORD, or the login link where the plan
+    allows it). Optional fill ({"Field label": value}; True switches a switch on) and
+    submit (button text). Reports JS errors, failed requests, 'required' messages, missing `expect` texts and
+    present `absent` texts, and returns the phone screenshot.
     Submitting a form or calculator really writes data: delete test rows afterwards (delete_row)."""
     import tempfile
 
@@ -386,8 +390,11 @@ def check_page(page_id: int, app_id: int | None = None, signed_in: bool = False,
     f = fc()
     sub = (f.config(aid).get("app") or {}).get("subdomain")
     out = Path(tempfile.mkdtemp(prefix="frontly-check-"))
+    link = f.user_session_url(aid, int(as_user) if str(as_user).isdigit() else as_user) \
+        if as_user is not None else None
     r = run(sub, f.page(aid, page_id)["route"], out, signed_in=signed_in,
-            viewports=tuple(viewports or ("desktop", "phone")), fill=fill, submit=submit, expect=expect)
+            viewports=tuple(viewports or ("desktop", "phone")), fill=fill, submit=submit, expect=expect,
+            login_link=link, absent=absent)
     for v in r["viewports"].values():
         v["text"] = v["text"][:1500]
     shot = (r["viewports"].get("phone") or next(iter(r["viewports"].values())))["screenshot"]
@@ -417,6 +424,83 @@ def push_app(app_id: int | None = None, base_dir: str = "apps", pages: list[str]
     data sources are never pushed."""
     from . import appcode
     return appcode.push(fc(), _app(app_id), base_dir, pages=pages, dry_run=dry_run)
+
+
+# ------------------------------------------------------------------ users and access
+@mcp.tool()
+def list_users(app_id: int | None = None) -> list[dict]:
+    """App users (owner, admins, end users) with their groups in this app. Contains personal data: do not
+    copy it into public files."""
+    return fc().list_users(_app(app_id))
+
+
+@mcp.tool()
+def create_user(email: str, first_name: str = "", last_name: str = "", groups: list | None = None,
+                fields: dict | None = None, app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Create an END USER (role user) of the app with user groups (names or ids) and custom user field values.
+    No password is returned: sign in as the user with check_page(as_user=id) or user_login_link. Test users:
+    invented names and @example.com addresses. dry_run=True by default."""
+    return fc().create_user(_app(app_id), email, first_name, last_name, groups=groups, fields=fields,
+                            dry_run=dry_run)
+
+
+@mcp.tool()
+def update_user(user_id: int, first_name: str | None = None, last_name: str | None = None,
+                groups: list | None = None, fields: dict | None = None, app_id: int | None = None,
+                dry_run: bool = True) -> dict:
+    """Change an end user's name, groups in this app (the list replaces them) or custom field values."""
+    return fc().update_user(_app(app_id), user_id, first_name, last_name, groups=groups, fields=fields,
+                            dry_run=dry_run)
+
+
+@mcp.tool()
+def delete_user(user_id: int, confirm_email: str | None = None, app_id: int | None = None,
+                dry_run: bool = True) -> dict:
+    """Delete an end user (irreversible). Only users created in this session, or with confirm_email equal to the
+    user's e-mail AND the owner's explicit approval. Never owners or admins."""
+    return fc().delete_user(_app(app_id), user_id, confirm_email=confirm_email, dry_run=dry_run)
+
+
+@mcp.tool()
+def user_login_link(user_id: int, app_id: int | None = None) -> str:
+    """One-click login link of an end user (the editor's "Get Login Link"). It signs in as that user: share it
+    only with that user, never put it in files or logs."""
+    return fc().user_login_link(_app(app_id), user_id)
+
+
+@mcp.tool()
+def set_user_groups(groups: list[dict], app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Define ALL user groups of the app: [{"name": "Managers", "defaultPage": "<route>", "conditions": [...]}].
+    Existing groups keep their id (matched by name); groups left out are removed. Then use set_page_access,
+    block `userGroups`, create_user(groups=...). A signed-in user with NO group sees every page."""
+    return fc().set_user_groups(_app(app_id), groups, dry_run=dry_run)
+
+
+@mcp.tool()
+def set_page_access(page: str, groups: list | None = None, require_login: bool | None = None,
+                    app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Limit a page (id, route or name) to user groups (names or ids; empty = every signed-in user) and
+    optionally set requireLogin. Pages with groups also disappear from the navigation of other users."""
+    return fc().set_page_access(_app(app_id), page, groups, require_login=require_login, dry_run=dry_run)
+
+
+@mcp.tool()
+def set_user_fields(fields: list[dict], app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Define ALL custom user fields: [{"name": "Team", "type": "Input"|"Select"|"DateTimePicker"|"Switch",
+    "options": [{"label","value"}], "defaultValue", "includeInSignup": bool, "editableByUser": bool}].
+    Read them in pages as {{ user.<name> }}."""
+    return fc().set_user_fields(_app(app_id), fields, dry_run=dry_run)
+
+
+@mcp.tool()
+def set_signup_settings(authentication: dict | None = None, default_group: str | None = None,
+                        login_action: list | None = None, signup_action: list | None = None,
+                        app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Login and sign-up: authentication {enableSignup, requireTerms, termsText, termsLinkText, termsLink,
+    loginHeader, signupHeader, emailLabel, passwordLabel, ...} (merged), default_group for new sign-ups ("" =
+    none), login_action / signup_action = list of action steps run after login / sign-up."""
+    return fc().set_signup_settings(_app(app_id), authentication=authentication, default_group=default_group,
+                                    login_action=login_action, signup_action=signup_action, dry_run=dry_run)
 
 
 def main() -> None:

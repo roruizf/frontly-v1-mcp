@@ -50,6 +50,15 @@ usage: frontly [-h] [--app APP] command ...
 | [`row-delete`](#row-delete) | delete a row (shows it first) |
 | [`quote`](#quote) | test a QuoteCalculator sheet: WRITES the input cells, reads the result cells |
 | [`check-page`](#check-page) | visitor test of a live page: desktop + phone, optional fill and submit (needs Playwright) |
+| [`users`](#users) | app users and their groups (personal data: keep out of public files) |
+| [`user-create`](#user-create) | create an end user (no password is shown; use user-link) |
+| [`user-update`](#user-update) | change an end user's name, groups (replaced) or custom fields |
+| [`user-delete`](#user-delete) | delete an end user (irreversible; needs the exact e-mail) |
+| [`user-link`](#user-link) | one-click login link of an end user (signs in as them: do not share) |
+| [`user-groups`](#user-groups) | define ALL user groups: JSON [{name, defaultPage, conditions}] or @file |
+| [`page-access`](#page-access) | limit a page to user groups (no --groups = every signed-in user) |
+| [`user-fields`](#user-fields) | define ALL custom user fields: JSON [{name, type, options, ...}] or @file |
+| [`signup`](#signup) | login and sign-up settings |
 | [`pull`](#pull) | write the app's pages, settings and data sources as JSON files |
 | [`diff`](#diff) | compare the local files with the live app |
 | [`push`](#push) | save changed pages from the local files (validated, backed up) |
@@ -570,6 +579,7 @@ visitor test of a live page: desktop + phone, optional fill and submit (needs Pl
 frontly check-page [-h] [-o OUTPUT_DIR] [--signed-in]
                           [--viewports VIEWPORTS] [--fill FILL]
                           [--submit SUBMIT] [--expect EXPECT]
+                          [--absent ABSENT] [--as-user AS_USER]
                           page_id
 ```
 
@@ -582,6 +592,143 @@ frontly check-page [-h] [-o OUTPUT_DIR] [--signed-in]
 | `--fill` | JSON {"Field label": value} or @file |  |
 | `--submit` | text of the button to press |  |
 | `--expect` | text that must be visible at the end |  |
+| `--absent` | text that must NOT be visible |  |
+| `--as-user` | visit signed in as this end user (id or e-mail; uses FRONTLY_TEST_USER_PASSWORD) |  |
+
+## users
+
+app users and their groups (personal data: keep out of public files)
+
+```text
+frontly users [-h]
+```
+
+## user-create
+
+create an end user (no password is shown; use user-link)
+
+```text
+frontly user-create [-h] [--first-name FIRST_NAME]
+                           [--last-name LAST_NAME] [--groups GROUPS]
+                           [--fields FIELDS] [--yes]
+                           email
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `email` |  |  |
+| `--first-name` |  | `` |
+| `--last-name` |  | `` |
+| `--groups` | comma-separated group names or ids |  |
+| `--fields` | JSON {custom field: value} |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## user-update
+
+change an end user's name, groups (replaced) or custom fields
+
+```text
+frontly user-update [-h] [--first-name FIRST_NAME]
+                           [--last-name LAST_NAME] [--groups GROUPS]
+                           [--fields FIELDS] [--yes]
+                           user_id
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `user_id` |  |  |
+| `--first-name` |  |  |
+| `--last-name` |  |  |
+| `--groups` | comma-separated group names or ids |  |
+| `--fields` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## user-delete
+
+delete an end user (irreversible; needs the exact e-mail)
+
+```text
+frontly user-delete [-h] --confirm-email CONFIRM_EMAIL [--yes] user_id
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `user_id` |  |  |
+| `--confirm-email` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## user-link
+
+one-click login link of an end user (signs in as them: do not share)
+
+```text
+frontly user-link [-h] user_id
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `user_id` |  |  |
+
+## user-groups
+
+define ALL user groups: JSON [{name, defaultPage, conditions}] or @file
+
+```text
+frontly user-groups [-h] [--yes] groups
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `groups` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## page-access
+
+limit a page to user groups (no --groups = every signed-in user)
+
+```text
+frontly page-access [-h] [--groups GROUPS] [--require-login {yes,no}]
+                           [--yes]
+                           page
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `page` | page id, route or name |  |
+| `--groups` | comma-separated group names or ids |  |
+| `--require-login` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## user-fields
+
+define ALL custom user fields: JSON [{name, type, options, ...}] or @file
+
+```text
+frontly user-fields [-h] [--yes] fields
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `fields` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## signup
+
+login and sign-up settings
+
+```text
+frontly signup [-h] [--auth AUTH] [--default-group DEFAULT_GROUP]
+                      [--login-action LOGIN_ACTION]
+                      [--signup-action SIGNUP_ACTION] [--yes]
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `--auth` | JSON authentication keys |  |
+| `--default-group` |  |  |
+| `--login-action` | JSON list of steps |  |
+| `--signup-action` | JSON list of steps |  |
+| `--yes` | really write (otherwise dry run) |  |
 
 ## pull
 

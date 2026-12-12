@@ -6,7 +6,8 @@
  "allow_delete_user_webhook": false,
  "allow_edit_user_webhook": false,
  "authentication": {
-  "enableSignup": false
+  "enableSignup": false,
+  "loginHeader": "Sign in to the Northwind portal"
  },
  "authorized_install_emails": "",
  "cache_ttl": 3600,
@@ -26,7 +27,7 @@
   "inputTime": "HH:mm"
  },
  "default_page": 100865,
- "default_user_group": 0,
+ "default_user_group": 1,
  "deleted_at": null,
  "disable_admin_animations": false,
  "disable_login_default_page": false,
@@ -139,10 +140,39 @@
  "timezone": "",
  "total_asset_storage": 0,
  "translations": null,
- "updated_date": "2026-12-12 14:52:44.953474+00:00",
- "user_groups": null,
+ "updated_date": "2026-12-12 16:12:10.640827+00:00",
+ "user_groups": [
+  {
+   "defaultPage": 100876,
+   "id": 1,
+   "name": "Team"
+  },
+  {
+   "defaultPage": 100877,
+   "id": 2,
+   "name": "Managers"
+  }
+ ],
  "user_login_action": null,
- "user_schema": null,
+ "user_schema": [
+  {
+   "editableByUser": false,
+   "id": 1,
+   "includeInSignup": false,
+   "name": "Team",
+   "options": [
+    {
+     "label": "Design",
+     "value": "Design"
+    },
+    {
+     "label": "Development",
+     "value": "Development"
+    }
+   ],
+   "type": "Select"
+  }
+ ],
  "user_signup_action": null,
  "users_sheet": 0,
  "users_sheet_config": null,

@@ -55,3 +55,37 @@ after: `...-115353-full.json`.
   the demo with a dry run first.
 - Validator: MODAL without `blockId`, FORM_VALUES without `blocks`, Menu / TextButtonRow pointing at missing actions,
   `| increment`. Tests: 38 pass.
+
+## 2026-12-12 — Phase 11.1: users and access
+
+Sources: editor bundle (Settings › Users `lKr`, User Groups `n2r`, Login & Signup `K0r`/`X0r`, Custom Fields `F0r`,
+the live login form, the runtime filter `ud`), help A/7982162, A/8768132, A/7971258 (A/7974437 is a 404 now).
+Backup before writing: `backups/35173/20261212-130007-manual.json`; every later write backed up by the client.
+
+- `POST /app_settings/ {user_schema}` → `{}`: field `Team` (Select Design / Development).
+- `POST /app_settings/ {user_groups}` → `{}`: `Team` (id 1, default page my-tasks), `Managers` (id 2, default page
+  team-overview).
+- `POST /create_page/` × 2 (`my-tasks` 100876, `team-overview` 100877), `POST /page/` (compose + `userGroups`
+  [1, 2] and [2], `requireLogin`). Validated, no warnings.
+- `POST /admin_create_user/ {first_name, last_name, email, role: "user", password, user_groups: {"35173": [1]},
+  Team}` → `{new_user: {id, app_id: 35173, can_create_apps: true, ...}}` × 5 (Omar Test, Sofia Demo, Lucas Demo,
+  Elena Ward, Nora Nogroup; all `@example.com`). Custom field values are stored on the user (`Team`).
+- `POST /admin_edit_user/ {id, user_groups}` changes groups; `{id, password}` answers `{}` but the password does
+  **not** change (login still fails).
+- `POST /client_user_magic_link/ {id}` → `400 {"error": "This feature is not enabled"}` on the demo's plan.
+- `POST /client_login/ {email, password, domain: "frontly-mcp-demo.frontly.ai"}` (no Authorization) → `{token,
+  user}`; `https://frontly-mcp-demo.frontly.ai/<route>?magic=<token>` opens the page as that user. Used by the new
+  `check_page(as_user=...)`.
+- Demo data: Tasks `Owner` options + `Omar` (`set_column_types`), new task row 11 "Access review" (Owner Omar).
+- `check_page` (desktop + phone, no JS errors):
+  - Omar (Team) on my-tasks: only "Access review", greeting "Hello Omar (Development)"; navigation shows My tasks,
+    not Team overview.
+  - Omar (Team) on /team-overview: the URL stays, the content is the first page (Projects).
+  - Omar moved to Managers: Team overview with every task. Omar with **no group**: Team overview shown too (the
+    runtime skips the group check for a signed-in user without groups). Omar back to Team.
+  - Signed out on /my-tasks: redirected to /login.
+- `POST /app_settings/ {authentication: {enableSignup: false, loginHeader}, default_user_group: 1}` → the login page
+  shows "Sign in to the Northwind portal" (as the title and as the button text).
+- Sofia, Lucas, Elena and Nora were created before the test password existed: their password is random and cannot be
+  changed, so they cannot be used with `check_page(as_user=)`. Omar is the test user.
+- Tests: 42 pass.

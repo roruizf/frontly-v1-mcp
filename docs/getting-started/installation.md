@@ -76,6 +76,7 @@ Replace `12345` with the id of the app you want to work on by default (start wit
 | `FRONTLY_READONLY` | `1` refuses every write | off |
 | `FRONTLY_BACKUP_DIR` | where local backups go | `backups/` |
 | `FRONTLY_CONFIG_TTL` | seconds the app config is cached between reads | `60` |
+| `FRONTLY_TEST_USER_PASSWORD` | password given to test users created by `create_user`, so `check_page(as_user=...)` can sign in as them ([Users and access](../guide/users.md)) | none (random) |
 | `FRONTLY_API_URL` | Frontly API base URL | the editor's API |
 
 ## Check it works

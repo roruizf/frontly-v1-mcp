@@ -57,6 +57,13 @@ Keys: `pages`, `forms`, `user`, `organization`, `spreadsheets`, `apps`, `custom_
 | DELETE | `/page/` | `{id}` | `{}`. Verified 2026-12-12 on agent pages 100859–100861: the page disappears from `/config/` entirely (no `deleted_at`), so it is a hard delete as far as the API shows. `client.delete_page` only deletes pages created in the session or with `confirm_name` |
 | POST | `/app_settings/` | **only the fields that change**, e.g. `{primary_color}` | `{}`. Tested: does not touch `navigation` or `styling`. The editor sends one object per section (`{styling:{...}}`, `{user_schema}`, `dataPolicy`). A key is replaced whole: send the full `navigation` object |
 | POST | `/app_settings/` `{navigation}` | `navigation.pageOrder = [{value: page_id, label, hidePage, section}]` | Verified 2026-12-12: the live app orders and hides pages from it at once. The editor panel shows it as `pageOptions`, which the live app ignores. `set_navigation` |
+| GET | `/admin_users_list/` | – | the app's users `[{id, email, first_name, last_name, role, app_id, user_groups: {<app_id>: [group ids]}, <custom fields>...}]` (verified 2026-12-12) |
+| POST | `/admin_create_user/` | `{first_name, last_name, email, role: "user", password, user_groups: {<app_id>: [ids]}, <custom field>: value}` | `{new_user}` (or `{error}`); the user gets `app_id` of the request |
+| POST | `/admin_edit_user/` | `{id, <changed keys>}` | `{}`. Names, groups and custom fields change; **`password` is ignored** |
+| DELETE | `/admin_delete_user/` | `{id}` | irreversible (read from the bundle; tested offline only) |
+| POST | `/client_user_magic_link/` | `{id}` | `{link}`; on the demo's plan `400 {"error": "This feature is not enabled"}` |
+| POST | `/client_login/` | `{email, password, domain: "<sub>.frontly.ai", custom_values: []}`, no `Authorization` | `{token, user, ...}` or `{error: "Invalid email or password"}`. The live app accepts the token as `?magic=<token>` (verified 2026-12-12) |
+| POST | `/app_settings/` `{user_groups}`, `{user_schema}`, `{authentication, default_user_group, user_login_action, user_signup_action}` | see [Users and access](guide/users.md) | verified 2026-12-12. Pages and blocks store their groups as `userGroups: [ids]` (saved with `POST /page/`) |
 | POST | `/custom_blocks/` | `{config: {name, description, reusable, repeating, blocks, actions}}` | the new custom block with its `id` (verified 2026-12-12: used by a `MODAL` step). `PATCH /custom_blocks/<id>/` saves `{...block, blocks, actions}` |
 
 ## Endpoints read from the JS, untested
@@ -67,7 +74,7 @@ Keys: `pages`, `forms`, `user`, `organization`, `spreadsheets`, `apps`, `custom_
 | POST | `/import_tabs/` | `{tabs:[tabs chosen from the previous response]}` → `{spreadsheets:[...]}` (new data sources). Verified 2026-12-12: each tab gets a `frontly_id` column inserted at A (cells shift right). Needs the app to have Google credentials (`google_sheets_connected`), which are per app and only copied at `/create_app/` with `copy_data_integrations` |
 | POST | `/copy_page/` | copy a page to another app |
 | GET/PATCH | `/errors/` | the app's error log |
-| GET/POST/DELETE | `/admin_users_list/`, `/admin_create_user/`, `/admin_edit_user/`, `/admin_delete_user/`, `/client_user_magic_link/ {id}` | app users and their login links |
+| POST | `/page_permission_changes/` | `{<page id>: [group ids]}`: the Settings › User Groups page panel (the tools save `userGroups` on the page instead) |
 | POST | `/create_app/` | `{name, subdomain, copy_data_integrations, ai_prompt?}` (AI: 10–8000 chars, 120 s timeout) → encrypted |
 | POST | `/copy_app/` | `{app_id, service, action:"duplicate"|"template", install_location}` |
 | DELETE | `/app_settings/` | `{id}` — **deletes the app** |
