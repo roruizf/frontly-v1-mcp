@@ -194,3 +194,11 @@ Approved by Roberto. `pyproject.toml` 0.2.0; changelog sections 0.2.0 (Phase 11 
 README, site home, testing guide, prompts, client portal example and `docs/PROJECT.md` brought up to date (63 MCP
 tools, 52 tests, 76 of 126 features supported). Tag `v0.2.0`; pushed to GitHub (the docs workflow publishes the
 site).
+
+## 2026-12-12 — demo data cleanup
+
+- Demo sheet, Clients `Phone`: the 5 cells showed `#ERROR!` (values starting with `+` read as formulas). Rewritten as
+  text (`'+1 503 555 0101` ... `'+1 512 555 0105`, fictional 555 numbers). `frontly rows 114983` returns them as text.
+- Test users Sofia Demo, Lucas Demo, Elena Ward and Nora Nogroup are kept (decision by the owner): they are
+  fictional, cannot sign in (random passwords) and appear in the docs examples.
+- `uv.lock` added to `.gitignore`.

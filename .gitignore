@@ -11,3 +11,6 @@ apps/
 # Not published: Frontly editor bundle (third-party code) and client notes (pricing)
 research/
 docs/apps/
+
+# Local lock file (not tracked)
+uv.lock
