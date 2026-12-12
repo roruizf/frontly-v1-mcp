@@ -24,7 +24,7 @@ Built in Phase 10 (2026-12-12) from three sources:
 
 | Area | Rows | Supported | Partial | Gap | Out of scope |
 |---|---|---|---|---|---|
-| App settings and navigation | 17 | 6 | 5 | 5 | 1 |
+| App settings and navigation | 17 | 7 | 5 | 4 | 1 |
 | Users and access | 12 | 9 | 1 | 2 | 0 |
 | Data sources | 14 | 7 | 3 | 2 | 2 |
 | Blocks (34 types in 31 rows) | 31 | 25 | 4 | 2 | 0 |
@@ -33,7 +33,7 @@ Built in Phase 10 (2026-12-12) from three sources:
 | Integrations | 7 | 0 | 3 | 1 | 3 |
 | Styling and mobile | 5 | 3 | 2 | 0 | 0 |
 | Publishing | 5 | 3 | 1 | 0 | 1 |
-| **Total** | **126** | **75** | **31** | **13** | **7** |
+| **Total** | **126** | **76** | **31** | **12** | **7** |
 
 Plan limits are described at the end.
 
@@ -56,7 +56,7 @@ The editor's Settings page has 15 sections (bundle: option list with `general`, 
 | Logo, favicon, Frontly badge (`hide_branding`) | bundle `K0r`; help A/8328458 | here | `update_app_settings` | – | partial |
 | SEO description and image | app keys `seo_description`, `seo_image`; help A/8328458 says "don't yet work fully" | here | `update_app_settings` | – | partial |
 | Custom domain | bundle `N0r`, `/domains/`; help A/8282996 | here | – | – | out of scope (needs DNS) |
-| Translations of public texts | bundle `e2r` (`app.translations`); help A/9124304 | key only | – | – | gap |
+| Translations of public texts | bundle `e2r` (`app.translations`, 112 keys); help A/9124304 | [Translations](../guide/translations.md) | `list_translations`, `set_translations` | yes: validation message, search box, no-results text | supported |
 | Content library (`{{ content.key }}`) | bundle `O0r`, `/content/`; help A/9875740 | [Templating](templating.md) | – | – | gap |
 | Custom variables (`{{ custom.key }}`) | bundle `R0r` (`app.custom_variables`); help A/8797034 | [Templating](templating.md) | – | – | gap |
 | Custom blocks (standard, reusable, repeating; modal content) | bundle `/custom_blocks/` (POST `{config}`, PATCH, DELETE, duplicate); help A/9302501, A/9341549 | [Building pages](../guide/building-pages.md#custom-blocks) | `create_custom_block`, `update_custom_block`, `list_custom_blocks`, `delete_custom_block`; compose `custom_block`, `{"modal": ...}` | yes: modal content, repeating cards, update; inputs of reusable blocks not covered | supported |

@@ -165,6 +165,12 @@ def build_parser() -> argparse.ArgumentParser:
         lambda sp: sp.add_argument("--auto-detect-types", action="store_true",
                                    help="overwrite column types (off: keep them)"),
         lambda sp: sp.add_argument("--disable-new-fields", action="store_true"), yes)
+    # translations
+    cmd("translations", "built-in public texts: key, English default, translation",
+        lambda sp: sp.add_argument("--category"), lambda sp: sp.add_argument("--only-set", action="store_true"))
+    cmd("translations-set", "translate built-in texts: JSON {key: text} or @file (empty text removes)",
+        lambda sp: sp.add_argument("translations"),
+        lambda sp: sp.add_argument("--replace", action="store_true", help="the JSON becomes the whole set"), yes)
     # scaffold
     cmd("scaffold-crud", "list, detail and form pages + navigation for one data source",
         lambda sp: sp.add_argument("data_source", help="id or title"), lambda sp: sp.add_argument("--title"),
@@ -375,6 +381,10 @@ def main(argv=None) -> int:
             ref = int(a.data_source) if a.data_source.isdigit() else a.data_source
             out(f.refresh_fields(app, ref, auto_detect_types=a.auto_detect_types,
                                  disable_new_fields=a.disable_new_fields, dry_run=dry))
+        elif c == "translations":
+            out(f.list_translations(app, category=a.category, only_set=a.only_set))
+        elif c == "translations-set":
+            out(f.set_translations(app, load_json(a.translations), replace=a.replace, dry_run=dry))
         elif c == "scaffold-crud":
             split = lambda v: [x.strip() for x in v.split(",") if x.strip()] if v else None  # noqa: E731
             ds = int(a.data_source) if a.data_source.isdigit() else a.data_source

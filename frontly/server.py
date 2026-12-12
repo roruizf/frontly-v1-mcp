@@ -599,6 +599,25 @@ def scaffold_crud(data_source: str, title: str | None = None, route: str | None 
                               theme=theme, update_existing=update_existing, dry_run=dry_run)
 
 
+# ------------------------------------------------------------------ translations
+@mcp.tool()
+def list_translations(category: str | None = None, only_set: bool = False, app_id: int | None = None) -> dict:
+    """Frontly's built-in public texts (search, filters, validation messages, notifications, detail view buttons,
+    calendar days, user menu, profile, operators): key, English default, the app's translation. category filters
+    (e.g. "Validation"); only_set lists only the translated ones. Your own texts (titles, labels, buttons) are not
+    here: write them in the pages."""
+    return fc().list_translations(_app(app_id), category=category, only_set=only_set)
+
+
+@mcp.tool()
+def set_translations(translations: dict, replace: bool = False, app_id: int | None = None,
+                     dry_run: bool = True) -> dict:
+    """Translate built-in texts: {key: text}, merged with the current ones (replace=True: the whole set). An empty
+    text removes a translation. Keys from list_translations, e.g. {"validationRequired": "Este campo es
+    obligatorio.", "searchText": "Buscar"}. dry_run=True by default."""
+    return fc().set_translations(_app(app_id), translations, replace=replace, dry_run=dry_run)
+
+
 def main() -> None:
     mcp.run()
 

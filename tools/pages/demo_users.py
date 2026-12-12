@@ -11,6 +11,7 @@ App 35173 (frontly-mcp-demo.frontly.ai), on top of tools/pages/demo_portal.py:
 - page ``team-overview`` (group Managers): every task, a "How we work" button that opens the standard custom block
   "Team guidelines" in a modal, and the repeating custom block "Task card" (one card per task, ``{{ record.x }}``);
 - login page header "Sign in to the Northwind portal"; new sign-ups go to the Team group;
+- translations of built-in texts (validation message, search, no results) into Spanish, as an example;
 - pages ``clients``, ``clients-detail``, ``clients-form`` (group Managers): built with ``scaffold_crud``;
 - test users: Omar Test (Team; owner of the task "Access review"), used by check_page --as-user; Sofia Demo and
   Lucas Demo (Team), Elena Ward (Managers), Nora Nogroup (no group: a signed-in user without groups sees every
@@ -49,6 +50,8 @@ CUSTOM_BLOCKS = {
             {"componentId": "Text", "text": "{{ record.Owner }} · {{ record.Status }} · due {{ record.Due }}"},
         ]}]),
 }
+TRANSLATIONS = {"validationRequired": "Este campo es obligatorio.", "searchText": "Buscar",
+                "noResultsMatch": "Ningún resultado coincide con la búsqueda"}
 PAGES = {
     "my-tasks": ("My tasks", ["Team", "Managers"], [
         {"componentId": "RichText", "content": "<h1>My tasks</h1><p>Hello {{ user.first_name }} "
@@ -123,3 +126,4 @@ if __name__ == "__main__":
                            update_existing=True, dry_run=dry)
     show("crud clients", {r: {"warnings": v["warnings"], "saved": v.get("saved", False)}
                           for r, v in crud["pages"].items()})
+    show("translations", f.set_translations(A, TRANSLATIONS, dry_run=dry))

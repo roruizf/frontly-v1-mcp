@@ -887,3 +887,25 @@ def test_scaffold_crud_cards_view_creates_a_repeating_block(tmp_path, monkeypatc
     custom = next(b for b in lst["blocks"] if b["componentId"] == "Custom")
     assert custom["customBlock"] == cb["id"] and custom["spreadsheet"] == 11
     assert not any(p["route"] == "walls-form" for p in srv.cfg["pages"])
+
+
+# ---------------------------------------------------------------- translations
+def test_translations_list_and_set(tmp_path, monkeypatch):
+    monkeypatch.setattr(fclient, "BACKUP_DIR", tmp_path / "backups")
+    srv = FakeServer()
+    srv.cfg["app"]["translations"] = {"logout": "Salir", "oldKey": "x"}
+    f = Frontly(token="test-token", transport=httpx.MockTransport(srv))
+    lst = f.list_translations(1, category="validation")
+    assert {r["key"] for r in lst["translations"]} >= {"validationRequired", "validationInvalidEmail"}
+    assert all(r["category"] == "Validation" for r in lst["translations"]) and lst["unknown_keys"] == {"oldKey": "x"}
+    assert [r["key"] for r in f.list_translations(1, only_set=True)["translations"]] == ["logout"]
+    with pytest.raises(FrontlyError):
+        f.set_translations(1, {"pageTitle": "Hola"}, dry_run=True)
+    dry = f.set_translations(1, {"searchText": "Buscar", "logout": ""}, dry_run=True)
+    assert dry["changes"] == {"searchText": {"from": "", "to": "Buscar"}, "logout": {"from": "Salir", "to": ""}}
+    assert srv.count("POST", "/app_settings/") == 0
+    f.set_translations(1, {"searchText": "Buscar", "logout": ""})
+    assert srv.calls[-1][2] == {"translations": {"oldKey": "x", "searchText": "Buscar"}}
+    f.set_translations(1, {"validationRequired": "Obligatorio"}, replace=True)
+    assert srv.cfg["app"]["translations"] == {"validationRequired": "Obligatorio"}
+    assert f.set_translations(1, {"validationRequired": "Obligatorio"}) == {"dry_run": False, "changes": {}}

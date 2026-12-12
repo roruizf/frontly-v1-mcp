@@ -62,6 +62,8 @@ usage: frontly [-h] [--app APP] command ...
 | [`relations`](#relations) | data relations and the relation columns they add |
 | [`relations-set`](#relations-set) | define ALL data relations: JSON [{parent, parent_column, child, child_column, display_column}] or @file |
 | [`fields-refresh`](#fields-refresh) | re-read a data source's headers after the sheet changed |
+| [`translations`](#translations) | built-in public texts: key, English default, translation |
+| [`translations-set`](#translations-set) | translate built-in texts: JSON {key: text} or @file (empty text removes) |
 | [`scaffold-crud`](#scaffold-crud) | list, detail and form pages + navigation for one data source |
 | [`custom-blocks`](#custom-blocks) | custom blocks: id, name, kind, pages using them |
 | [`custom-block-get`](#custom-block-get) | full JSON of a custom block |
@@ -775,6 +777,33 @@ frontly fields-refresh [-h] [--auto-detect-types]
 | `data_source` | id or title |  |
 | `--auto-detect-types` | overwrite column types (off: keep them) |  |
 | `--disable-new-fields` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## translations
+
+built-in public texts: key, English default, translation
+
+```text
+frontly translations [-h] [--category CATEGORY] [--only-set]
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `--category` |  |  |
+| `--only-set` |  |  |
+
+## translations-set
+
+translate built-in texts: JSON {key: text} or @file (empty text removes)
+
+```text
+frontly translations-set [-h] [--replace] [--yes] translations
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `translations` |  |  |
+| `--replace` | the JSON becomes the whole set |  |
 | `--yes` | really write (otherwise dry run) |  |
 
 ## scaffold-crud

@@ -21,6 +21,8 @@
   the `{"modal": ...}` step. Validator: Custom blocks pointing at missing, standard or data-less repeating blocks.
 - **[`scaffold_crud`](../guide/building-pages.md#a-whole-crud-in-one-call-scaffold_crud)**: list, detail and form
   pages plus navigation and group access for one data source, in one call (table or repeating cards).
+- **[Translations](../guide/translations.md)** of the built-in public texts: `list_translations`,
+  `set_translations` (112 keys from the editor, merged, unknown keys refused).
 - Fix: `compose_page` saved `onRecordClick` steps as `recordClickAction: <id>`, which the live app treats as the
   default detail view; they are now `recordClickAction: "action"` + `customRecordClickAction`. Validator rule.
 - `check_page(as_user=...)` comes back to the requested page after the sign-in sends the user to their group's

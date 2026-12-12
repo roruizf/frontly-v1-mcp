@@ -170,3 +170,20 @@ Sources: editor bundle (save-as-custom-block dialog, Settings › Custom Blocks,
 - As Omar in Team: `/clients` shows the first page (Projects), not the clients list or *New client*. Signed out:
   `/login` on desktop and phone.
 - Tests: 51 pass (scaffold dry run and write, cards view, onRecordClick mapping).
+
+## 2026-12-12 — Phase 11.6: translations
+
+Sources: editor bundle (Settings › Translations `e2r`, selector `translations` = `activeApp.translations`, the
+runtime's `get(translations, "<key>", "<English>")` calls), help A/9124304.
+
+- Format: `app.translations = {<key>: <text>}`, saved whole with `POST /app_settings/ {translations}`. 112 keys:
+  filters, upload widget, form, login, validation, calendar, detail view, password reset, user profile,
+  confirmation, operators, others. The calendar month names are listed in the editor but no runtime code reads
+  them. Page texts and the login header are not translations.
+- `frontly translations-set '{"validationRequired": "Este campo es obligatorio.", "searchText": "Buscar",
+  "noResultsMatch": "Ningún resultado coincide con la búsqueda"}'` (dry run, then `--yes`) → `{}`.
+- `check_page request --submit "Send request"` signed out, desktop + phone: *Este campo es obligatorio.* under each
+  required field, no English message. Playwright on `/tasks`: the search box placeholder is *Buscar*; searching
+  `zzzz-no-match` shows *Ningún resultado coincide con la búsqueda*.
+- Kept on the demo as the live example (`tools/pages/demo_users.py`).
+- Tests: 52 pass.

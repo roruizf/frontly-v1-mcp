@@ -174,8 +174,12 @@
  "test_mode": false,
  "timezone": "",
  "total_asset_storage": 0,
- "translations": null,
- "updated_date": "2026-12-12 17:39:37.930651+00:00",
+ "translations": {
+  "noResultsMatch": "Ningún resultado coincide con la búsqueda",
+  "searchText": "Buscar",
+  "validationRequired": "Este campo es obligatorio."
+ },
+ "updated_date": "2026-12-12 17:48:15.956821+00:00",
  "user_groups": [
   {
    "defaultPage": 100876,
