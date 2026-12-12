@@ -12,10 +12,12 @@ check_page(page_id, fill={"Number of pages": "8", "Online store": True, "Your na
 | Option | Meaning |
 |---|---|
 | `signed_in` | `False` (default): a public visitor with no session. `True`: as you, through the editor's live-page link |
+| `as_user` | a test user's id or e-mail: signed in as that end user (see [Users and access](users.md#test-as-a-user)) |
 | `viewports` | `["desktop", "phone"]` (1440 px and 390 px wide) |
 | `fill` | `{"Field label": value}`: fields are found by their visible label; `True` turns a switch on; select options are clicked by their text |
 | `submit` | text of the button to press |
 | `expect` | texts that must be visible at the end: a result label, or an error message in a negative test |
+| `absent` | texts that must **not** be visible: another user's rows, a page a group must not see |
 
 The report lists, per screen size: fields it could not fill, JavaScript errors, failed requests, how many
 "required" messages are visible, expected texts that are missing, the page text and a screenshot. `ok` is true when

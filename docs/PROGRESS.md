@@ -187,3 +187,10 @@ runtime's `get(translations, "<key>", "<English>")` calls), help A/9124304.
   `zzzz-no-match` shows *Ningún resultado coincide con la búsqueda*.
 - Kept on the demo as the live example (`tools/pages/demo_users.py`).
 - Tests: 52 pass.
+
+## 2026-12-12 — v0.2.0 released
+
+Approved by Roberto. `pyproject.toml` 0.2.0; changelog sections 0.2.0 (Phase 11 + Phase 10) and 0.1.0; roadmap,
+README, site home, testing guide, prompts, client portal example and `docs/PROJECT.md` brought up to date (63 MCP
+tools, 52 tests, 76 of 126 features supported). Tag `v0.2.0`; pushed to GitHub (the docs workflow publishes the
+site).

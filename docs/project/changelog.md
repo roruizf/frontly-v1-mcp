@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased (Phase 11 → 0.2.0)
+## 0.2.0 (2026-12-12)
+
+Users and access, conditions, relations, custom blocks, `scaffold_crud` and translations (Phase 11), on top of the
+coverage map of Frontly V1 (Phase 10). 63 MCP tools; 76 of 126 features supported
+([coverage](../reference/coverage.md)).
+
+### Phase 11: the fundamental gaps
 
 - **[Users and access](../guide/users.md)**: custom user fields (`set_user_fields`), user groups with a default
   page (`set_user_groups`), page access by group (`set_page_access`), end users (`list_users`, `create_user`,
@@ -33,7 +39,7 @@
 - Validator: `userGroups` that are not groups of the app; `userGroupPermissions` (the editor's field name) saved
   instead of `userGroups`.
 
-## Unreleased (Phase 10: coverage)
+### Phase 10: coverage
 
 - **[Coverage of Frontly V1](../reference/coverage.md)**: 125 features from the editor code, Frontly's help center and
   the demo app, each with its status (60 supported, 34 partial, 24 gaps, 7 out of scope).
@@ -47,14 +53,18 @@
 - Validator: MODAL without a custom block, FORM_VALUES without target blocks, Menu and TextButtonRow pointing at
   missing actions, `| increment`.
 
-## 2026-12-12 (public release)
+## 0.1.0 (2026-12-12)
+
+The first usable version. Its changes, newest first:
+
+### Public release
 
 - **Demo app** for the documentation: a client portal for a fictional studio (`tools/pages/demo_portal.py`,
   `examples/frontly-mcp-demo/`). The examples now use it.
 - **`set_data_source_options`** (`allow_public_access`, `title`) and a validator warning when a public page reads a
   data source that is not public.
 
-## 2026-12-12 (later)
+### Rows, field rules, visitor test, apps as code
 
 - **Allowed apps and read-only mode** (`FRONTLY_ALLOWED_APPS`, `FRONTLY_READONLY`), enforced on every write.
 - **Row tools**: `list_rows`, `get_row`, `create_row`, `update_row`, `delete_row`, with column-type checks
@@ -67,7 +77,7 @@
 - **CLI parity**: `compose`, `app-create`, `sheet-connect`, `column-types`, `rows`, `row-*`, `quote`,
   `check-page`, `pull`, `diff`, `push`.
 
-## 2026-12-12
+### Quote calculators and themes
 
 - **Quote calculators and Google Sheets.** `connect_google_sheet` (import tabs as data sources) and `run_quote`
   (test a QuoteCalculator); `create_app` can copy the Google connection from another app. First real app: a public

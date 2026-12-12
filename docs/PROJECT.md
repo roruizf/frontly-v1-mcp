@@ -35,20 +35,20 @@ stores each page as JSON: if an agent can read and write that JSON, it can build
 add Google Sheets data sources; backups; block schema documentation; prompts/flow so that
 Claude designs attractive pages using custom CSS.
 
-**Out:** record data (the official Database API or Google Sheets directly cover that),
-deleting apps, end-user accounts, V2 (except exploration).
+**Out:** deleting apps or data sources, owner and admin accounts, V2 (except exploration). Since 0.2.0 end
+users (for access and tests), rows (with type checks), groups, relations, custom blocks and translations are in.
 
-## Current status (2026-12-12)
+## Current status (2026-12-12, v0.2.0)
 
 | Component | Status |
 |---|---|
 | `/config/` decryption | ✅ verified against real Frontly |
-| Client (`frontly/client.py`) | ✅ verified against real Frontly + 16 offline tests |
-| MCP (`frontly/server.py`, 20 tools) | ✅ starts; same code paths as the client |
+| Client (`frontly/client.py` + mixins) | ✅ verified against real Frontly + 52 offline tests (v0.2.0) |
+| MCP (`frontly/server.py`, 63 tools) | ✅ starts; same code paths as the client |
 | CLI (`frontly/cli.py`) | ✅ |
 | Block/action catalog (`docs/blocks/`) | ✅ 34 blocks, 24 step types, extracted from the editor bundle |
 | Page endpoints, page history, `/app_settings/` | ✅ verified (see `docs/API.md`, `docs/PROGRESS.md`) |
-| Data source endpoints | ⚠️ data source endpoints: from the JS only (see `docs/API.md`) |
+| Data source endpoints | ✅ import, options, rows, refresh fields, relations verified (see `docs/API.md`) |
 
 ## Risks
 

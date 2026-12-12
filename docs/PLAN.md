@@ -126,6 +126,8 @@ Scope chosen by Roberto on 2026-12-12 (items 1–6 of the Phase 10 proposal; the
 6. **Translations** of the public texts (first find the format in the editor).
 7. 🛑 Release v0.2.0: changelog, version bump, tag; ask Roberto before pushing.
 
+Status (2026-12-12): items 1–6 done (see `docs/PROGRESS.md`); item 7 approved by Roberto and released as v0.2.0.
+
 Done when each item has a tool, a test, a live example and a `supported` row on the coverage page; the site builds
 (`mkdocs build --strict`); tests pass.
 

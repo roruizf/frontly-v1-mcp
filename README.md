@@ -14,7 +14,12 @@ generated MCP and CLI reference).
 - Read apps, pages, data sources and blocks; build or change pages with validation, a diff and a backup before
   every write; compact page layouts and themes.
 - Google Sheets: import tabs, set column types, read and write rows (with type checks), run quote calculators.
-- Check the result like a visitor: desktop and phone, signed out or in, filling and submitting forms.
+- Users and access: user groups, page access by group, user fields, sign-up and login settings, test users;
+  display conditions and record permissions; data filtered by the signed-in user.
+- Relations between data sources, custom blocks (modals, repeating cards), translations of the built-in texts, and
+  `scaffold_crud`: list, detail and form pages for a data source in one call.
+- Check the result like a visitor: desktop and phone, signed out, signed in or as a test user, filling and
+  submitting forms.
 - Apps as code: pull an app to JSON files, diff, push the changed pages.
 - Safety: dry run by default, local backups and rollback, an allowlist of apps that may be changed, read-only mode.
 
@@ -34,12 +39,14 @@ Replace `12345` with a test app of yours. Details: *Get started* on the document
 
 `examples/frontly-mcp-demo/` is a pulled copy (`frontly pull`) of the demo app used in the documentation: a client
 portal for a fictional studio, with a projects dashboard, tasks, a public request form and a public quote
-calculator. `tools/pages/demo_portal.py` builds it.
+calculator (`tools/pages/demo_portal.py`), plus pages for signed-in users by group, custom blocks, a clients CRUD
+and translations (`tools/pages/demo_users.py`).
 
 ## Repository
 
 ```
-frontly/            client, validation, compose, shorthands, row types, themes, visitor test, apps as code, MCP server, CLI
+frontly/            client, validation, compose, shorthands, conditions, users, relations, custom blocks, scaffold,
+                    translations, row types, themes, visitor test, apps as code, MCP server, CLI
 themes/             theme JSON files
 tools/              block catalog extractor, reference generator, screenshot tool, demo app build script
 tests/              offline tests (httpx.MockTransport)

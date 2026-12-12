@@ -35,6 +35,18 @@ Claude does better with a clear goal, the app id, and the rules spelled out. Cop
 > and build a quote page: inputs <…>, results <…>, save each quote with the visitor's name, company, e-mail and
 > phone in a Leads tab. Test a quote, check it on a phone, and tell me what you could not do.
 
+**Users and access**
+
+> In app 12345, create the user groups Team and Managers. Build a Clients section (list, detail, form) with
+> scaffold_crud that only Managers can open, with delete allowed. Create a test user in each group with an
+> `@example.com` address, and check the pages signed in as each one: the Team user must not see the clients.
+
+**Who can see and change what**
+
+> On the Tasks page, show only the tasks whose Owner is the signed-in user, show the "Design note" text only when
+> `{{ user.Team }}` is Design, and make the detail view read-only for everyone else. Validate and tell me anything
+> that is still open to signed-out visitors.
+
 **Undo**
 
 > The last change on page 4567 broke the layout. Roll it back.
