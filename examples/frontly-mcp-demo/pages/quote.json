@@ -1,0 +1,146 @@
+{
+ "actions": [
+  {
+   "id": 1,
+   "label": "Website quote onSubmit",
+   "steps": [
+    {
+     "actionType": "create",
+     "formData": {
+      "Date": "{{ time.now }}",
+      "Email": "{{ inputs.E3 }}",
+      "Name": "{{ inputs.E2 }}",
+      "Online store": "{{ inputs.C3 }}",
+      "Pages": "{{ inputs.C2 }}",
+      "Rush delivery": "{{ inputs.C4 }}",
+      "Status": "New",
+      "Total USD": "{{ results.C10 }}"
+     },
+     "id": 1,
+     "parent": null,
+     "spreadsheet": 114988,
+     "type": "GOOGLE"
+    },
+    {
+     "id": 2,
+     "notificationType": "SUCCESS",
+     "parent": 1,
+     "text": "Thanks! We saved your quote and will be in touch.",
+     "type": "NOTIFICATION"
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Get a quote</h1><p>Price a website in seconds. The figure is an estimate; we confirm it after a short call.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "buttonLabel": "Calculate my quote",
+   "columnSpan": 4,
+   "componentId": "QuoteCalculator",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06); transition: box-shadow .2s ease, transform .2s ease; &:hover { box-shadow: 0 2px 4px rgba(16,24,40,.06), 0 12px 28px rgba(16,24,40,.10); transform: translateY(-1px); }",
+    "blockLabel": "font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b7280;"
+   },
+   "hideHeader": true,
+   "id": 2,
+   "inputs": [
+    {
+     "cell": "C2",
+     "componentId": "Input",
+     "customRegex": "^[1-9][0-9]*$",
+     "customRegexError": "Enter a whole number above 0.",
+     "defaultValue": "5",
+     "isNumber": true,
+     "label": "Number of pages",
+     "maxOffset": "100",
+     "required": true,
+     "section": "Your website"
+    },
+    {
+     "cell": "C3",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "label": "Online store",
+     "required": false,
+     "section": "Your website"
+    },
+    {
+     "cell": "C4",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "label": "Rush delivery (+20 %)",
+     "required": false,
+     "section": "Your website"
+    },
+    {
+     "cell": "E2",
+     "componentId": "Input",
+     "label": "Your name",
+     "maxOffset": "80",
+     "minOffset": "2",
+     "required": true,
+     "section": "Your contact details"
+    },
+    {
+     "cell": "E3",
+     "componentId": "Input",
+     "isEmail": true,
+     "label": "E-mail",
+     "required": true,
+     "section": "Your contact details"
+    }
+   ],
+   "inputsLabel": "Your website",
+   "label": "Website quote",
+   "layoutParent": null,
+   "results": [
+    {
+     "cell": "C7",
+     "label": "Design"
+    },
+    {
+     "cell": "C8",
+     "label": "Development"
+    },
+    {
+     "cell": "C9",
+     "label": "Rush fee"
+    },
+    {
+     "cell": "C10",
+     "label": "Total"
+    }
+   ],
+   "resultsLabel": "Your quote (USD)",
+   "rowSpan": 1,
+   "spreadsheet": 114987,
+   "submitAction": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); body, body * { font-family: 'Inter', system-ui, -apple-system, sans-serif !important; } h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #111827; margin: 0; } h2 { font-size: 20px; font-weight: 700; color: #1f2937; margin: 0; } p { color: #4b5563; line-height: 1.55; } table th { text-transform: uppercase; font-size: 12px !important; letter-spacing: .04em; color: #6b7280 !important; }</style>",
+   "id": 3,
+   "label": "__theme__",
+   "layoutParent": null,
+   "rowSpan": 1
+  }
+ ],
+ "customCss": {
+  "root": "padding: 32px 40px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px; background: #f6f7fb; min-height: 100vh;"
+ },
+ "deleted_at": null,
+ "id": 100868,
+ "name": "Get a quote",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": false,
+ "route": "quote"
+}

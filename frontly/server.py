@@ -1,0 +1,419 @@
+"""MCP server to build apps in Frontly V1 with an agent.
+
+Run:  python -m frontly.server   (stdio transport)
+Env: FRONTLY_TOKEN (required, or in .env), FRONTLY_APP_ID (default app, optional)
+"""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+from mcp.server.fastmcp import FastMCP, Image
+
+from .client import Frontly, FrontlyError
+
+DOCS = Path(__file__).resolve().parent.parent / "docs"
+mcp = FastMCP(
+    "frontly-v1",
+    instructions=(
+        "Tools to read and build apps in Frontly V1 (app.frontly.ai, classic editor; NOT V2). "
+        "Before designing a page read frontly_guide, use block_reference for each block type and look at existing pages with get_page. "
+        "Flow: get_app -> list_data_sources -> create_page -> save_page(dry_run=True) -> save_page. "
+        "save_page replaces the WHOLE page; always start from the current JSON (or use add_block/update_block). "
+        "Use newLayoutSystem=true on new pages. Every write leaves a local backup. "
+        "Writes may be limited by FRONTLY_ALLOWED_APPS / FRONTLY_READONLY: a refusal is deliberate, do not work "
+        "around it. Before calling a page done: check_page (desktop + phone, signed out for public pages); after "
+        "test submissions remove test rows with delete_row. Respect column types (set_column_types) and field "
+        "rules (required, isEmail, isNumber, customRegex, min/maxOffset) on forms and calculators."
+    ),
+)
+_client: Frontly | None = None
+
+
+def fc() -> Frontly:
+    global _client
+    if _client is None:
+        _client = Frontly()
+    return _client
+
+
+def _app(app_id: int | None) -> int:
+    aid = app_id or os.environ.get("FRONTLY_APP_ID")
+    if not aid:
+        raise FrontlyError("Pass app_id or set FRONTLY_APP_ID")
+    return int(aid)
+
+
+@mcp.tool()
+def frontly_guide() -> str:
+    """Guide to the Frontly page/block format (read before building)."""
+    return (DOCS / "BLOCKS.md").read_text(encoding="utf-8")
+
+
+def block_reference_text(name: str | None = None) -> str:
+    """Doc of a block (Table, Stat...) or an action step (NAVIGATE...); without a name, the index."""
+    base = DOCS / "blocks"
+    if not name:
+        return (base / "README.md").read_text(encoding="utf-8")
+    for f in [base / f"{name}.md", base / "actions" / f"{name.upper()}.md"]:
+        if f.is_file():
+            return f.read_text(encoding="utf-8")
+    known = sorted(p.stem for p in base.glob("*.md") if p.stem != "README")
+    known += sorted(p.stem for p in (base / "actions").glob("*.md"))
+    raise FrontlyError(f"'{name}' is not in the catalog. Available: {', '.join(known)}")
+
+
+@mcp.tool()
+def block_reference(component_id: str | None = None) -> str:
+    """Valid properties (with defaults, options and conditions) and real examples of a block
+    (componentId: Table, Form, Stat, Chart, Row...) or of an action step (NAVIGATE, MODAL, GOOGLE...).
+    Without an argument returns the catalog index. Use it before configuring a block."""
+    return block_reference_text(component_id)
+
+
+@mcp.tool()
+def list_apps(app_id: int | None = None) -> list[dict]:
+    """List all apps in the account."""
+    return fc().list_apps(_app(app_id))
+
+
+@mcp.tool()
+def get_app(app_id: int | None = None) -> dict:
+    """App summary: pages, data sources, styling and navigation."""
+    aid = _app(app_id)
+    cfg = fc().config(aid)
+    a = cfg.get("app", {})
+    return {
+        "app": {k: a.get(k) for k in ("id", "name", "subdomain", "primary_color", "logo_font",
+                                      "styling", "navigation", "default_page", "user_groups")},
+        "pages": [{"id": p["id"], "name": p.get("name"), "route": p.get("route"),
+                   "blocks": len(p.get("blocks", [])), "published": p.get("published"),
+                   "newLayoutSystem": p.get("newLayoutSystem", False)}
+                  for p in cfg.get("pages", []) if not p.get("deleted_at")],
+        "data_sources": [{"id": s["id"], "title": s.get("title"), "service": s.get("service"),
+                          "headers": s.get("headers")}
+                         for s in cfg.get("spreadsheets", []) if not s.get("deleted")],
+    }
+
+
+@mcp.tool()
+def get_page(page_id: int, app_id: int | None = None) -> dict:
+    """Full JSON of a page (blocks + actions)."""
+    return fc().page(_app(app_id), page_id)
+
+
+@mcp.tool()
+def list_data_sources(app_id: int | None = None, sample_rows: int = 3) -> list[dict]:
+    """Data sources (Google Sheets, Frontly DB, Supabase...) with columns, types and sample rows."""
+    return fc().data_sources(_app(app_id), sample_rows=sample_rows)
+
+
+@mcp.tool()
+def create_page(name: str, route: str, app_id: int | None = None) -> dict:
+    """Create an empty page and return its JSON (with id)."""
+    return fc().create_page(_app(app_id), name, route)
+
+
+@mcp.tool()
+def save_page(page: dict, app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Save the WHOLE page. dry_run=True by default (validate only; returns warnings and a block diff).
+    Call again with dry_run=False to write. Backs up before saving.
+    Shorthands on blocks (expanded before saving): `columns` (Table: listed columns only, every other column
+    incl. relation columns hidden), `fields` (Form/InfoList), `filters` ({"field": "value"} -> hiddenFilters)."""
+    return fc().save_page(_app(app_id), page, dry_run=dry_run)
+
+
+@mcp.tool()
+def validate_page(page: dict, app_id: int | None = None) -> dict:
+    """Validate a full page JSON against the editor catalog and the app's data sources/actions.
+    Returns {errors, warnings}. Errors block save_page; warnings do not."""
+    errs, warns = fc().validate_page(page, _app(app_id))
+    return {"errors": errs, "warnings": warns}
+
+
+@mcp.tool()
+def add_block(page_id: int, block: dict, app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Add one block to a page (reads the current page, appends, validates, saves with backup).
+    Without block.id the next free id is assigned. New-layout pages get columnSpan=4, rowSpan=1,
+    layoutParent=null by default. dry_run=True by default."""
+    return fc().add_block(_app(app_id), page_id, block, dry_run=dry_run)
+
+
+@mcp.tool()
+def update_block(page_id: int, block_id: int, changes: dict, app_id: int | None = None,
+                 dry_run: bool = True) -> dict:
+    """Change properties of one block (shallow merge; a null value removes the property).
+    dry_run=True by default."""
+    return fc().update_block(_app(app_id), page_id, block_id, changes, dry_run=dry_run)
+
+
+@mcp.tool()
+def remove_block(page_id: int, block_id: int, app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Remove one block (and its children if it is a Row/Column). dry_run=True by default."""
+    return fc().remove_block(_app(app_id), page_id, block_id, dry_run=dry_run)
+
+
+@mcp.tool()
+def delete_page(page_id: int, app_id: int | None = None, confirm_name: str | None = None) -> dict:
+    """Delete a page (irreversible in the editor). Only allowed for pages created in this session,
+    or when confirm_name equals the page's exact name AND the owner explicitly approved it."""
+    return fc().delete_page(_app(app_id), page_id, confirm_name=confirm_name)
+
+
+@mcp.tool()
+def list_themes() -> list[dict]:
+    """Available visual themes (themes/*.json) for apply_theme."""
+    from .themes import list_themes as _lt
+    return _lt()
+
+
+@mcp.tool()
+def apply_theme(page_id: int, theme: str, app_id: int | None = None, apply_app_styling: bool = False,
+                overwrite: bool = False, dry_run: bool = True) -> dict:
+    """EXPERIMENTAL: style one page with a theme: page padding/background, a one-line <style> RichText
+    block (fonts, headings) and per-block customCss (cards, labels, buttons). apply_app_styling=True also
+    changes app-wide styling + primary color (affects every page). overwrite=True replaces custom CSS
+    the blocks already had. dry_run=True by default."""
+    return fc().apply_theme(_app(app_id), page_id, theme, apply_app_styling=apply_app_styling,
+                            overwrite=overwrite, dry_run=dry_run)
+
+
+@mcp.tool()
+def compose_page(page_id: int, layout: list, app_id: int | None = None, theme: str | None = None,
+                 page_props: dict | None = None, dry_run: bool = True) -> dict:
+    """Fastest way to build a page: replace its blocks/actions with a compact layout. Ids, Rows/Columns,
+    layoutParent and actions are generated. Layout items, top to bottom:
+      block dict (no id) | {"row": [items], ...props} | {"column": [items], ...props}
+    Children of a row share the width. Block shorthands: columns / fields / filters. Action shorthands:
+      onClick / onRecordClick / onSubmit = step or list of steps, e.g. {"navigate": "<route>"},
+      {"url": "https://..."}, {"notify": "Saved"}, {"refresh": [3]}, or a full step with "type".
+    Example: [{"componentId":"RichText","content":"<h1>Projects</h1>"},
+              {"row":[{"componentId":"Stat","label":"Total","spreadsheet":1,"metric":"Count","size":"extraSmall"},
+                      {"componentId":"Button","text":"New","onClick":{"navigate":"new-project"}}]},
+              {"componentId":"Table","spreadsheet":1,"columns":["name","status"],"onRecordClick":"default"}]
+    theme: optional theme name to apply. dry_run=True by default (returns warnings + diff)."""
+    return fc().compose_page(_app(app_id), page_id, layout, theme=theme, page_props=page_props,
+                             dry_run=dry_run)
+
+
+@mcp.tool()
+def list_backups(page_id: int | None = None, app_id: int | None = None, limit: int = 20) -> list[dict]:
+    """Local backups (newest first). With page_id, only backups containing that page (blocks count, name)."""
+    return fc().list_backups(_app(app_id), page_id, limit)
+
+
+@mcp.tool()
+def rollback_page(page_id: int, backup: str, app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Put a page back IN PLACE (same id) as it was in a local backup (file name from list_backups).
+    Use this to undo a save. dry_run=True by default (shows the diff)."""
+    return fc().rollback_page(_app(app_id), page_id, backup, dry_run=dry_run)
+
+
+@mcp.tool()
+def recreate_page(page_id: int, backup: str, app_id: int | None = None, route: str | None = None,
+                  name: str | None = None) -> dict:
+    """Recreate a DELETED page from a local backup as a new page (new id). DELETE is a hard delete,
+    so this is the only way back. Writes immediately."""
+    return fc().recreate_page(_app(app_id), page_id, backup, route=route, name=name)
+
+
+@mcp.tool()
+def page_url(page_id: int, app_id: int | None = None) -> str:
+    """Live URL of a page (https://<subdomain>.frontly.ai/<route>)."""
+    return fc().page_url(_app(app_id), page_id)
+
+
+@mcp.tool()
+def screenshot(page_id: int, app_id: int | None = None, width: int = 1440, wait_seconds: float = 20.0,
+               full_page: bool = True) -> Image:
+    """Screenshot of the LIVE page as the editor user, to check the design visually. Google Sheets data can
+    take 20-30 s to load (wait_seconds). Needs the optional Playwright extra."""
+    import tempfile
+
+    from .screenshot import take
+    aid = _app(app_id)
+    cfg = fc().config(aid)
+    sub = (cfg.get("app") or {}).get("subdomain") or cfg.get("subdomain")
+    route = fc().page(aid, page_id).get("route")
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "shot.png"
+        take(sub, route, out, width=width, wait=wait_seconds, full_page=full_page)
+        return Image(data=out.read_bytes(), format="png")
+
+
+@mcp.tool()
+def duplicate_page(page_id: int, app_id: int | None = None) -> dict:
+    """Duplicate a page (useful to work on a copy)."""
+    return fc().duplicate_page(_app(app_id), page_id)
+
+
+@mcp.tool()
+def page_history(page_id: int, app_id: int | None = None) -> Any:
+    """Previous versions of a page (last ~3 days)."""
+    return fc().page_history(_app(app_id), page_id)
+
+
+@mcp.tool()
+def restore_page_version(page_id: int, version_id: int, app_id: int | None = None) -> Any:
+    """Restore a previous version of a page (creates a NEW restored page; does not overwrite)."""
+    return fc().restore_page_version(_app(app_id), page_id, version_id)
+
+
+@mcp.tool()
+def block_examples(component_id: str, limit: int = 5) -> list[dict]:
+    """Live real examples of a block type (Table, Form, Stat, Chart, Kanban...) taken from your apps."""
+    c = fc()
+    ids = [a["id"] for a in c.list_apps(_app(None))]
+    return c.block_examples(ids, component_id, limit)
+
+
+@mcp.tool()
+def backup_all_apps() -> list[str]:
+    """Local backup (JSON) of the full config of every app."""
+    return fc().backup_all(_app(None))
+
+
+@mcp.tool()
+def update_app_settings(changes: dict, app_id: int | None = None) -> Any:
+    """Change app settings (styling, navigation, primary_color...). Send ONLY the fields to change
+    (verified: partial updates do not touch other keys). Backs up first."""
+    return fc().update_app_settings(_app(app_id), changes)
+
+
+@mcp.tool()
+def create_app_with_ai(name: str, subdomain: str, prompt: str) -> Any:
+    """EXPERIMENTAL: create a new app with Frontly's AI generator (uses Frontly AI credits)."""
+    return fc().create_app(name, subdomain, ai_prompt=prompt)
+
+
+@mcp.tool()
+def connect_google_sheet(app_id: int, spreadsheet_id: str, tab_names: list[str] | None = None,
+                         dry_run: bool = True) -> Any:
+    """Import tabs of a Google Sheet (id from its URL) as data sources. Frontly inserts a `frontly_id`
+    column A in each imported tab (cells shift one column right). The app must have Google connected."""
+    return fc().connect_google_sheet(app_id, spreadsheet_id, tab_names, dry_run=dry_run)
+
+
+@mcp.tool()
+def run_quote(app_id: int, data_source_id: int, updates: dict, results: list[str]) -> Any:
+    """Test a QuoteCalculator: write input cells (e.g. {"C16": 50}) and read result cells (e.g. ["N4"])."""
+    return fc().quote(app_id, data_source_id, updates, results)
+
+
+@mcp.tool()
+def create_app(name: str, subdomain: str, copy_integrations_from: int | None = None, dry_run: bool = True) -> Any:
+    """Create an EMPTY app (no AI). Google Sheets access is per app: pass copy_integrations_from=<an app with
+    Google connected> or the new app cannot import sheets. With FRONTLY_ALLOWED_APPS set, creating is refused."""
+    if dry_run:
+        return {"dry_run": True, "would_create": {"name": name, "subdomain": subdomain,
+                                                  "copy_integrations_from": copy_integrations_from}}
+    return fc().create_app(name, subdomain, copy_data_integrations=copy_integrations_from is not None,
+                           from_app_id=copy_integrations_from)
+
+
+@mcp.tool()
+def list_rows(data_source_id: int, app_id: int | None = None, page: int = 1, per_page: int = 50) -> Any:
+    """Rows of a data source, read live (Google Sheets, Frontly DB...). Use it to check what a form wrote."""
+    return fc().list_rows(_app(app_id), data_source_id, page=page, per_page=per_page)
+
+
+@mcp.tool()
+def get_row(data_source_id: int, row_id: str, app_id: int | None = None, row_id_column: str = "frontly_id") -> Any:
+    """One row, by frontly_id (or by another column with row_id_column)."""
+    return fc().get_row(_app(app_id), data_source_id, row_id, row_id_column)
+
+
+@mcp.tool()
+def create_row(data_source_id: int, values: dict, app_id: int | None = None, dry_run: bool = True) -> Any:
+    """Create a row. Values are checked against the column types first (unknown columns, whole numbers, decimals
+    with a dot, dates rewritten in the app's date format, yes/no, Select options); errors refuse the write."""
+    return fc().create_row(_app(app_id), data_source_id, values, dry_run=dry_run)
+
+
+@mcp.tool()
+def update_row(data_source_id: int, row_id: str, values: dict, app_id: int | None = None,
+               row_id_column: str = "frontly_id", dry_run: bool = True) -> Any:
+    """Update a row; the dry run shows the current row and the changes. Same type checks as create_row."""
+    return fc().update_row(_app(app_id), data_source_id, row_id, values, row_id_column, dry_run=dry_run)
+
+
+@mcp.tool()
+def delete_row(data_source_id: int, row_id: str, app_id: int | None = None, row_id_column: str = "frontly_id",
+               dry_run: bool = True) -> Any:
+    """Delete a row (no undo). The dry run shows the row that would be deleted."""
+    return fc().delete_row(_app(app_id), data_source_id, row_id, row_id_column, dry_run=dry_run)
+
+
+@mcp.tool()
+def set_column_types(data_source_id: int, columns: dict, app_id: int | None = None, dry_run: bool = True) -> Any:
+    """Column settings of a data source: {column: {"type": "text"|"integer"|"float"|"date"|"boolean",
+    "componentId": "Input"|"Select"|"Switch"|"DateTimePicker", "options": [{"label","value"}]}}. Forms, filters
+    and create_row use them."""
+    return fc().set_column_types(_app(app_id), data_source_id, columns, dry_run=dry_run)
+
+
+@mcp.tool()
+def set_data_source_options(data_source_id: int, options: dict, app_id: int | None = None,
+                            dry_run: bool = True) -> Any:
+    """Data source settings: {"allow_public_access": true} lets signed-out visitors read it (tables, stats and
+    charts on public pages show nothing without it; forms that only create rows do not need it); "title"."""
+    return fc().set_data_source_options(_app(app_id), data_source_id, options, dry_run=dry_run)
+
+
+@mcp.tool()
+def check_page(page_id: int, app_id: int | None = None, signed_in: bool = False,
+               viewports: list[str] | None = None, fill: dict | None = None, submit: str | None = None,
+               expect: list[str] | None = None) -> list:
+    """Visitor test of the LIVE page on desktop and phone: signed out by default (a public visitor), optional
+    fill ({"Field label": value}; True switches a switch on) and submit (button text), then reports JS errors,
+    failed requests, 'required' messages, missing expected texts, and returns the phone screenshot.
+    Submitting a form or calculator really writes data: delete test rows afterwards (delete_row)."""
+    import tempfile
+
+    from .visitor import check_page as run
+
+    aid = _app(app_id)
+    f = fc()
+    sub = (f.config(aid).get("app") or {}).get("subdomain")
+    out = Path(tempfile.mkdtemp(prefix="frontly-check-"))
+    r = run(sub, f.page(aid, page_id)["route"], out, signed_in=signed_in,
+            viewports=tuple(viewports or ("desktop", "phone")), fill=fill, submit=submit, expect=expect)
+    for v in r["viewports"].values():
+        v["text"] = v["text"][:1500]
+    shot = (r["viewports"].get("phone") or next(iter(r["viewports"].values())))["screenshot"]
+    return [json.dumps(r, ensure_ascii=False, indent=1), Image(path=shot)]
+
+
+@mcp.tool()
+def pull_app(app_id: int | None = None, base_dir: str = "apps") -> Any:
+    """Apps as code: write the app's pages (one JSON per page), settings (secrets removed) and data sources
+    (no rows) under <base_dir>/<subdomain>/."""
+    from . import appcode
+    return appcode.pull(fc(), _app(app_id), base_dir)
+
+
+@mcp.tool()
+def diff_app(app_id: int | None = None, base_dir: str = "apps") -> Any:
+    """Compare the local page files with the live app: changed pages (block-level), new local files, pages
+    missing locally, app settings that differ."""
+    from . import appcode
+    return appcode.diff(fc(), _app(app_id), base_dir)
+
+
+@mcp.tool()
+def push_app(app_id: int | None = None, base_dir: str = "apps", pages: list[str] | None = None,
+             dry_run: bool = True) -> Any:
+    """Save the changed pages from the local files through save_page (validation + backup). App settings and
+    data sources are never pushed."""
+    from . import appcode
+    return appcode.push(fc(), _app(app_id), base_dir, pages=pages, dry_run=dry_run)
+
+
+def main() -> None:
+    mcp.run()
+
+
+if __name__ == "__main__":
+    main()

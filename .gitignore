@@ -1,0 +1,13 @@
+.venv/
+backups/
+__pycache__/
+*.egg-info/
+*.har
+.env
+.venv-docs/
+site/
+apps/
+
+# Not published: Frontly editor bundle (third-party code) and client notes (pricing)
+research/
+docs/apps/

@@ -1,0 +1,4327 @@
+{
+ "blocks": {
+  "Switch": {
+   "componentId": "Switch",
+   "properties": [
+    {
+     "id": "key",
+     "label": "Field ID",
+     "componentId": "Input",
+     "hint": "This ID is used to reference the field in the submit action form variable"
+    },
+    {
+     "id": "backgroundWidth",
+     "label": "Background Width",
+     "section": "size",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 28,
+     "hint": "The width of the switch background in pixels"
+    },
+    {
+     "id": "ballHeight",
+     "label": "Ball Height",
+     "section": "size",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 12,
+     "hint": "The size of the switch ball in pixels"
+    },
+    {
+     "id": "defaultValue",
+     "label": "Default Value",
+     "componentId": "Input",
+     "defaultValue": "",
+     "required": false,
+     "hint": "Enter a default value for this field"
+    },
+    {
+     "id": "validation",
+     "label": "Validation",
+     "componentId": "FormValidationSimple"
+    }
+   ]
+  },
+  "TextArea": {
+   "componentId": "TextArea",
+   "properties": [
+    {
+     "id": "key",
+     "label": "Field ID",
+     "componentId": "Input",
+     "hint": "This ID is used to reference the field in the submit action form variable"
+    },
+    {
+     "id": "fontSize",
+     "label": "Font Size",
+     "section": "font",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 14
+    },
+    {
+     "id": "fontWeight",
+     "label": "Font Weight",
+     "section": "font",
+     "componentId": "Select",
+     "defaultValue": 300,
+     "options": [
+      "200",
+      "300",
+      "400",
+      "500",
+      "600",
+      "700"
+     ]
+    },
+    {
+     "id": "fontColor",
+     "label": "Font Color",
+     "section": "font",
+     "componentId": "ColorPicker"
+    },
+    {
+     "id": "padding",
+     "label": "Padding",
+     "section": "spacing",
+     "componentId": "PaddingConfig",
+     "hint": "The spacing inside the input field"
+    },
+    {
+     "id": "textAlign",
+     "label": "Text Align",
+     "section": "alignment",
+     "componentId": "Select",
+     "defaultValue": "left",
+     "options": [
+      "left",
+      "center",
+      "right"
+     ]
+    },
+    {
+     "id": "placeholder",
+     "label": "Placeholder",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": false,
+     "hint": "Display a placeholder for this field"
+    },
+    {
+     "id": "defaultValue",
+     "label": "Default Value",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": false,
+     "hint": "Enter a default value for this field"
+    },
+    {
+     "id": "validation",
+     "label": "Validation",
+     "componentId": "FormValidationSimple"
+    }
+   ]
+  },
+  "Input": {
+   "componentId": "Input",
+   "properties": [
+    {
+     "id": "key",
+     "label": "Field ID",
+     "componentId": "Input",
+     "hint": "This ID is used to reference the field in the submit action form variable"
+    },
+    {
+     "id": "fontSize",
+     "label": "Font Size",
+     "section": "font",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 14
+    },
+    {
+     "id": "fontWeight",
+     "label": "Font Weight",
+     "section": "font",
+     "componentId": "Select",
+     "defaultValue": 300,
+     "options": [
+      "200",
+      "300",
+      "400",
+      "500",
+      "600",
+      "700"
+     ]
+    },
+    {
+     "id": "fontColor",
+     "label": "Font Color",
+     "section": "font",
+     "componentId": "ColorPicker"
+    },
+    {
+     "id": "padding",
+     "label": "Padding",
+     "section": "spacing",
+     "componentId": "PaddingConfig",
+     "hint": "The spacing inside the input field"
+    },
+    {
+     "id": "textAlign",
+     "label": "Text Align",
+     "section": "alignment",
+     "componentId": "Select",
+     "defaultValue": "left",
+     "options": [
+      "left",
+      "center",
+      "right"
+     ]
+    },
+    {
+     "id": "placeholder",
+     "label": "Placeholder",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": false,
+     "hint": "Display a placeholder for this field"
+    },
+    {
+     "id": "defaultValue",
+     "label": "Default Value",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": false,
+     "hint": "Enter a default value for this field"
+    },
+    {
+     "id": "disabled",
+     "label": "Disabled",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "required": false
+    },
+    {
+     "id": "validation",
+     "label": "Validation",
+     "componentId": "FormValidationSimple"
+    }
+   ]
+  },
+  "Select": {
+   "componentId": "Select",
+   "properties": [
+    {
+     "id": "key",
+     "label": "Field ID",
+     "componentId": "Input",
+     "hint": "This ID is used to reference the field in the submit action form variable"
+    },
+    {
+     "id": "fontSize",
+     "label": "Font Size",
+     "section": "font",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 14
+    },
+    {
+     "id": "fontWeight",
+     "label": "Font Weight",
+     "section": "font",
+     "componentId": "Select",
+     "defaultValue": 300,
+     "options": [
+      "200",
+      "300",
+      "400",
+      "500",
+      "600",
+      "700"
+     ]
+    },
+    {
+     "id": "fontColor",
+     "label": "Font Color",
+     "section": "font",
+     "componentId": "ColorPicker"
+    },
+    {
+     "id": "padding",
+     "label": "Padding",
+     "section": "spacing",
+     "componentId": "PaddingConfig",
+     "hint": "The spacing inside the input field"
+    },
+    {
+     "id": "options",
+     "label": "Options",
+     "componentId": "DataGrid",
+     "hint": "Define the options to appear in your select dropdown."
+    },
+    {
+     "id": "showSearch",
+     "label": "Allow Search",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "required": false,
+     "hint": "Filter the options base on the input value"
+    },
+    {
+     "id": "selectText",
+     "label": "Select Text",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": false,
+     "hint": "Override the default 'Select' text for when no value is selected"
+    },
+    {
+     "id": "defaultValue",
+     "label": "Default Value",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": false,
+     "hint": "Enter a default value for this field"
+    },
+    {
+     "id": "validation",
+     "label": "Validation",
+     "componentId": "FormValidationSimple"
+    }
+   ]
+  },
+  "AIBlock": {
+   "componentId": "AIBlock",
+   "properties": [
+    {
+     "id": "label",
+     "label": "Label",
+     "section": "text",
+     "componentId": "DynamicString",
+     "defaultValue": "Ask anything about your data"
+    },
+    {
+     "id": "submitButtonText",
+     "label": "Submit Button Text",
+     "section": "text",
+     "componentId": "DynamicString",
+     "defaultValue": "Submit"
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "maxCharacters",
+     "label": "Max Context Characters",
+     "section": "costControl",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 5000,
+     "hint": "The maximum number of characters of data to include in the context for the AI. This sets an upper limit for the cost of the request."
+    },
+    {
+     "id": "excludedColumns",
+     "label": "Excluded Columns",
+     "section": "costControl",
+     "componentId": "SpreadsheetColumnMultiSelect",
+     "hint": "Any columns selected here will always be excluded from the AI prompt, no matter what the user asks. This helps ensure irrelevant, large or unwanted data is not included in the AI prompt and reduces cost."
+    },
+    {
+     "id": "info",
+     "section": "Learn More",
+     "componentId": "Button",
+     "type": "basic"
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    }
+   ]
+  },
+  "SmartBlock": {
+   "componentId": "SmartBlock",
+   "properties": [
+    {
+     "id": "label",
+     "label": "Label",
+     "section": "text",
+     "componentId": "DynamicString",
+     "defaultValue": "Ask anything about your data"
+    },
+    {
+     "id": "submitButtonText",
+     "label": "Submit Button Text",
+     "section": "text",
+     "componentId": "DynamicString",
+     "defaultValue": "Submit"
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    }
+   ]
+  },
+  "Button": {
+   "componentId": "Button",
+   "properties": [
+    {
+     "id": "text",
+     "label": "Text",
+     "section": "content",
+     "componentId": "DynamicString",
+     "defaultValue": "New Button"
+    },
+    {
+     "id": "buttonColor",
+     "label": "Background Color",
+     "section": "background",
+     "componentId": "ColorPicker",
+     "defaultValue": ""
+    },
+    {
+     "id": "clickAction",
+     "label": "Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true
+    },
+    {
+     "id": "fontColor",
+     "label": "Font Color",
+     "section": "font",
+     "componentId": "ColorPicker",
+     "defaultValue": ""
+    },
+    {
+     "id": "fontSize",
+     "label": "Font Size",
+     "section": "font",
+     "componentId": "Select",
+     "defaultValue": "14",
+     "options": [
+      "14",
+      "16",
+      "18",
+      "20",
+      "24",
+      "28"
+     ]
+    },
+    {
+     "id": "fontWeight",
+     "label": "Font Weight",
+     "section": "font",
+     "componentId": "Select",
+     "defaultValue": "500",
+     "options": [
+      "500",
+      "600"
+     ]
+    },
+    {
+     "id": "icon",
+     "label": "Icon",
+     "section": "icon",
+     "componentId": "IconBrowser"
+    },
+    {
+     "id": "flippedIcon",
+     "label": "Flip Icon Position",
+     "section": "icon",
+     "componentId": "Switch"
+    },
+    {
+     "id": "borderRadius",
+     "label": "Border Radius",
+     "section": "border",
+     "componentId": "Input",
+     "type": "number",
+     "hint": "The border radius of the image in pixels (to create a curved edge)"
+    },
+    {
+     "id": "type",
+     "label": "Type",
+     "section": "styling",
+     "componentId": "Select",
+     "defaultValue": "primary",
+     "options": [
+      "primary",
+      "secondary"
+     ],
+     "showIf": "!(0,ru.isNil)(t.type)&&\"primary\"!==t.type"
+    }
+   ]
+  },
+  "Calendar": {
+   "componentId": "Calendar",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "recordClickAction",
+     "label": "Record Click Action",
+     "section": "actions",
+     "componentId": "Select",
+     "defaultValue": "default",
+     "hint": "Determine what to do when a user clicks on a record in a list of data",
+     "requiresSheet": true,
+     "options": [
+      "default",
+      "custom",
+      "action",
+      "none"
+     ]
+    },
+    {
+     "id": "customRecordClickAction",
+     "label": "Custom Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true,
+     "showIf": "\"action\"===t.recordClickAction"
+    },
+    {
+     "id": "detailViewSettings",
+     "label": "Edit Detail View",
+     "section": "actions",
+     "componentId": "DetailViewConfig",
+     "hint": "Edit the default view displayed when a record is clicked",
+     "requiresSheet": true,
+     "showIf": "[\"custom\",\"default\"].includes(t.recordClickAction)"
+    },
+    {
+     "id": "editConditions",
+     "label": "Allow Editing (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to edit records",
+     "advanced": true
+    },
+    {
+     "id": "deleteConditions",
+     "label": "Allow Deleting (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to delete records",
+     "advanced": true
+    },
+    {
+     "id": "createConditions",
+     "label": "Allow Creating (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to create new records",
+     "advanced": true
+    },
+    {
+     "id": "visibleFilters",
+     "section": "visibleFilters",
+     "componentId": "VisibleFiltersConfig",
+     "sectionHint": "Allow users to filter the visible data with Input fields and Select dropdowns",
+     "requiresSheet": true
+    },
+    {
+     "id": "visibleFiltersTheme",
+     "label": "Color Theme",
+     "section": "visibleFilters",
+     "componentId": "Select",
+     "defaultValue": "white",
+     "requiresSheet": true,
+     "options": [
+      "white",
+      "grey"
+     ]
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    },
+    {
+     "id": "showSearch",
+     "section": "showSearchFilter",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "sectionHint": "Display a search bar allowing users to easily filter results",
+     "requiresSheet": true
+    },
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "showCreate",
+     "label": "Allow Creating Records",
+     "section": "actions",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "Display a 'Create' button that lets the user create new rows in the selected spreadsheet",
+     "requiresSheet": true
+    },
+    {
+     "id": "labelSingular",
+     "label": "Item Label",
+     "section": "content",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create and edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "editModeLabel",
+     "label": "Edit Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "createModeLabel",
+     "label": "Create Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "fetchIfHidden",
+     "label": "Fetch Data If Hidden",
+     "section": "visibility",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Force this block to fetch it's data from the Google Sheet even if it's hidden. This is useful if you want to use the data in other blocks or if you want to make sure the data is loaded in advance in case you plan to reveal the block conditionally.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "fields",
+     "section": "eventCardFields",
+     "componentId": "DynamicFields",
+     "sectionHint": "Add multiple text fields to display on the calendar event card",
+     "requiresSheet": true
+    },
+    {
+     "id": "eventColorColumn",
+     "label": "Event Color Column",
+     "section": "eventColors",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use for the event color matching",
+     "requiresSheet": true
+    },
+    {
+     "id": "eventColors",
+     "label": "Event Colors",
+     "section": "eventColors",
+     "componentId": "MultiColorPicker",
+     "hint": "Define custom colors for your event types",
+     "requiresSheet": true
+    },
+    {
+     "id": "eventCardColor",
+     "label": "Restricted Date Color",
+     "section": "eventColors",
+     "componentId": "ColorPicker",
+     "hint": "Set the color for restricted date",
+     "requiresSheet": true,
+     "showIf": "t.isPreventPastEvents"
+    },
+    {
+     "id": "eventBadgeStyle",
+     "label": "Event Badge Style",
+     "section": "eventColors",
+     "componentId": "Select",
+     "defaultValue": "minimal",
+     "hint": "Adjust the style of your event badge",
+     "requiresSheet": true,
+     "options": [
+      "minimal",
+      "badge"
+     ]
+    },
+    {
+     "id": "eventLabel",
+     "label": "Event Label",
+     "section": "dateSettings",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use for the calendar event label",
+     "requiresSheet": true
+    },
+    {
+     "id": "startDate",
+     "label": "Start Date",
+     "section": "dateSettings",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column containing your event start date",
+     "requiresSheet": true,
+     "wizard": true
+    },
+    {
+     "id": "endDate",
+     "label": "End Date",
+     "section": "dateSettings",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column containing your event end date",
+     "requiresSheet": true
+    },
+    {
+     "id": "weekStart",
+     "label": "Week Starts",
+     "section": "dateSettings",
+     "componentId": "Select",
+     "defaultValue": "sunday",
+     "hint": "Select the day to define the start of the week in your calendar",
+     "requiresSheet": true,
+     "options": [
+      "sunday",
+      "monday"
+     ]
+    },
+    {
+     "id": "isPreventPastEvents",
+     "label": "Prevent Past Events",
+     "section": "dateSettings",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "When enabled, users can't create events for past dates. When disabled, appointments can be scheduled for past dates",
+     "requiresSheet": true
+    },
+    {
+     "id": "showDateOnCard",
+     "label": "Show Date On Card",
+     "section": "dateSettings",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "Show the start date and end date (if set) on the event card",
+     "requiresSheet": true
+    },
+    {
+     "id": "badge",
+     "label": "Badge",
+     "section": "badge",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use for badges on the card (optional)",
+     "requiresSheet": true
+    },
+    {
+     "id": "splitBadge",
+     "label": "Split Badges",
+     "section": "badge",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Should split the badges by `,`?",
+     "requiresSheet": true
+    },
+    {
+     "id": "backgroundColor",
+     "section": "cardBackgroundColor",
+     "componentId": "ColorPicker",
+     "sectionHint": "Add background color on the kanban item card"
+    },
+    {
+     "id": "badgeColors",
+     "label": "Badge Colors",
+     "componentId": "DataGrid",
+     "hint": "Define custom colors for your badges",
+     "requiresSheet": true,
+     "showIf": "!!t.badge"
+    },
+    {
+     "id": "gridColumns",
+     "label": "Card Grid Columns",
+     "section": "card",
+     "componentId": "Input",
+     "defaultValue": 2,
+     "hint": "The number of columns to display on the card grid",
+     "requiresSheet": true
+    }
+   ]
+  },
+  "Chatbot": {
+   "componentId": "Chatbot",
+   "properties": [
+    {
+     "id": "systemPrompt",
+     "label": "System Prompt",
+     "section": "settings",
+     "componentId": "TextArea",
+     "hint": "Set the initial context or behavior for the assistant."
+    },
+    {
+     "id": "initialMessage",
+     "label": "Initial Message",
+     "section": "settings",
+     "componentId": "TextArea",
+     "hint": "Set an initial message to start the conversation."
+    },
+    {
+     "id": "placeholder",
+     "label": "Input Placeholder",
+     "section": "settings",
+     "componentId": "Input",
+     "defaultValue": "Type a message...",
+     "hint": "Placeholder text for the user input field."
+    },
+    {
+     "id": "sendButtonText",
+     "label": "Send Button Text",
+     "section": "settings",
+     "componentId": "Input",
+     "defaultValue": "Send",
+     "hint": "Text for the send button."
+    },
+    {
+     "id": "assistantName",
+     "label": "Assistant Name",
+     "section": "settings",
+     "componentId": "Input",
+     "defaultValue": "Assistant",
+     "hint": "Name displayed for the assistant in the chat."
+    },
+    {
+     "id": "userName",
+     "label": "User Name",
+     "section": "settings",
+     "componentId": "Input",
+     "defaultValue": "You",
+     "hint": "Name displayed for the user in the chat."
+    },
+    {
+     "id": "showTimestamps",
+     "label": "Show Timestamps",
+     "section": "settings",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "Toggle to show or hide timestamps for messages."
+    },
+    {
+     "id": "chatHistoryLimit",
+     "label": "Chat History Limit",
+     "section": "settings",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 0,
+     "hint": "Maximum number of messages to display (0 for unlimited)."
+    },
+    {
+     "id": "textColor",
+     "label": "Text Color",
+     "section": "chatBubbles",
+     "componentId": "ColorPicker",
+     "defaultValue": "#000000",
+     "hint": "Default text color for messages."
+    },
+    {
+     "id": "assistantBubbleColor",
+     "label": "Assistant Bubble Color",
+     "section": "chatBubbles",
+     "componentId": "ColorPicker",
+     "defaultValue": "#EDEDED",
+     "hint": "Background color for the assistant's messages."
+    },
+    {
+     "id": "userBubbleColor",
+     "label": "User Bubble Color",
+     "section": "chatBubbles",
+     "componentId": "ColorPicker",
+     "defaultValue": "#E5F2FF",
+     "hint": "Background color for the user's messages."
+    }
+   ]
+  },
+  "Form": {
+   "componentId": "Form",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "useDefaultsInEditMode",
+     "label": "Use Default Values In Edit Mode",
+     "section": "content",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Apply the default values to the form in edit mode. By default, default values will only be applied in create mode.",
+     "advanced": true,
+     "showIf": "Ufn(t)&&\"edit\"===t.mode"
+    },
+    {
+     "id": "gridLayout",
+     "section": "gridLayout",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "sectionHint": "Display the form fields in a responsive grid instead of vertically stacking",
+     "showIf": "Ufn(t)"
+    },
+    {
+     "id": "fieldData",
+     "label": "Fields",
+     "section": "formFields",
+     "componentId": "StaticFields",
+     "requiresSheet": true,
+     "showIf": "Ufn(t)"
+    },
+    {
+     "id": "mode",
+     "section": "formMode",
+     "componentId": "Select",
+     "sectionHint": "Whether to Create new Google Sheet rows or Edit existing rows.",
+     "requiresSheet": true,
+     "wizard": true,
+     "options": [
+      "edit",
+      "create"
+     ]
+    },
+    {
+     "id": "rowId",
+     "label": "Row ID",
+     "section": "setup",
+     "componentId": "DynamicString",
+     "hint": "The frontly_id of the row you're editing. Most of the time this is a dynamic variable.",
+     "requiresSheet": true,
+     "wizard": true,
+     "showIf": "\"edit\"===t.mode"
+    },
+    {
+     "id": "rowIdColumn",
+     "label": "Row Column",
+     "section": "setup",
+     "componentId": "SpreadsheetColumnSelect",
+     "defaultValue": "frontly_id",
+     "hint": "The column to use in the row finding condition. Defaults to frontly_id.",
+     "requiresSheet": true,
+     "showIf": "\"edit\"===t.mode"
+    },
+    {
+     "id": "submitText",
+     "label": "Submit Button Text",
+     "section": "content",
+     "componentId": "Input",
+     "requiresSheet": true,
+     "advanced": true,
+     "showIf": "Ufn(t)"
+    },
+    {
+     "id": "submitAction",
+     "label": "Submit Action",
+     "section": "actions",
+     "componentId": "Action",
+     "hint": "This action runs in addition to the default create or update action",
+     "requiresSheet": true,
+     "advanced": true,
+     "isAction": true,
+     "showIf": "Ufn(t)"
+    },
+    {
+     "id": "disableDefaultAction",
+     "label": "Disable Default Submit Action",
+     "section": "actions",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "By default, the Form automatically edits or creates a new record in the connected sheet. Disable this if you want to handle the action yourself with custom actions.",
+     "advanced": true,
+     "showIf": "Ufn(t)"
+    },
+    {
+     "id": "hideSubmitButton",
+     "label": "Hide Submit Button",
+     "section": "actions",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Hide the submit button and use custom actions to submit the form, triggered from somewhere outside the form",
+     "advanced": true
+    },
+    {
+     "id": "clearOnSubmit",
+     "label": "Clear Form Values On Submit",
+     "section": "actions",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "advanced": true,
+     "showIf": "\"create\"===t.mode"
+    },
+    {
+     "id": "fetchIfHidden",
+     "label": "Fetch Data If Hidden",
+     "section": "visibility",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Force this block to fetch it's data from the Google Sheet even if it's hidden. This is useful if you want to use the data in other blocks or if you want to make sure the data is loaded in advance in case you plan to reveal the block conditionally.",
+     "requiresSheet": true,
+     "advanced": true
+    }
+   ]
+  },
+  "Grid": {
+   "componentId": "Grid",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "recordClickAction",
+     "label": "Record Click Action",
+     "section": "actions",
+     "componentId": "Select",
+     "defaultValue": "default",
+     "hint": "Determine what to do when a user clicks on a record in a list of data",
+     "requiresSheet": true,
+     "options": [
+      "default",
+      "custom",
+      "action",
+      "none"
+     ]
+    },
+    {
+     "id": "customRecordClickAction",
+     "label": "Custom Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true,
+     "showIf": "\"action\"===t.recordClickAction"
+    },
+    {
+     "id": "detailViewSettings",
+     "label": "Edit Detail View",
+     "section": "actions",
+     "componentId": "DetailViewConfig",
+     "hint": "Edit the default view displayed when a record is clicked",
+     "requiresSheet": true,
+     "showIf": "[\"custom\",\"default\"].includes(t.recordClickAction)"
+    },
+    {
+     "id": "editConditions",
+     "label": "Allow Editing (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to edit records",
+     "advanced": true
+    },
+    {
+     "id": "deleteConditions",
+     "label": "Allow Deleting (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to delete records",
+     "advanced": true
+    },
+    {
+     "id": "createConditions",
+     "label": "Allow Creating (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to create new records",
+     "advanced": true
+    },
+    {
+     "id": "visibleFilters",
+     "section": "visibleFilters",
+     "componentId": "VisibleFiltersConfig",
+     "sectionHint": "Allow users to filter the visible data with Input fields and Select dropdowns",
+     "requiresSheet": true
+    },
+    {
+     "id": "visibleFiltersTheme",
+     "label": "Color Theme",
+     "section": "visibleFilters",
+     "componentId": "Select",
+     "defaultValue": "white",
+     "requiresSheet": true,
+     "options": [
+      "white",
+      "grey"
+     ]
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    },
+    {
+     "id": "showSearch",
+     "section": "showSearchFilter",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "sectionHint": "Display a search bar allowing users to easily filter results",
+     "requiresSheet": true
+    },
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "showCreate",
+     "label": "Allow Creating Records",
+     "section": "actions",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "Display a 'Create' button that lets the user create new rows in the selected spreadsheet",
+     "requiresSheet": true
+    },
+    {
+     "id": "labelSingular",
+     "label": "Item Label",
+     "section": "content",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create and edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "editModeLabel",
+     "label": "Edit Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "createModeLabel",
+     "label": "Create Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "fetchIfHidden",
+     "label": "Fetch Data If Hidden",
+     "section": "visibility",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Force this block to fetch it's data from the Google Sheet even if it's hidden. This is useful if you want to use the data in other blocks or if you want to make sure the data is loaded in advance in case you plan to reveal the block conditionally.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "fields",
+     "label": "Grid Card Fields",
+     "section": "card",
+     "componentId": "DynamicFields",
+     "hint": "Add multiple text fields to display on the grid card",
+     "requiresSheet": true
+    },
+    {
+     "id": "image",
+     "label": "Image",
+     "section": "card",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use for the card image (optional)",
+     "requiresSheet": true
+    },
+    {
+     "id": "imageFillCard",
+     "label": "Image Fills Card Width",
+     "section": "image",
+     "componentId": "Switch",
+     "requiresSheet": true
+    },
+    {
+     "id": "imageHeight",
+     "label": "Image Height",
+     "section": "image",
+     "componentId": "Select",
+     "defaultValue": "150px",
+     "requiresSheet": true,
+     "options": [
+      "50px",
+      "100px",
+      "150px",
+      "200px",
+      "250px",
+      "300px"
+     ]
+    },
+    {
+     "id": "objectFit",
+     "label": "Image Fit",
+     "section": "image",
+     "componentId": "Select",
+     "defaultValue": "cover",
+     "hint": "Determine how your images are sized within the card. You can set them to stretch or fill the card, or to fit inside the card with blank space around them.",
+     "requiresSheet": true,
+     "options": [
+      "cover",
+      "contain",
+      "fill"
+     ]
+    },
+    {
+     "id": "gridMode",
+     "label": "Resize",
+     "section": "size",
+     "componentId": "Select",
+     "defaultValue": "dynamic",
+     "hint": "Determine whether your grid items should flex in size to fit the screen (dynamic) or stay a fixed size (static)",
+     "requiresSheet": true,
+     "options": [
+      "dynamic",
+      "static"
+     ]
+    },
+    {
+     "id": "cardWidth",
+     "label": "Card Width",
+     "section": "size",
+     "componentId": "Select",
+     "defaultValue": "220px",
+     "requiresSheet": true,
+     "options": [
+      "150px",
+      "220px",
+      "250px",
+      "300px",
+      "350px",
+      "400px"
+     ]
+    },
+    {
+     "id": "resultsPerPage",
+     "label": "Results Per Page",
+     "section": "data",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 25,
+     "required": true,
+     "hint": "Determine how many results show per-page before displaying buttons to navigate between pages of results",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "badge",
+     "label": "Badge",
+     "section": "badge",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use for badges on the card (optional)",
+     "requiresSheet": true
+    },
+    {
+     "id": "splitBadge",
+     "label": "Split Badges",
+     "section": "badge",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Should split the badges by `,`?",
+     "requiresSheet": true
+    },
+    {
+     "id": "backgroundColor",
+     "section": "cardBackgroundColor",
+     "componentId": "ColorPicker",
+     "sectionHint": "Add background color on the kanban item card"
+    },
+    {
+     "id": "badgeColors",
+     "label": "Badge Colors",
+     "componentId": "DataGrid",
+     "hint": "Define custom colors for your badges",
+     "requiresSheet": true,
+     "showIf": "!!t.badge"
+    },
+    {
+     "id": "gridColumns",
+     "label": "Card Grid Columns",
+     "section": "card",
+     "componentId": "Input",
+     "defaultValue": 2,
+     "hint": "The number of columns to display on the card grid",
+     "requiresSheet": true
+    },
+    {
+     "id": "customBadgeColors",
+     "label": "Custom Colors",
+     "section": "badge",
+     "componentId": "MultiForm"
+    },
+    {
+     "id": "sortingColumn",
+     "label": "Column",
+     "section": "sorting",
+     "componentId": "SpreadsheetColumnSelect",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "sortingDirection",
+     "label": "Sort Direction",
+     "section": "sorting",
+     "componentId": "Select",
+     "defaultValue": "asc",
+     "requiresSheet": true,
+     "advanced": true,
+     "options": [
+      "asc",
+      "desc"
+     ]
+    }
+   ]
+  },
+  "Kanban": {
+   "componentId": "Kanban",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "recordClickAction",
+     "label": "Record Click Action",
+     "section": "actions",
+     "componentId": "Select",
+     "defaultValue": "default",
+     "hint": "Determine what to do when a user clicks on a record in a list of data",
+     "requiresSheet": true,
+     "options": [
+      "default",
+      "custom",
+      "action",
+      "none"
+     ]
+    },
+    {
+     "id": "customRecordClickAction",
+     "label": "Custom Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true,
+     "showIf": "\"action\"===t.recordClickAction"
+    },
+    {
+     "id": "detailViewSettings",
+     "label": "Edit Detail View",
+     "section": "actions",
+     "componentId": "DetailViewConfig",
+     "hint": "Edit the default view displayed when a record is clicked",
+     "requiresSheet": true,
+     "showIf": "[\"custom\",\"default\"].includes(t.recordClickAction)"
+    },
+    {
+     "id": "editConditions",
+     "label": "Allow Editing (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to edit records",
+     "advanced": true
+    },
+    {
+     "id": "deleteConditions",
+     "label": "Allow Deleting (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to delete records",
+     "advanced": true
+    },
+    {
+     "id": "createConditions",
+     "label": "Allow Creating (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to create new records",
+     "advanced": true
+    },
+    {
+     "id": "visibleFilters",
+     "section": "visibleFilters",
+     "componentId": "VisibleFiltersConfig",
+     "sectionHint": "Allow users to filter the visible data with Input fields and Select dropdowns",
+     "requiresSheet": true
+    },
+    {
+     "id": "visibleFiltersTheme",
+     "label": "Color Theme",
+     "section": "visibleFilters",
+     "componentId": "Select",
+     "defaultValue": "white",
+     "requiresSheet": true,
+     "options": [
+      "white",
+      "grey"
+     ]
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    },
+    {
+     "id": "showSearch",
+     "section": "showSearchFilter",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "sectionHint": "Display a search bar allowing users to easily filter results",
+     "requiresSheet": true
+    },
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "showCreate",
+     "label": "Allow Creating Records",
+     "section": "actions",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "Display a 'Create' button that lets the user create new rows in the selected spreadsheet",
+     "requiresSheet": true
+    },
+    {
+     "id": "labelSingular",
+     "label": "Item Label",
+     "section": "content",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create and edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "editModeLabel",
+     "label": "Edit Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "createModeLabel",
+     "label": "Create Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "fetchIfHidden",
+     "label": "Fetch Data If Hidden",
+     "section": "visibility",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Force this block to fetch it's data from the Google Sheet even if it's hidden. This is useful if you want to use the data in other blocks or if you want to make sure the data is loaded in advance in case you plan to reveal the block conditionally.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "fields",
+     "label": "Kanban Card Fields",
+     "section": "card",
+     "componentId": "DynamicFields",
+     "hint": "Add multiple text fields to display on the kanban item card",
+     "requiresSheet": true
+    },
+    {
+     "id": "image",
+     "label": "Image",
+     "section": "card",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use for the card image (optional)",
+     "requiresSheet": true
+    },
+    {
+     "id": "columnKey",
+     "label": "Column Field",
+     "section": "setup",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use to split up your data into the Kanban board columns",
+     "requiresSheet": true,
+     "wizard": true
+    },
+    {
+     "id": "columns",
+     "label": "Columns",
+     "section": "setup",
+     "componentId": "DynamicFields",
+     "hint": "Define the columns in your board to group data by",
+     "requiresSheet": true
+    },
+    {
+     "id": "imageHeight",
+     "label": "Image Height",
+     "section": "image",
+     "componentId": "Select",
+     "defaultValue": "150px",
+     "requiresSheet": true,
+     "options": [
+      "50px",
+      "100px",
+      "150px",
+      "200px",
+      "250px",
+      "300px"
+     ]
+    },
+    {
+     "id": "badge",
+     "label": "Badge",
+     "section": "badge",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use for badges on the card (optional)",
+     "requiresSheet": true
+    },
+    {
+     "id": "splitBadge",
+     "label": "Split Badges",
+     "section": "badge",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Should split the badges by `,`?",
+     "requiresSheet": true
+    },
+    {
+     "id": "backgroundColor",
+     "section": "cardBackgroundColor",
+     "componentId": "ColorPicker",
+     "sectionHint": "Add background color on the kanban item card"
+    },
+    {
+     "id": "badgeColors",
+     "label": "Badge Colors",
+     "componentId": "DataGrid",
+     "hint": "Define custom colors for your badges",
+     "requiresSheet": true,
+     "showIf": "!!t.badge"
+    },
+    {
+     "id": "gridColumns",
+     "label": "Card Grid Columns",
+     "section": "card",
+     "componentId": "Input",
+     "defaultValue": 2,
+     "hint": "The number of columns to display on the card grid",
+     "requiresSheet": true
+    },
+    {
+     "id": "customBadgeColors",
+     "label": "Custom Colors",
+     "section": "badge",
+     "componentId": "MultiForm"
+    },
+    {
+     "id": "itemMoveAction",
+     "label": "Item Move Action",
+     "section": "actions",
+     "componentId": "Action",
+     "hint": "This action runs in addition to the default update action in your Google Sheet. Only use this for additional custom actions",
+     "requiresSheet": true,
+     "advanced": true,
+     "isAction": true
+    }
+   ]
+  },
+  "Table": {
+   "componentId": "Table",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "recordClickAction",
+     "label": "Record Click Action",
+     "section": "actions",
+     "componentId": "Select",
+     "defaultValue": "default",
+     "hint": "Determine what to do when a user clicks on a record in a list of data",
+     "requiresSheet": true,
+     "options": [
+      "default",
+      "custom",
+      "action",
+      "none"
+     ]
+    },
+    {
+     "id": "customRecordClickAction",
+     "label": "Custom Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true,
+     "showIf": "\"action\"===t.recordClickAction"
+    },
+    {
+     "id": "detailViewSettings",
+     "label": "Edit Detail View",
+     "section": "actions",
+     "componentId": "DetailViewConfig",
+     "hint": "Edit the default view displayed when a record is clicked",
+     "requiresSheet": true,
+     "showIf": "[\"custom\",\"default\"].includes(t.recordClickAction)"
+    },
+    {
+     "id": "editConditions",
+     "label": "Allow Editing (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to edit records",
+     "advanced": true
+    },
+    {
+     "id": "deleteConditions",
+     "label": "Allow Deleting (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to delete records",
+     "advanced": true
+    },
+    {
+     "id": "createConditions",
+     "label": "Allow Creating (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to create new records",
+     "advanced": true
+    },
+    {
+     "id": "visibleFilters",
+     "section": "visibleFilters",
+     "componentId": "VisibleFiltersConfig",
+     "sectionHint": "Allow users to filter the visible data with Input fields and Select dropdowns",
+     "requiresSheet": true
+    },
+    {
+     "id": "visibleFiltersTheme",
+     "label": "Color Theme",
+     "section": "visibleFilters",
+     "componentId": "Select",
+     "defaultValue": "white",
+     "requiresSheet": true,
+     "options": [
+      "white",
+      "grey"
+     ]
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    },
+    {
+     "id": "showSearch",
+     "section": "showSearchFilter",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "sectionHint": "Display a search bar allowing users to easily filter results",
+     "requiresSheet": true
+    },
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "showCreate",
+     "label": "Allow Creating Records",
+     "section": "actions",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "Display a 'Create' button that lets the user create new rows in the selected spreadsheet",
+     "requiresSheet": true
+    },
+    {
+     "id": "labelSingular",
+     "label": "Item Label",
+     "section": "content",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create and edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "editModeLabel",
+     "label": "Edit Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "createModeLabel",
+     "label": "Create Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "fetchIfHidden",
+     "label": "Fetch Data If Hidden",
+     "section": "visibility",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Force this block to fetch it's data from the Google Sheet even if it's hidden. This is useful if you want to use the data in other blocks or if you want to make sure the data is loaded in advance in case you plan to reveal the block conditionally.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "columnData",
+     "section": "tableColumns",
+     "componentId": "StaticFields",
+     "requiresSheet": true
+    },
+    {
+     "id": "defaultSortColumn",
+     "label": "Column",
+     "section": "defaultSorting",
+     "componentId": "SpreadsheetColumnSelect",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "defaultSortDirection",
+     "label": "Sort Direction",
+     "section": "defaultSorting",
+     "componentId": "Select",
+     "defaultValue": "asc",
+     "requiresSheet": true,
+     "advanced": true,
+     "options": [
+      "asc",
+      "desc"
+     ]
+    },
+    {
+     "id": "rowHeight",
+     "label": "Row Height",
+     "section": "tableRows",
+     "componentId": "Select",
+     "defaultValue": "default",
+     "requiresSheet": true,
+     "advanced": true,
+     "options": [
+      "default",
+      "condensed"
+     ]
+    },
+    {
+     "id": "borderStyle",
+     "label": "Border Style",
+     "section": "tableRows",
+     "componentId": "Select",
+     "defaultValue": "solid",
+     "requiresSheet": true,
+     "advanced": true,
+     "options": [
+      "solid",
+      "dashed"
+     ]
+    },
+    {
+     "id": "showAlternatingColors",
+     "label": "Show Alternating Row Colors",
+     "section": "tableRows",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "rowActions",
+     "label": "Row Actions",
+     "section": "actions",
+     "componentId": "MultiActions",
+     "requiresSheet": true,
+     "isAction": true
+    },
+    {
+     "id": "resultsPerPage",
+     "label": "Results Per Page",
+     "section": "data",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 25,
+     "required": true,
+     "hint": "Determine how many results show per-page before displaying buttons to navigate between pages of results",
+     "requiresSheet": true,
+     "advanced": true
+    }
+   ]
+  },
+  "Text": {
+   "componentId": "Text",
+   "properties": [
+    {
+     "id": "text",
+     "label": "Text",
+     "section": "content",
+     "componentId": "DynamicString",
+     "defaultValue": "Enter text here"
+    },
+    {
+     "id": "fontSize",
+     "label": "Font Size",
+     "section": "font",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 14
+    },
+    {
+     "id": "fontWeight",
+     "label": "Font Weight",
+     "section": "font",
+     "componentId": "Select",
+     "defaultValue": 300,
+     "options": [
+      "200",
+      "300",
+      "400",
+      "500",
+      "600",
+      "700"
+     ]
+    },
+    {
+     "id": "fontColor",
+     "label": "Font Color",
+     "section": "font",
+     "componentId": "ColorPicker"
+    },
+    {
+     "id": "textAlign",
+     "label": "Text Align",
+     "section": "alignment",
+     "componentId": "Select",
+     "defaultValue": "left",
+     "options": [
+      "left",
+      "center",
+      "right"
+     ]
+    },
+    {
+     "id": "clickAction",
+     "label": "Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "advanced": true,
+     "isAction": true
+    },
+    {
+     "id": "isMarkdown",
+     "label": "Is Markdown",
+     "section": "formatting",
+     "componentId": "Switch",
+     "hint": "Render text as markdown. Requires the standard Markdown format, which supports bolding and other formatting."
+    },
+    {
+     "id": "truncate",
+     "key": "truncate",
+     "label": "Character Limit",
+     "section": "font",
+     "componentId": "Input",
+     "type": "number"
+    }
+   ]
+  },
+  "Chart": {
+   "componentId": "Chart",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "visibleFilters",
+     "section": "visibleFilters",
+     "componentId": "VisibleFiltersConfig",
+     "sectionHint": "Allow users to filter the visible data with Input fields and Select dropdowns",
+     "requiresSheet": true
+    },
+    {
+     "id": "visibleFiltersTheme",
+     "label": "Color Theme",
+     "section": "visibleFilters",
+     "componentId": "Select",
+     "defaultValue": "white",
+     "requiresSheet": true,
+     "options": [
+      "white",
+      "grey"
+     ]
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    },
+    {
+     "id": "showSearch",
+     "section": "showSearchFilter",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "sectionHint": "Display a search bar allowing users to easily filter results",
+     "requiresSheet": true
+    },
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "recordClickAction",
+     "label": "Record Click Action",
+     "section": "actions",
+     "componentId": "Select",
+     "defaultValue": "default",
+     "hint": "Determine what to do when a user clicks on a record in a list of data",
+     "requiresSheet": true,
+     "options": [
+      "default",
+      "custom",
+      "action",
+      "none"
+     ]
+    },
+    {
+     "id": "customRecordClickAction",
+     "label": "Custom Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true,
+     "showIf": "\"action\"===t.recordClickAction"
+    },
+    {
+     "id": "detailViewSettings",
+     "label": "Edit Detail View",
+     "section": "actions",
+     "componentId": "DetailViewConfig",
+     "hint": "Edit the default view displayed when a record is clicked",
+     "requiresSheet": true,
+     "showIf": "[\"custom\",\"default\"].includes(t.recordClickAction)"
+    },
+    {
+     "id": "chartType",
+     "label": "Chart Style",
+     "section": "chartType",
+     "componentId": "Select",
+     "defaultValue": "BarChart",
+     "requiresSheet": true,
+     "wizard": true,
+     "options": [
+      "BarChart",
+      "PieChart",
+      "Line"
+     ]
+    },
+    {
+     "id": "variant",
+     "label": "Variant",
+     "section": "chartType",
+     "componentId": "Select",
+     "requiresSheet": true,
+     "wizard": true,
+     "options": [
+      "Horizontal",
+      "Vertical"
+     ],
+     "showIf": "\"BarChart\"===t.chartType"
+    },
+    {
+     "id": "variant",
+     "label": "Variant",
+     "section": "setup",
+     "componentId": "Select",
+     "requiresSheet": true,
+     "wizard": true,
+     "options": [
+      "Filled",
+      "Doughnut"
+     ],
+     "showIf": "\"PieChart\"===t.chartType"
+    },
+    {
+     "id": "labelKey",
+     "label": "Label Field",
+     "section": "setup",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet field to use for the chart segment label",
+     "requiresSheet": true
+    },
+    {
+     "id": "valuePrefix",
+     "key": "valuePrefix",
+     "label": "Value Prefix",
+     "section": "display",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": true,
+     "hint": "Text to display before the value",
+     "advanced": true
+    },
+    {
+     "id": "valueSuffix",
+     "key": "valueSuffix",
+     "label": "Value Suffix",
+     "section": "display",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": true,
+     "hint": "Text to display before the value",
+     "advanced": true
+    },
+    {
+     "id": "valueKey",
+     "label": "Value Field",
+     "section": "setup",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "Select the spreadsheet column that contains the numeric value to use in your chart segments",
+     "requiresSheet": true
+    },
+    {
+     "id": "colorScheme",
+     "label": "Color Theme",
+     "section": "colorTheme",
+     "componentId": "Select",
+     "defaultValue": 5,
+     "required": true,
+     "requiresSheet": true,
+     "options": [
+      5,
+      1,
+      2,
+      3,
+      4,
+      6
+     ],
+     "showIf": "0===(0,ru.get)(t,\"customColorScheme\",[]).length"
+    },
+    {
+     "id": "customColorScheme",
+     "label": "Custom Color Theme",
+     "section": "colorTheme",
+     "componentId": "ColorThemeEditor",
+     "required": true,
+     "requiresSheet": true,
+     "showIf": "\"Line\"!==t.chartType&&6===t.colorScheme"
+    },
+    {
+     "id": "fillColor",
+     "label": "Custom Color",
+     "section": "colorTheme",
+     "componentId": "ColorPicker",
+     "defaultValue": "",
+     "showIf": "\"Line\"===t.chartType&&6===t.colorScheme"
+    },
+    {
+     "id": "enableFill",
+     "label": "Enable Fill",
+     "section": "colorTheme",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "Create a shaded region between the line and the x-axis",
+     "requiresSheet": true,
+     "showIf": "\"Line\"===t.chartType"
+    },
+    {
+     "id": "barGap",
+     "label": "Bar Gap",
+     "section": "options",
+     "componentId": "Input",
+     "defaultValue": 15,
+     "requiresSheet": true,
+     "showIf": "\"BarChart\"===t.chartType"
+    },
+    {
+     "id": "barBorderRadius",
+     "label": "Bar Border Radius",
+     "section": "options",
+     "componentId": "Input",
+     "defaultValue": 12,
+     "requiresSheet": true,
+     "showIf": "\"BarChart\"===t.chartType"
+    },
+    {
+     "id": "flexContainerWidth",
+     "label": "Flex Container Width",
+     "section": "options",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "requiresSheet": true,
+     "showIf": "\"BarChart\"===t.chartType&&\"Vertical\"===(0,ru.get)(t,\"variant\",\"Horizontal\")"
+    },
+    {
+     "id": "flexBarThickness",
+     "label": "Flex Bar Width",
+     "section": "options",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "requiresSheet": true,
+     "showIf": "\"BarChart\"===t.chartType&&\"Vertical\"===(0,ru.get)(t,\"variant\",\"Horizontal\")"
+    },
+    {
+     "id": "barThickness",
+     "label": "Bar Thickness",
+     "section": "options",
+     "componentId": "Input",
+     "defaultValue": 10,
+     "requiresSheet": true,
+     "showIf": "\"BarChart\"===t.chartType"
+    },
+    {
+     "id": "showLegend",
+     "label": "Show Legend",
+     "section": "options",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "requiresSheet": true,
+     "showIf": "\"PieChart\"===t.chartType"
+    },
+    {
+     "id": "showLabels",
+     "label": "Show Labels",
+     "section": "options",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "requiresSheet": true,
+     "showIf": "[\"BarChart\"].includes(t.chartType)"
+    },
+    {
+     "id": "groupByColumn",
+     "label": "Group By",
+     "section": "setup",
+     "componentId": "SpreadsheetColumnSelect",
+     "required": false,
+     "hint": "Optional - Group results by one of your spreadsheet fields",
+     "requiresSheet": true
+    },
+    {
+     "id": "position",
+     "label": "Position",
+     "section": "options",
+     "componentId": "Select",
+     "defaultValue": "left",
+     "required": false,
+     "hint": "The position of the legend relative to the chart",
+     "options": [
+      "above",
+      "below",
+      "right",
+      "left"
+     ],
+     "showIf": "\"PieChart\"===t.chartType&&\"horizontal\"===(0,ru.get)(t,\"orientation\",\"horizontal\")&&t.showLegend"
+    },
+    {
+     "id": "characterLimit",
+     "label": "Label Character Limit",
+     "section": "options",
+     "componentId": "Input",
+     "defaultValue": "",
+     "required": false,
+     "hint": "Specify the maximum number of characters or digits to display. Leave blank to show the full value.",
+     "showIf": "\"Line\"!==t.chartType&&t.showLegend"
+    },
+    {
+     "id": "legendWidth",
+     "label": "Label Container Width",
+     "section": "options",
+     "componentId": "Input",
+     "defaultValue": "",
+     "required": false,
+     "hint": "Define the width of the labels for this block",
+     "showIf": "\"Line\"!==t.chartType&&[\"right\",\"left\"].includes(t.position)&&t.showLegend"
+    },
+    {
+     "id": "groupByMetric",
+     "label": "Grouping Metric",
+     "section": "setup",
+     "componentId": "Select",
+     "defaultValue": "count",
+     "required": false,
+     "hint": "The metric to display for your grouped results.",
+     "requiresSheet": true,
+     "options": [
+      "sum",
+      "average",
+      "count",
+      "percent"
+     ],
+     "showIf": "t.groupByColumn"
+    },
+    {
+     "id": "decimalPlaces",
+     "label": "Decimal Places",
+     "section": "setup",
+     "componentId": "Input",
+     "defaultValue": 0,
+     "hint": "The number of decimal places to display in chart values",
+     "advanced": true
+    },
+    {
+     "id": "scaling",
+     "label": "Scaling Type",
+     "section": "scaling",
+     "componentId": "Select",
+     "defaultValue": "dynamic",
+     "requiresSheet": true,
+     "advanced": true,
+     "options": [
+      "dynamic",
+      "static"
+     ]
+    },
+    {
+     "id": "yMin",
+     "label": "Minimum Value",
+     "section": "scaling",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": "",
+     "advanced": true,
+     "showIf": "\"static\"===t.scaling&&\"Line\"===t.chartType"
+    },
+    {
+     "id": "yMax",
+     "label": "Maximum Value",
+     "section": "scaling",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": "",
+     "advanced": true,
+     "showIf": "\"static\"===t.scaling&&\"Line\"===t.chartType"
+    },
+    {
+     "id": "sorting",
+     "label": "Sorting",
+     "section": "sorting",
+     "componentId": "Select",
+     "hint": "Sort the results in the chart",
+     "requiresSheet": true,
+     "advanced": true,
+     "options": [
+      null,
+      "asc",
+      "desc"
+     ]
+    },
+    {
+     "id": "sortBy",
+     "label": "Sort By",
+     "section": "sorting",
+     "componentId": "Select",
+     "defaultValue": "value",
+     "requiresSheet": true,
+     "advanced": true,
+     "options": [
+      "value",
+      "key"
+     ],
+     "showIf": "t.groupByColumn"
+    },
+    {
+     "id": "fetchIfHidden",
+     "label": "Fetch Data If Hidden",
+     "section": "visibility",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Force this block to fetch it's data from the Google Sheet even if it's hidden. This is useful if you want to use the data in other blocks or if you want to make sure the data is loaded in advance in case you plan to reveal the block conditionally.",
+     "requiresSheet": true,
+     "advanced": true
+    }
+   ]
+  },
+  "Chart2": {
+   "componentId": "Chart2",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "visibleFilters",
+     "section": "visibleFilters",
+     "componentId": "VisibleFiltersConfig",
+     "sectionHint": "Allow users to filter the visible data with Input fields and Select dropdowns",
+     "requiresSheet": true
+    },
+    {
+     "id": "visibleFiltersTheme",
+     "label": "Color Theme",
+     "section": "visibleFilters",
+     "componentId": "Select",
+     "defaultValue": "white",
+     "requiresSheet": true,
+     "options": [
+      "white",
+      "grey"
+     ]
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    },
+    {
+     "id": "showSearch",
+     "section": "showSearchFilter",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "sectionHint": "Display a search bar allowing users to easily filter results",
+     "requiresSheet": true
+    },
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "recordClickAction",
+     "label": "Record Click Action",
+     "section": "actions",
+     "componentId": "Select",
+     "defaultValue": "default",
+     "hint": "Determine what to do when a user clicks on a record in a list of data",
+     "requiresSheet": true,
+     "options": [
+      "default",
+      "custom",
+      "action",
+      "none"
+     ]
+    },
+    {
+     "id": "customRecordClickAction",
+     "label": "Custom Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true,
+     "showIf": "\"action\"===t.recordClickAction"
+    },
+    {
+     "id": "detailViewSettings",
+     "label": "Edit Detail View",
+     "section": "actions",
+     "componentId": "DetailViewConfig",
+     "hint": "Edit the default view displayed when a record is clicked",
+     "requiresSheet": true,
+     "showIf": "[\"custom\",\"default\"].includes(t.recordClickAction)"
+    },
+    {
+     "id": "chartType",
+     "label": "Chart Style",
+     "section": "chartType",
+     "componentId": "Select",
+     "defaultValue": "bar",
+     "requiresSheet": true,
+     "wizard": true,
+     "options": [
+      "bar",
+      "pie",
+      "line",
+      "area"
+     ]
+    },
+    {
+     "id": "valueField",
+     "label": "Value Field",
+     "section": "setup",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "Select the spreadsheet column that contains the numeric value to use in your chart segments",
+     "requiresSheet": true,
+     "wizard": true
+    },
+    {
+     "id": "labelField",
+     "label": "Label Field",
+     "section": "setup",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet field to use for the chart segment label",
+     "requiresSheet": true
+    },
+    {
+     "id": "groupByField",
+     "label": "Group By Field",
+     "section": "grouping",
+     "componentId": "SpreadsheetColumnSelect",
+     "required": false,
+     "hint": "Optional - Group results by one of your record fields",
+     "requiresSheet": true,
+     "showIf": "\"pie\"!==t.chartType"
+    },
+    {
+     "id": "groupByMetric",
+     "label": "Grouping Metric",
+     "section": "grouping",
+     "componentId": "Select",
+     "defaultValue": "count",
+     "required": false,
+     "hint": "The metric to display for your grouped results.",
+     "requiresSheet": true,
+     "options": [
+      "sum",
+      "average",
+      "count",
+      "percent"
+     ],
+     "showIf": "t.groupByField"
+    },
+    {
+     "id": "dateGroupingInterval",
+     "label": "Date Grouping Interval",
+     "section": "grouping",
+     "componentId": "Select",
+     "defaultValue": null,
+     "requiresSheet": true,
+     "options": [
+      null,
+      "day",
+      "month",
+      "year"
+     ],
+     "showIf": "t.groupByField"
+    },
+    {
+     "id": "colorTheme",
+     "label": "Color Theme",
+     "section": "colorTheme",
+     "componentId": "Select",
+     "defaultValue": "default",
+     "required": true,
+     "requiresSheet": true,
+     "options": [
+      "default",
+      "contrast",
+      "blues",
+      "greens",
+      "flower"
+     ],
+     "showIf": "0===(0,ru.get)(t,\"customColorScheme\",[]).length"
+    },
+    {
+     "id": "customColorScheme",
+     "label": "Custom Color Theme",
+     "section": "colorTheme",
+     "componentId": "ColorThemeEditor",
+     "required": true,
+     "requiresSheet": true
+    },
+    {
+     "id": "showValues",
+     "label": "Show Values",
+     "section": "options",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "requiresSheet": true,
+     "showIf": "\"PieChart\"!==t.chartType"
+    },
+    {
+     "id": "showLegend",
+     "label": "Show Legend",
+     "section": "options",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "requiresSheet": true,
+     "showIf": "\"PieChart\"===t.chartType"
+    },
+    {
+     "id": "showLabels",
+     "label": "Show Labels",
+     "section": "options",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "requiresSheet": true,
+     "showIf": "[\"BarChart\"].includes(t.chartType)"
+    },
+    {
+     "id": "decimalPlaces",
+     "label": "Decimal Places",
+     "section": "setup",
+     "componentId": "Input",
+     "defaultValue": 0,
+     "hint": "The number of decimal places to display in chart values",
+     "advanced": true
+    },
+    {
+     "id": "sorting",
+     "label": "Sorting",
+     "section": "sorting",
+     "componentId": "Select",
+     "hint": "Sort the results in the chart",
+     "requiresSheet": true,
+     "advanced": true,
+     "options": [
+      null,
+      "asc",
+      "desc"
+     ]
+    },
+    {
+     "id": "sortBy",
+     "label": "Sort By",
+     "section": "sorting",
+     "componentId": "Select",
+     "defaultValue": "value",
+     "requiresSheet": true,
+     "advanced": true,
+     "options": [
+      "value",
+      "key"
+     ],
+     "showIf": "t.groupByField"
+    },
+    {
+     "id": "fetchIfHidden",
+     "label": "Fetch Data If Hidden",
+     "section": "visibility",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Force this block to fetch it's data from the Google Sheet even if it's hidden. This is useful if you want to use the data in other blocks or if you want to make sure the data is loaded in advance in case you plan to reveal the block conditionally.",
+     "requiresSheet": true,
+     "advanced": true
+    }
+   ]
+  },
+  "Stat": {
+   "componentId": "Stat",
+   "properties": [
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "valueType",
+     "label": "Value Type",
+     "section": "content",
+     "componentId": "Select",
+     "defaultValue": "calculated",
+     "required": true,
+     "hint": "Whether the value is calculated from spreadsheet rows or a manual value",
+     "advanced": true,
+     "options": [
+      "calculated",
+      "manual"
+     ]
+    },
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "metric",
+     "label": "Metric",
+     "section": "setup",
+     "componentId": "MetricBrowser",
+     "defaultValue": "Count",
+     "required": true,
+     "requiresSheet": true,
+     "wizard": true,
+     "showIf": "\"calculated\"===t.valueType"
+    },
+    {
+     "id": "fontColor",
+     "label": "Font Color",
+     "section": "fontStyle",
+     "componentId": "ColorPicker"
+    },
+    {
+     "id": "manualValue",
+     "key": "manualValue",
+     "label": "Manual Value",
+     "section": "content",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": true,
+     "hint": "Enter a value to display in the stat",
+     "showIf": "\"manual\"===t.valueType"
+    },
+    {
+     "id": "size",
+     "label": "Size",
+     "section": "fontStyle",
+     "componentId": "Select",
+     "defaultValue": "medium",
+     "required": true,
+     "requiresSheet": true,
+     "options": [
+      "extraSmall",
+      "small",
+      "medium",
+      "large"
+     ]
+    },
+    {
+     "id": "field",
+     "label": "Metric Field",
+     "section": "setup",
+     "componentId": "SpreadsheetColumnSelect",
+     "required": false,
+     "hint": "The spreadsheet column to use in the metric calculation",
+     "requiresSheet": true,
+     "showIf": "(0,ru.get)(Eon,t.metric,[]).includes(\"field\")"
+    },
+    {
+     "id": "operator",
+     "label": "Operator",
+     "section": "setup",
+     "componentId": "OperatorSelect",
+     "defaultValue": "equals",
+     "required": true,
+     "hint": "The operator to use in in the metric calculation, comparing the field and value",
+     "requiresSheet": true,
+     "showIf": "(0,ru.get)(Eon,t.metric,[]).includes(\"operator\")"
+    },
+    {
+     "id": "visibleFilters",
+     "section": "visibleFilters",
+     "componentId": "VisibleFiltersConfig",
+     "sectionHint": "Allow users to filter the visible data with Input fields and Select dropdowns",
+     "requiresSheet": true
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    },
+    {
+     "id": "statPrefix",
+     "key": "statPrefix",
+     "label": "Stat Prefix",
+     "section": "display",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": true,
+     "hint": "Text to display before the metric value",
+     "advanced": true
+    },
+    {
+     "id": "statSuffix",
+     "key": "statSuffix",
+     "label": "Stat Suffix",
+     "section": "display",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": true,
+     "hint": "Text to display after the metric value",
+     "advanced": true
+    },
+    {
+     "id": "decimalPlaces",
+     "label": "Decimal Places",
+     "section": "display",
+     "componentId": "Input",
+     "defaultValue": 0,
+     "hint": "The number of decimal places to display",
+     "advanced": true
+    },
+    {
+     "id": "value",
+     "label": "Metric Value",
+     "section": "setup",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": true,
+     "hint": "The value to use in the metric calculation",
+     "requiresSheet": true,
+     "showIf": "(0,ru.get)(Eon,t.metric,[]).includes(\"value\")"
+    },
+    {
+     "id": "clickAction",
+     "label": "Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "hint": "This action runs when you click",
+     "requiresSheet": true,
+     "advanced": true,
+     "isAction": true
+    }
+   ]
+  },
+  "Iframe": {
+   "componentId": "Iframe",
+   "properties": [
+    {
+     "id": "url",
+     "label": "Url",
+     "section": "content",
+     "componentId": "DynamicString",
+     "defaultValue": "https://google.com",
+     "hint": "The URL of the external page you want to display",
+     "wizard": true
+    },
+    {
+     "id": "height",
+     "label": "Height",
+     "section": "content",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 300,
+     "hint": "The height of the Iframe in pixels"
+    }
+   ]
+  },
+  "Map": {
+   "componentId": "Map",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "recordClickAction",
+     "label": "Record Click Action",
+     "section": "actions",
+     "componentId": "Select",
+     "defaultValue": "default",
+     "hint": "Determine what to do when a user clicks on a record in a list of data",
+     "requiresSheet": true,
+     "options": [
+      "default",
+      "custom",
+      "action",
+      "none"
+     ]
+    },
+    {
+     "id": "customRecordClickAction",
+     "label": "Custom Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true,
+     "showIf": "\"action\"===t.recordClickAction"
+    },
+    {
+     "id": "detailViewSettings",
+     "label": "Edit Detail View",
+     "section": "actions",
+     "componentId": "DetailViewConfig",
+     "hint": "Edit the default view displayed when a record is clicked",
+     "requiresSheet": true,
+     "showIf": "[\"custom\",\"default\"].includes(t.recordClickAction)"
+    },
+    {
+     "id": "editConditions",
+     "label": "Allow Editing (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to edit records",
+     "advanced": true
+    },
+    {
+     "id": "deleteConditions",
+     "label": "Allow Deleting (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to delete records",
+     "advanced": true
+    },
+    {
+     "id": "createConditions",
+     "label": "Allow Creating (Custom Conditions)",
+     "section": "permissions",
+     "componentId": "DisplayConditions",
+     "hint": "Define custom conditions that must be met in order for the user to be able to create new records",
+     "advanced": true
+    },
+    {
+     "id": "visibleFilters",
+     "section": "visibleFilters",
+     "componentId": "VisibleFiltersConfig",
+     "sectionHint": "Allow users to filter the visible data with Input fields and Select dropdowns",
+     "requiresSheet": true
+    },
+    {
+     "id": "visibleFiltersTheme",
+     "label": "Color Theme",
+     "section": "visibleFilters",
+     "componentId": "Select",
+     "defaultValue": "white",
+     "requiresSheet": true,
+     "options": [
+      "white",
+      "grey"
+     ]
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    },
+    {
+     "id": "showSearch",
+     "section": "showSearchFilter",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "sectionHint": "Display a search bar allowing users to easily filter results",
+     "requiresSheet": true
+    },
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "showCreate",
+     "label": "Allow Creating Records",
+     "section": "actions",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "Display a 'Create' button that lets the user create new rows in the selected spreadsheet",
+     "requiresSheet": true
+    },
+    {
+     "id": "labelSingular",
+     "label": "Item Label",
+     "section": "content",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create and edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "editModeLabel",
+     "label": "Edit Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in edit views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "createModeLabel",
+     "label": "Create Label",
+     "section": "display",
+     "componentId": "Input",
+     "hint": "A label to replace the default 'Record' text in create views.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "fetchIfHidden",
+     "label": "Fetch Data If Hidden",
+     "section": "visibility",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Force this block to fetch it's data from the Google Sheet even if it's hidden. This is useful if you want to use the data in other blocks or if you want to make sure the data is loaded in advance in case you plan to reveal the block conditionally.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "latitude",
+     "label": "Latitude",
+     "section": "mapData",
+     "componentId": "SpreadsheetColumnSelect",
+     "requiresSheet": true,
+     "wizard": true
+    },
+    {
+     "id": "longitude",
+     "label": "Longitude",
+     "section": "mapData",
+     "componentId": "SpreadsheetColumnSelect",
+     "requiresSheet": true,
+     "wizard": true
+    },
+    {
+     "id": "height",
+     "label": "Height",
+     "section": "size",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 400,
+     "hint": "The height of the map in pixels",
+     "requiresSheet": true
+    },
+    {
+     "id": "borderRadius",
+     "label": "Border Radius",
+     "section": "border",
+     "componentId": "Input",
+     "type": "number",
+     "hint": "The border radius of the image in pixels (to create a curved edge)"
+    }
+   ]
+  },
+  "Timeline": {
+   "componentId": "Timeline",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "leftContent",
+     "label": "Left Content",
+     "section": "timelineData",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use for left side content",
+     "requiresSheet": true
+    },
+    {
+     "id": "rightContent",
+     "label": "Right Content",
+     "section": "timelineData",
+     "componentId": "SpreadsheetColumnSelect",
+     "hint": "The spreadsheet column to use for right side content",
+     "requiresSheet": true
+    },
+    {
+     "id": "sortingColumn",
+     "label": "Sorting Column",
+     "section": "Sorting",
+     "componentId": "SpreadsheetColumnSelect",
+     "requiresSheet": true
+    },
+    {
+     "id": "sortingDirection",
+     "label": "Sorting Direction",
+     "section": "Sorting",
+     "componentId": "Select",
+     "defaultValue": "asc",
+     "requiresSheet": true,
+     "options": [
+      "asc",
+      "desc"
+     ]
+    },
+    {
+     "id": "visibleFilters",
+     "section": "visibleFilters",
+     "componentId": "VisibleFiltersConfig",
+     "sectionHint": "Allow users to filter the visible data with Input fields and Select dropdowns",
+     "requiresSheet": true
+    },
+    {
+     "id": "hiddenFilters",
+     "section": "hiddenFilters",
+     "componentId": "HiddenFiltersConfig",
+     "sectionHint": "Filter the initial data that users can access",
+     "requiresSheet": true
+    }
+   ]
+  },
+  "InfoList": {
+   "componentId": "InfoList",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "rowId",
+     "label": "Row ID",
+     "section": "listData",
+     "componentId": "DynamicString",
+     "hint": "The frontly_id of the row you're displaying. Most of the time this is a dynamic variable.",
+     "requiresSheet": true
+    },
+    {
+     "id": "rowIdColumn",
+     "label": "Row Column",
+     "section": "listData",
+     "componentId": "SpreadsheetColumnSelect",
+     "defaultValue": "frontly_id",
+     "hint": "The column to use in the row finding condition. Defaults to frontly_id.",
+     "requiresSheet": true
+    },
+    {
+     "id": "fieldData",
+     "label": "Fields",
+     "section": "listData",
+     "componentId": "StaticFields",
+     "requiresSheet": true
+    },
+    {
+     "id": "gridLayout",
+     "label": "Grid Layout",
+     "section": "layout",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Display the form fields in a responsive grid instead of vertically stacking"
+    },
+    {
+     "id": "fetchIfHidden",
+     "label": "Fetch Data If Hidden",
+     "section": "visibility",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Force this block to fetch it's data from the Google Sheet even if it's hidden. This is useful if you want to use the data in other blocks or if you want to make sure the data is loaded in advance in case you plan to reveal the block conditionally.",
+     "requiresSheet": true,
+     "advanced": true
+    }
+   ]
+  },
+  "Layout": {
+   "componentId": "Layout",
+   "properties": [
+    {
+     "id": "label",
+     "label": "Reference Label",
+     "section": "content",
+     "componentId": "Input",
+     "hint": "An internal label for your own reference only."
+    },
+    {
+     "id": "layout",
+     "label": "Layout",
+     "section": "content",
+     "componentId": "LayoutBrowser",
+     "defaultValue": 8,
+     "hint": "Select an advanced layout for your page to position blocks side-by-side or other configurations",
+     "options": [
+      8,
+      9,
+      4,
+      5,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  "Row": {
+   "componentId": "Row",
+   "properties": [
+    {
+     "id": "label",
+     "label": "Reference Label",
+     "section": "content",
+     "componentId": "Input",
+     "hint": "An internal label for your own reference only."
+    },
+    {
+     "id": "gap",
+     "label": "Item Spacing",
+     "section": "spacing",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 20,
+     "hint": "The space between the items in the row"
+    },
+    {
+     "id": "backgroundImage",
+     "label": "Background Image",
+     "section": "background",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "backgroundSize",
+     "label": "Background Size",
+     "section": "background",
+     "componentId": "Select",
+     "defaultValue": "cover",
+     "options": [
+      "cover",
+      "contain"
+     ],
+     "showIf": "t.showBackground"
+    },
+    {
+     "id": "backgroundPosition",
+     "label": "Background Position",
+     "section": "background",
+     "componentId": "Select",
+     "defaultValue": "center",
+     "options": [
+      "center",
+      "top",
+      "bottom",
+      "left",
+      "right"
+     ],
+     "showIf": "t.showBackground"
+    },
+    {
+     "id": "showOverlay",
+     "label": "Show Overlay",
+     "section": "background",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "requiresSheet": true,
+     "advanced": true,
+     "showIf": "t.showBackground"
+    },
+    {
+     "id": "overlayColor",
+     "label": "Overlay Color",
+     "section": "background",
+     "componentId": "ColorPicker",
+     "advanced": true,
+     "showIf": "t.showBackground&&t.showOverlay"
+    },
+    {
+     "id": "flexWrap",
+     "label": "Allow Row Wrapping",
+     "section": "spacing",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Allow the row to wrap onto multiple lines to be responsive on different screen sizes"
+    },
+    {
+     "id": "blockHierarchy",
+     "section": "blocks",
+     "componentId": "BlockHierarchy",
+     "hint": "Configure the blocks inside this Row"
+    },
+    {
+     "id": "horizontalAlignment",
+     "label": "Horizontal Alignment",
+     "section": "spacing",
+     "componentId": "SelectToggle",
+     "defaultValue": "flex-start",
+     "hint": "Define how the items align horizontally"
+    },
+    {
+     "id": "verticalAlignment",
+     "label": "Vertical Alignment",
+     "section": "spacing",
+     "componentId": "SelectToggle",
+     "defaultValue": "flex-start",
+     "hint": "Define how the items align vertically. Note: This only matters if your items have different heights."
+    },
+    {
+     "id": "clickAction",
+     "label": "Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true
+    },
+    {
+     "id": "switchToColumn",
+     "section": "switchToColumn",
+     "componentId": "SwitchComponent",
+     "type": "Column"
+    }
+   ]
+  },
+  "Column": {
+   "componentId": "Column",
+   "properties": [
+    {
+     "id": "label",
+     "label": "Reference Label",
+     "section": "content",
+     "componentId": "Input",
+     "hint": "An internal label for your own reference only."
+    },
+    {
+     "id": "gap",
+     "label": "Item Spacing",
+     "section": "spacing",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 20,
+     "hint": "The space between the items in the row"
+    },
+    {
+     "id": "backgroundImage",
+     "label": "Background Image",
+     "section": "background",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "backgroundSize",
+     "label": "Background Size",
+     "section": "background",
+     "componentId": "Select",
+     "defaultValue": "cover",
+     "options": [
+      "cover",
+      "contain"
+     ],
+     "showIf": "t.showBackground"
+    },
+    {
+     "id": "backgroundPosition",
+     "label": "Background Position",
+     "section": "background",
+     "componentId": "Select",
+     "defaultValue": "center",
+     "options": [
+      "center",
+      "top",
+      "bottom",
+      "left",
+      "right"
+     ],
+     "showIf": "t.showBackground"
+    },
+    {
+     "id": "showOverlay",
+     "label": "Show Overlay",
+     "section": "background",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "requiresSheet": true,
+     "advanced": true,
+     "showIf": "t.showBackground"
+    },
+    {
+     "id": "overlayColor",
+     "label": "Overlay Color",
+     "section": "background",
+     "componentId": "ColorPicker",
+     "advanced": true,
+     "showIf": "t.showBackground&&t.showOverlay"
+    },
+    {
+     "id": "blockHierarchy",
+     "section": "blocks",
+     "componentId": "BlockHierarchy",
+     "hint": "Configure the blocks inside this Row"
+    },
+    {
+     "id": "verticalAlignment",
+     "label": "Horizontal Alignment",
+     "section": "spacing",
+     "componentId": "SelectToggle",
+     "defaultValue": "flex-start",
+     "hint": "Define how the items align horizontally"
+    },
+    {
+     "id": "horizontalAlignment",
+     "label": "Vertical Alignment",
+     "section": "spacing",
+     "componentId": "SelectToggle",
+     "defaultValue": "flex-start",
+     "hint": "Define how the items align vertically within a column with a specified height."
+    },
+    {
+     "id": "clickAction",
+     "label": "Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true
+    },
+    {
+     "id": "switchToRow",
+     "section": "switchToRow",
+     "componentId": "SwitchComponent",
+     "type": "Row"
+    }
+   ]
+  },
+  "Image": {
+   "componentId": "Image",
+   "properties": [
+    {
+     "id": "url",
+     "key": "url",
+     "label": "Image URL",
+     "section": "image",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": true
+    },
+    {
+     "id": "height",
+     "label": "Height",
+     "section": "size",
+     "componentId": "Input",
+     "type": "number",
+     "hint": "The height of the image in pixels"
+    },
+    {
+     "id": "showEmptyPlaceholder",
+     "label": "Show Empty Placeholder",
+     "section": "image",
+     "componentId": "Switch",
+     "defaultValue": true,
+     "hint": "If there's no valid image URL, show a generic placeholder image"
+    },
+    {
+     "id": "borderRadius",
+     "label": "Border Radius",
+     "section": "border",
+     "componentId": "PaddingConfig",
+     "type": "number",
+     "hint": "The border radius of the image in pixels (to create a curved edge)"
+    },
+    {
+     "id": "objectFit",
+     "label": "Image Fit",
+     "section": "image",
+     "componentId": "Select",
+     "type": "number",
+     "defaultValue": "cover",
+     "hint": "Determine how the image fits within the frame",
+     "options": [
+      "contain",
+      "cover",
+      "fill"
+     ]
+    },
+    {
+     "id": "objectPosition",
+     "label": "Image Position",
+     "section": "image",
+     "componentId": "Select",
+     "type": "number",
+     "defaultValue": "cover",
+     "hint": "Determine how the image fits within the frame",
+     "options": [
+      "top",
+      "center",
+      "bottom",
+      "right",
+      "left"
+     ]
+    },
+    {
+     "id": "clickAction",
+     "section": "clickAction",
+     "componentId": "Action",
+     "isAction": true
+    }
+   ]
+  },
+  "Video": {
+   "componentId": "Video",
+   "properties": [
+    {
+     "id": "url",
+     "key": "url",
+     "label": "Url",
+     "componentId": "DynamicString",
+     "defaultValue": "",
+     "required": true,
+     "wizard": true
+    },
+    {
+     "id": "height",
+     "label": "Height",
+     "componentId": "Input",
+     "type": "number",
+     "hint": "The height of the image in pixels"
+    }
+   ]
+  },
+  "TextButtonRow": {
+   "componentId": "TextButtonRow",
+   "properties": [
+    {
+     "id": "text",
+     "label": "Text",
+     "section": "content",
+     "componentId": "DynamicString",
+     "defaultValue": "New Button"
+    },
+    {
+     "id": "actions",
+     "label": "Buttons",
+     "componentId": "MultiActions",
+     "isAction": true
+    }
+   ]
+  },
+  "RichText": {
+   "componentId": "RichText",
+   "properties": [
+    {
+     "id": "content",
+     "label": "Content",
+     "section": "content",
+     "componentId": "RichTextEditor"
+    }
+   ]
+  },
+  "QuoteCalculator": {
+   "componentId": "QuoteCalculator",
+   "properties": [
+    {
+     "id": "label",
+     "section": "label",
+     "componentId": "DynamicString",
+     "sectionHint": "A visual label displayed at the top of most Blocks. Also used for your internal reference.",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "labelColor",
+     "label": "Label Color",
+     "section": "label",
+     "componentId": "ColorPicker",
+     "advanced": true
+    },
+    {
+     "id": "hideHeader",
+     "section": "hideHeader",
+     "componentId": "Switch",
+     "sectionHint": "Hide the block header entirely so it doesn't take up any space",
+     "requiresSheet": true,
+     "advanced": true
+    },
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "inputs",
+     "section": "Inputs",
+     "componentId": "GoogleSheetCellPicker"
+    },
+    {
+     "id": "results",
+     "section": "Results",
+     "componentId": "GoogleSheetCellPicker"
+    },
+    {
+     "id": "inputsLabel",
+     "label": "Inputs Label",
+     "section": "labels",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "resultsLabel",
+     "label": "Results Label",
+     "section": "labels",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "buttonLabel",
+     "label": "Button Label",
+     "section": "labels",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "submitAction",
+     "label": "Submit Action",
+     "section": "actions",
+     "componentId": "Action",
+     "hint": "This action runs in addition to the default create or update action",
+     "requiresSheet": true,
+     "advanced": true,
+     "isAction": true
+    }
+   ]
+  },
+  "Icon": {
+   "componentId": "Icon",
+   "properties": [
+    {
+     "id": "icon",
+     "label": "Icon",
+     "section": "basics",
+     "componentId": "IconBrowser",
+     "defaultValue": "FiCompass"
+    },
+    {
+     "id": "size",
+     "label": "Size",
+     "section": "basics",
+     "componentId": "Input",
+     "defaultValue": 20
+    },
+    {
+     "id": "color",
+     "label": "Color",
+     "section": "basics",
+     "componentId": "ColorPicker",
+     "defaultValue": ""
+    },
+    {
+     "id": "clickAction",
+     "label": "Click Action",
+     "section": "actions",
+     "componentId": "Action",
+     "isAction": true
+    }
+   ]
+  },
+  "Progress": {
+   "componentId": "Progress",
+   "properties": [
+    {
+     "id": "orientation",
+     "label": "Orientation",
+     "componentId": "Select",
+     "defaultValue": "responsive",
+     "options": [
+      "horizontal",
+      "vertical",
+      "responsive"
+     ]
+    },
+    {
+     "id": "hideTextHorizontal",
+     "label": "Hide Text When Horizontal",
+     "componentId": "Switch",
+     "defaultValue": false
+    },
+    {
+     "id": "steps",
+     "label": "Steps",
+     "section": "badge",
+     "componentId": "MultiForm"
+    }
+   ]
+  },
+  "Custom": {
+   "componentId": "Custom",
+   "properties": []
+  },
+  "Placeholder": {
+   "componentId": "Placeholder",
+   "properties": [
+    {
+     "id": "height",
+     "label": "Height",
+     "section": "size",
+     "componentId": "Input",
+     "hint": "The height of the placeholder in pixels"
+    }
+   ]
+  },
+  "Menu": {
+   "componentId": "Menu",
+   "properties": [
+    {
+     "id": "items",
+     "label": "Menu Item",
+     "componentId": "MultiForm"
+    },
+    {
+     "id": "icon",
+     "label": "Icon",
+     "componentId": "Select",
+     "defaultValue": "FiMoreHorizontal",
+     "options": [
+      "FiMoreHorizontal",
+      "FiMoreVertical",
+      "FiMenu"
+     ]
+    },
+    {
+     "id": "color",
+     "label": "Color",
+     "componentId": "ColorPicker"
+    },
+    {
+     "id": "height",
+     "label": "Height",
+     "section": "content",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 25,
+     "hint": "The height of the icon in pixels"
+    }
+   ]
+  }
+ },
+ "actions": {
+  "MODAL": {
+   "label": "Modal",
+   "description": "Show or hide a modal",
+   "category": "other",
+   "fields": [
+    {
+     "id": "modalStyle",
+     "label": "Style",
+     "componentId": "Select",
+     "defaultValue": "modal",
+     "options": [
+      "drawer",
+      "modal"
+     ]
+    },
+    {
+     "id": "label",
+     "label": "Label",
+     "componentId": "Input"
+    },
+    {
+     "id": "action",
+     "label": "Action",
+     "componentId": "Select",
+     "defaultValue": "show",
+     "options": [
+      "show",
+      "hide"
+     ]
+    },
+    {
+     "id": "blockId",
+     "label": "Custom Block",
+     "componentId": "Select",
+     "hint": "Select the custom block to populate the modal with content",
+     "options": [],
+     "showIf": "\"show\"===(0,ru.get)(t,\"action\",\"show\")"
+    }
+   ]
+  },
+  "CUSTOM_VARIABLE": {
+   "label": "Custom Variables",
+   "description": "Get or refresh the value of custom variables in real-time",
+   "category": "advanced",
+   "fields": [
+    {
+     "id": "variables",
+     "label": "Variables",
+     "componentId": "MultiSelect",
+     "options": []
+    }
+   ]
+  },
+  "JAVASCRIPT": {
+   "label": "JavaScript",
+   "description": "Run a custom JavaScript function",
+   "category": "advanced",
+   "fields": [
+    {
+     "id": "javascript",
+     "label": "JavaScript",
+     "componentId": "TextArea"
+    }
+   ]
+  },
+  "FORM_VALIDATION": {
+   "label": "Form Validation",
+   "description": "Run validation on a custom form",
+   "category": "other",
+   "fields": [
+    {
+     "id": "showFieldErrors",
+     "label": "Show Field Errors",
+     "componentId": "Switch"
+    }
+   ]
+  },
+  "WEB_SCRAPER": {
+   "label": "Web Scraper",
+   "description": "Scrape a website for it's text content",
+   "category": "other",
+   "fields": [
+    {
+     "id": "url",
+     "label": "URL",
+     "componentId": "DynamicString"
+    }
+   ]
+  },
+  "COPY_TO_CLIPBOARD": {
+   "label": "Copy to Clipboard",
+   "description": "Copy text to clipboard",
+   "category": "other",
+   "fields": [
+    {
+     "id": "value",
+     "label": "Value",
+     "componentId": "DynamicString"
+    }
+   ]
+  },
+  "EMAIL": {
+   "label": "Send Email",
+   "description": "Send an email from your app",
+   "category": "other",
+   "fields": [
+    {
+     "id": "recipientEmails",
+     "label": "Recipient Email",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "senderName",
+     "label": "Sender Name",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "senderEmail",
+     "label": "Sender Email",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "subject",
+     "label": "Subject",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "body",
+     "label": "Body",
+     "componentId": "RichTextEditor"
+    }
+   ]
+  },
+  "NOTIFICATION": {
+   "label": "Notification",
+   "description": "Trigger a popup notification",
+   "category": "other",
+   "fields": [
+    {
+     "id": "text",
+     "label": "Notification Text",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "notificationType",
+     "label": "Type",
+     "componentId": "Select",
+     "defaultValue": "SUCCESS",
+     "options": [
+      "SUCCESS",
+      "ERROR"
+     ]
+    }
+   ]
+  },
+  "WEBHOOK": {
+   "label": "Webhook",
+   "description": "Send a POST request to an external server",
+   "category": "advanced",
+   "fields": [
+    {
+     "id": "method",
+     "label": "Method",
+     "componentId": "Select",
+     "defaultValue": "POST",
+     "options": [
+      "POST",
+      "GET",
+      "PUT"
+     ]
+    },
+    {
+     "id": "runLocation",
+     "label": "Run Location",
+     "componentId": "Select",
+     "defaultValue": "frontEnd",
+     "options": [
+      "frontEnd",
+      "backEnd"
+     ]
+    },
+    {
+     "id": "url",
+     "label": "URL",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "headers",
+     "label": "Headers",
+     "componentId": "KeyValuePairs"
+    },
+    {
+     "id": "body",
+     "label": "Body",
+     "componentId": "KeyValuePairs",
+     "showIf": "[\"POST\",\"PUT\"].includes((0,ru.get)(t,\"method\",\"POST\"))"
+    },
+    {
+     "id": "customBody",
+     "label": "Custom Body JSON (Advanced)",
+     "componentId": "TextArea",
+     "showIf": "[\"POST\",\"PUT\"].includes((0,ru.get)(t,\"method\",\"POST\"))"
+    },
+    {
+     "id": "waitForResponse",
+     "label": "Wait For Response",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Wait for the webhook to return a response before continuing"
+    },
+    {
+     "id": "waitForRealtimeWebhook",
+     "label": "Wait For Realtime Webhook",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Wait for a response via the realtime webhook endpoint to return a response before continuing"
+    }
+   ]
+  },
+  "SPINNER": {
+   "label": "Spinner",
+   "description": "Show a loading spinner",
+   "category": "other",
+   "fields": [
+    {
+     "id": "action",
+     "label": "Action",
+     "componentId": "Select",
+     "options": [
+      "show",
+      "hide"
+     ]
+    },
+    {
+     "id": "text",
+     "label": "Text",
+     "componentId": "DynamicString",
+     "showIf": "\"show\"===(0,ru.get)(t,\"action\",\"show\")"
+    }
+   ]
+  },
+  "AI_GENERATE_RECORDS": {
+   "label": "Generate Records (BETA)",
+   "description": "Generate one or more records using AI",
+   "category": "ai",
+   "fields": [
+    {
+     "id": "prompt",
+     "label": "Prompt",
+     "componentId": "TextArea"
+    },
+    {
+     "id": "model",
+     "label": "Model",
+     "componentId": "OpenAiModelSelect"
+    },
+    {
+     "id": "dataSource",
+     "label": "Data Source",
+     "componentId": "SpreadsheetSelect",
+     "hint": "Select the data source to generate records for"
+    },
+    {
+     "id": "aiResponseView",
+     "label": "Enable AI Response View",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Show an auto-generated modal with the AI's response"
+    },
+    {
+     "id": "fieldData",
+     "label": "Fields",
+     "componentId": "GenerateRecordsFieldEditor",
+     "showIf": "t.dataSource"
+    }
+   ]
+  },
+  "GOOGLE": {
+   "error": "Cannot read properties of undefined (reading 'find')"
+  },
+  "NAVIGATE": {
+   "label": "Navigate To Page",
+   "description": "Send the user to another page",
+   "category": "other",
+   "fields": [
+    {
+     "id": "destination",
+     "label": "Destination",
+     "componentId": "SelectToggle",
+     "defaultValue": "page"
+    },
+    {
+     "id": "page",
+     "label": "Page",
+     "componentId": "PageSelect",
+     "showIf": "\"page\"===(0,ru.get)(t,\"destination\",\"page\")"
+    },
+    {
+     "id": "form",
+     "label": "Form",
+     "componentId": "FormSelect",
+     "showIf": "\"form\"===(0,ru.get)(t,\"destination\",\"page\")"
+    },
+    {
+     "id": "externalLink",
+     "label": "External Link",
+     "componentId": "DynamicString",
+     "hint": "Send a user to a page outside of your app",
+     "showIf": "\"externalLink\"===t.page||\"url\"===t.destination"
+    },
+    {
+     "id": "openNewWindow",
+     "label": "Open New Window",
+     "componentId": "Switch"
+    },
+    {
+     "id": "urlParams",
+     "label": "URL Params",
+     "componentId": "DataGrid"
+    }
+   ]
+  },
+  "LOCAL_STATE": {
+   "label": "Update Local State",
+   "description": "Set local state values for dynamic rendering",
+   "category": "data",
+   "fields": [
+    {
+     "id": "clear",
+     "label": "Clear",
+     "componentId": "Switch",
+     "hint": "Clear the entire current local state"
+    },
+    {
+     "id": "values",
+     "label": "Values",
+     "componentId": "KeyValuePairs",
+     "showIf": "!t.clear"
+    }
+   ]
+  },
+  "FORM_VALUES": {
+   "label": "Set Form Values",
+   "description": "Set the values of a form",
+   "category": "data",
+   "fields": [
+    {
+     "id": "clear",
+     "label": "Clear",
+     "componentId": "Switch",
+     "hint": "Clear all current form values"
+    },
+    {
+     "id": "blocks",
+     "label": "Blocks",
+     "componentId": "MultiSelect",
+     "options": [],
+     "showIf": "!t.clear"
+    },
+    {
+     "id": "values",
+     "label": "Values",
+     "componentId": "KeyValuePairs",
+     "showIf": "!t.clear"
+    }
+   ]
+  },
+  "LOGIC": {
+   "label": "Logic",
+   "description": "Choose from a variety of data manipulations and logic operations",
+   "category": "advanced",
+   "fields": [
+    {
+     "id": "operation",
+     "label": "Operation",
+     "componentId": "Select",
+     "defaultValue": "page",
+     "options": [
+      "addToCommaSeparatedString",
+      "removeFromCommaSeparatedString"
+     ]
+    }
+   ]
+  },
+  "UPDATE_USER": {
+   "label": "Update Active User",
+   "description": "Update fields stored on the Active User's account",
+   "category": "data",
+   "fields": [
+    {
+     "id": "values",
+     "section": "Values",
+     "componentId": "UserActionEditor"
+    }
+   ]
+  },
+  "TIME_DELAY": {
+   "label": "Time Delay",
+   "description": "Wait a specified amount of time before continuing",
+   "category": "other",
+   "fields": [
+    {
+     "id": "seconds",
+     "label": "Seconds",
+     "componentId": "Input",
+     "type": "number",
+     "defaultValue": 1
+    }
+   ]
+  },
+  "MAKE": {
+   "label": "'Make' Scenario",
+   "description": "Trigger a Scenario in the 'Make' automation platform",
+   "category": "other",
+   "fields": [
+    {
+     "id": "scenario",
+     "label": "Scenario",
+     "componentId": "MakeScenarioSelect"
+    },
+    {
+     "id": "values",
+     "label": "Values",
+     "componentId": "KeyValuePairs"
+    },
+    {
+     "id": "waitForResponse",
+     "label": "Wait For Response",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Wait for the webhook to return a response before continuing"
+    }
+   ]
+  },
+  "REFRESH_BLOCKS": {
+   "label": "Refresh Blocks",
+   "description": "Refresh the data in specific blocks on the page",
+   "category": "other",
+   "fields": [
+    {
+     "id": "blocks",
+     "label": "Blocks",
+     "componentId": "MultiSelect",
+     "options": []
+    }
+   ]
+  },
+  "CSV_DOWNLOAD": {
+   "error": "Cannot read properties of undefined (reading 'find')"
+  },
+  "ZAPIER": {
+   "label": "Zapier Trigger",
+   "description": "Trigger a Zap in 'Zapier' automation platform",
+   "category": "other",
+   "fields": [
+    {
+     "id": "webhookUrl",
+     "label": "Webhook URL",
+     "componentId": "Input"
+    },
+    {
+     "id": "values",
+     "label": "Values",
+     "componentId": "KeyValuePairs"
+    },
+    {
+     "id": "waitForResponse",
+     "label": "Wait For Response",
+     "componentId": "Switch",
+     "defaultValue": false,
+     "hint": "Wait for the webhook to return a response before continuing"
+    }
+   ]
+  },
+  "LOGOUT": {
+   "label": "Logout",
+   "description": "Log the user out of the app",
+   "category": "other",
+   "fields": []
+  },
+  "SET_COOKIE": {
+   "label": "Set Browser Cookie",
+   "description": "Set a browser cookie",
+   "category": "other",
+   "fields": [
+    {
+     "id": "key",
+     "label": "Key",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "value",
+     "label": "Value",
+     "componentId": "DynamicString"
+    },
+    {
+     "id": "expiryTime",
+     "label": "Expiry Time (hours)",
+     "componentId": "Input",
+     "type": "number",
+     "hint": "Specify the expiry time in hours for the cookie"
+    }
+   ]
+  }
+ },
+ "metrics": {
+  "Count": [],
+  "Average": [
+   "field"
+  ],
+  "Sum": [
+   "field"
+  ],
+  "Maximum": [
+   "field"
+  ],
+  "Minimum": [
+   "field"
+  ],
+  "Median": [
+   "field"
+  ],
+  "Mode": [
+   "field"
+  ],
+  "Unique Count": [
+   "field"
+  ],
+  "Boolean Count": [
+   "field"
+  ],
+  "Field Count": [
+   "field",
+   "operator",
+   "value"
+  ],
+  "Percentage": [
+   "field",
+   "operator",
+   "value"
+  ],
+  "Ratio": [
+   "field",
+   "value"
+  ]
+ }
+}

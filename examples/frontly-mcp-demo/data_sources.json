@@ -1,0 +1,444 @@
+[
+ {
+  "allow_public_access": true,
+  "field_data": {
+   "config": {
+    "Due": {
+     "active": true,
+     "componentId": "DateTimePicker",
+     "type": "date"
+    },
+    "Hours": {
+     "active": true,
+     "componentId": "Input",
+     "type": "float"
+    },
+    "Owner": {
+     "active": true,
+     "componentId": "Select",
+     "options": [
+      {
+       "label": "Sofia",
+       "value": "Sofia"
+      },
+      {
+       "label": "Mateo",
+       "value": "Mateo"
+      },
+      {
+       "label": "Lucas",
+       "value": "Lucas"
+      }
+     ],
+     "type": "text"
+    },
+    "Project": {
+     "active": true,
+     "componentId": "Select",
+     "options": [
+      {
+       "label": "P 102",
+       "value": "P-102"
+      },
+      {
+       "label": "P 103",
+       "value": "P-103"
+      },
+      {
+       "label": "P 105",
+       "value": "P-105"
+      }
+     ],
+     "type": "text"
+    },
+    "Status": {
+     "active": true,
+     "componentId": "Select",
+     "options": [
+      {
+       "label": "To do",
+       "value": "To do"
+      },
+      {
+       "label": "In progress",
+       "value": "In progress"
+      },
+      {
+       "label": "Blocked",
+       "value": "Blocked"
+      },
+      {
+       "label": "Done",
+       "value": "Done"
+      }
+     ],
+     "type": "text"
+    },
+    "Task": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    }
+   }
+  },
+  "headers": [
+   "frontly_id",
+   "Task",
+   "Project",
+   "Owner",
+   "Status",
+   "Due",
+   "Hours"
+  ],
+  "hidden_filters": [],
+  "id": 114985,
+  "service": "google",
+  "spreadsheet_id": "1KRWuz_BxqWB9aQ6RdGREPZmPmRzAQV5AuZyzMFvjuzY",
+  "tab_id": "2",
+  "tab_name": "Tasks",
+  "title": "Tasks"
+ },
+ {
+  "allow_public_access": false,
+  "field_data": {
+   "config": {
+    "Budget": {
+     "active": true,
+     "componentId": "Input",
+     "type": "integer"
+    },
+    "Company": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Date": {
+     "active": true,
+     "componentId": "Input",
+     "type": "date"
+    },
+    "Email": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Message": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Name": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Service": {
+     "active": true,
+     "componentId": "Select",
+     "options": [
+      {
+       "label": "Website",
+       "value": "Website"
+      },
+      {
+       "label": "Online store",
+       "value": "Online store"
+      },
+      {
+       "label": "Mobile app",
+       "value": "Mobile app"
+      },
+      {
+       "label": "Branding",
+       "value": "Branding"
+      },
+      {
+       "label": "Other",
+       "value": "Other"
+      }
+     ],
+     "type": "text"
+    }
+   }
+  },
+  "headers": [
+   "frontly_id",
+   "Date",
+   "Name",
+   "Company",
+   "Email",
+   "Service",
+   "Budget",
+   "Message"
+  ],
+  "hidden_filters": [],
+  "id": 114986,
+  "service": "google",
+  "spreadsheet_id": "1KRWuz_BxqWB9aQ6RdGREPZmPmRzAQV5AuZyzMFvjuzY",
+  "tab_id": "3",
+  "tab_name": "Requests",
+  "title": "Requests"
+ },
+ {
+  "allow_public_access": false,
+  "field_data": {
+   "config": {
+    "Date": {
+     "active": true,
+     "componentId": "Input",
+     "type": "date"
+    },
+    "Email": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Name": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Online store": {
+     "active": true,
+     "componentId": "Switch",
+     "type": "boolean"
+    },
+    "Pages": {
+     "active": true,
+     "componentId": "Input",
+     "type": "integer"
+    },
+    "Rush delivery": {
+     "active": true,
+     "componentId": "Switch",
+     "type": "boolean"
+    },
+    "Status": {
+     "active": true,
+     "componentId": "Select",
+     "options": [
+      {
+       "label": "New",
+       "value": "New"
+      },
+      {
+       "label": "Contacted",
+       "value": "Contacted"
+      },
+      {
+       "label": "Won",
+       "value": "Won"
+      },
+      {
+       "label": "Lost",
+       "value": "Lost"
+      }
+     ],
+     "type": "text"
+    },
+    "Total USD": {
+     "active": true,
+     "componentId": "Input",
+     "type": "integer"
+    }
+   }
+  },
+  "headers": [
+   "frontly_id",
+   "Date",
+   "Name",
+   "Email",
+   "Pages",
+   "Online store",
+   "Rush delivery",
+   "Total USD",
+   "Status"
+  ],
+  "hidden_filters": [],
+  "id": 114988,
+  "service": "google",
+  "spreadsheet_id": "1KRWuz_BxqWB9aQ6RdGREPZmPmRzAQV5AuZyzMFvjuzY",
+  "tab_id": "5",
+  "tab_name": "Quotes",
+  "title": "Quotes"
+ },
+ {
+  "allow_public_access": false,
+  "field_data": {
+   "config": {
+    "Item": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Value": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    }
+   }
+  },
+  "headers": [
+   "frontly_id",
+   "Item",
+   "Value"
+  ],
+  "hidden_filters": [],
+  "id": 114987,
+  "service": "google",
+  "spreadsheet_id": "1KRWuz_BxqWB9aQ6RdGREPZmPmRzAQV5AuZyzMFvjuzY",
+  "tab_id": "4",
+  "tab_name": "Quote",
+  "title": "Quote"
+ },
+ {
+  "allow_public_access": true,
+  "field_data": {
+   "config": {
+    "Budget": {
+     "active": true,
+     "componentId": "Input",
+     "type": "integer"
+    },
+    "Client": {
+     "active": true,
+     "componentId": "Select",
+     "options": [
+      {
+       "label": "Bluebird Bakery",
+       "value": "Bluebird Bakery"
+      },
+      {
+       "label": "Summit Fitness",
+       "value": "Summit Fitness"
+      },
+      {
+       "label": "Harbor Books",
+       "value": "Harbor Books"
+      }
+     ],
+     "type": "text"
+    },
+    "Code": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Due": {
+     "active": true,
+     "componentId": "DateTimePicker",
+     "type": "date"
+    },
+    "Progress": {
+     "active": true,
+     "componentId": "Input",
+     "type": "integer"
+    },
+    "Project": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Start": {
+     "active": true,
+     "componentId": "DateTimePicker",
+     "type": "date"
+    },
+    "Status": {
+     "active": true,
+     "componentId": "Select",
+     "options": [
+      {
+       "label": "Planned",
+       "value": "Planned"
+      },
+      {
+       "label": "In progress",
+       "value": "In progress"
+      },
+      {
+       "label": "On hold",
+       "value": "On hold"
+      },
+      {
+       "label": "Done",
+       "value": "Done"
+      }
+     ],
+     "type": "text"
+    }
+   }
+  },
+  "headers": [
+   "frontly_id",
+   "Code",
+   "Project",
+   "Client",
+   "Status",
+   "Start",
+   "Due",
+   "Budget",
+   "Progress"
+  ],
+  "hidden_filters": [],
+  "id": 114984,
+  "service": "google",
+  "spreadsheet_id": "1KRWuz_BxqWB9aQ6RdGREPZmPmRzAQV5AuZyzMFvjuzY",
+  "tab_id": "1",
+  "tab_name": "Projects",
+  "title": "Projects"
+ },
+ {
+  "allow_public_access": true,
+  "field_data": {
+   "config": {
+    "City": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Client": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Contact": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Email": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Phone": {
+     "active": true,
+     "componentId": "Input",
+     "type": "text"
+    },
+    "Since": {
+     "active": true,
+     "componentId": "DateTimePicker",
+     "type": "date"
+    }
+   }
+  },
+  "headers": [
+   "frontly_id",
+   "Client",
+   "Contact",
+   "Email",
+   "Phone",
+   "City",
+   "Since"
+  ],
+  "hidden_filters": [],
+  "id": 114983,
+  "service": "google",
+  "spreadsheet_id": "1KRWuz_BxqWB9aQ6RdGREPZmPmRzAQV5AuZyzMFvjuzY",
+  "tab_id": "0",
+  "tab_name": "Clients",
+  "title": "Clients"
+ }
+]

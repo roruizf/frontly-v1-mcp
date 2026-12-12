@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Request a project</h1><p>Tell us what you need. We reply within two working days.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "clearOnSubmit": true,
+   "columnSpan": 4,
+   "componentId": "Form",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06); transition: box-shadow .2s ease, transform .2s ease; &:hover { box-shadow: 0 2px 4px rgba(16,24,40,.06), 0 12px 28px rgba(16,24,40,.10); transform: translateY(-1px); }",
+    "blockLabel": "font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b7280;"
+   },
+   "fieldData": {
+    "config": {
+     "Budget": {
+      "active": true,
+      "customRegex": "^$|^[1-9][0-9]*$",
+      "customRegexError": "Enter a whole amount, e.g. 5000.",
+      "label": "Budget (USD, optional)",
+      "required": false
+     },
+     "Company": {
+      "active": true,
+      "label": "Company (optional)",
+      "maxOffset": "100",
+      "required": false
+     },
+     "Date": {
+      "active": false
+     },
+     "Email": {
+      "active": true,
+      "isEmail": true,
+      "label": "E-mail",
+      "required": true
+     },
+     "Message": {
+      "active": true,
+      "componentId": "TextArea",
+      "label": "Message",
+      "maxOffset": "1000",
+      "required": false
+     },
+     "Name": {
+      "active": true,
+      "label": "Your name",
+      "maxOffset": "80",
+      "minOffset": "2",
+      "required": true
+     },
+     "Service": {
+      "active": true,
+      "componentId": "Select",
+      "label": "Service",
+      "options": [
+       {
+        "label": "Website",
+        "value": "Website"
+       },
+       {
+        "label": "Online store",
+        "value": "Online store"
+       },
+       {
+        "label": "Mobile app",
+        "value": "Mobile app"
+       },
+       {
+        "label": "Branding",
+        "value": "Branding"
+       },
+       {
+        "label": "Other",
+        "value": "Other"
+       }
+      ],
+      "required": true
+     }
+    },
+    "order": [
+     "Name",
+     "Company",
+     "Email",
+     "Service",
+     "Budget",
+     "Message"
+    ]
+   },
+   "gridLayout": true,
+   "id": 2,
+   "label": "Project request",
+   "layoutParent": null,
+   "mode": "create",
+   "rowSpan": 1,
+   "spreadsheet": 114986,
+   "submitText": "Send request"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); body, body * { font-family: 'Inter', system-ui, -apple-system, sans-serif !important; } h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #111827; margin: 0; } h2 { font-size: 20px; font-weight: 700; color: #1f2937; margin: 0; } p { color: #4b5563; line-height: 1.55; } table th { text-transform: uppercase; font-size: 12px !important; letter-spacing: .04em; color: #6b7280 !important; }</style>",
+   "id": 3,
+   "label": "__theme__",
+   "layoutParent": null,
+   "rowSpan": 1
+  }
+ ],
+ "customCss": {
+  "root": "padding: 32px 40px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px; background: #f6f7fb; min-height: 100vh;"
+ },
+ "deleted_at": null,
+ "id": 100867,
+ "name": "Request a project",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": false,
+ "route": "request"
+}

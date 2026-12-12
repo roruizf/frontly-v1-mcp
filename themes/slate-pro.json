@@ -1,0 +1,40 @@
+{
+  "name": "slate-pro",
+  "description": "Sober professional look: Inter font, slate text, teal accent, 10px corners, flat cards with crisp borders. Good for engineering/calculation tools.",
+  "primary_color": "#0f766e",
+  "app_styling": {
+    "theme": "light",
+    "blockBorder": true,
+    "blockBorderColor": "#d0d5dd",
+    "blockBorderRadius": "10",
+    "blockBoxShadow": false,
+    "blockPadding": "20",
+    "buttonBorderRadius": "8",
+    "formInputRadius": "8",
+    "formInputSize": "medium",
+    "blockBackgroundColor": "#ffffff",
+    "pageBackgroundColor": "#f2f4f7"
+  },
+  "page_root": "padding: 28px 36px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 20px; background: #f2f4f7; min-height: 100vh;",
+  "page_css": [
+    "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap');",
+    "body, body * { font-family: 'Inter', system-ui, sans-serif !important; }",
+    "h1 { font-size: 26px; font-weight: 700; color: #0f172a; margin: 0; }",
+    "h2 { font-size: 18px; font-weight: 600; color: #1e293b; margin: 0; }",
+    "p { color: #475467; line-height: 1.5; }",
+    "code, .mono { font-family: 'JetBrains Mono', monospace !important; }"
+  ],
+  "block_css": {
+    "_data": {
+      "blockContainer": "border-radius: 10px; border: 1px solid #d0d5dd; background: #ffffff; box-shadow: none;",
+      "blockLabel": "font-size: 14px; font-weight: 600; color: #0f172a; border-left: 3px solid #0f766e; padding-left: 10px;"
+    },
+    "Stat": {
+      "blockContainer": "border-radius: 10px; border: 1px solid #d0d5dd; border-top: 4px solid #0f766e; background: #ffffff;",
+      "blockLabel": "font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #475467;"
+    },
+    "Button": {
+      "buttonContainer": "border-radius: 8px; font-weight: 600;"
+    }
+  }
+}

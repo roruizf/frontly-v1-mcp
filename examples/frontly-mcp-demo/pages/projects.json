@@ -1,0 +1,237 @@
+{
+ "actions": [],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Projects</h1><p>All client projects of Northwind Studio, with status, dates and budget.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 2,
+   "label": "KPIs",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Stat",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e0e7ff; background: linear-gradient(135deg, #eef2ff 0%, #ffffff 70%); box-shadow: 0 4px 16px rgba(79,70,229,.10);",
+    "blockLabel": "font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #4f46e5;"
+   },
+   "decimalPlaces": 0,
+   "fillRemainingSpace": true,
+   "hiddenFilters": [
+    {
+     "id": 1,
+     "key": "Status",
+     "label": "Status",
+     "value": "In progress"
+    }
+   ],
+   "id": 3,
+   "label": "Active projects",
+   "layoutParent": 2,
+   "metric": "Count",
+   "rowSpan": 1,
+   "size": "extraSmall",
+   "spreadsheet": 114984,
+   "valueType": "calculated"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Stat",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e0e7ff; background: linear-gradient(135deg, #eef2ff 0%, #ffffff 70%); box-shadow: 0 4px 16px rgba(79,70,229,.10);",
+    "blockLabel": "font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #4f46e5;"
+   },
+   "decimalPlaces": 0,
+   "fillRemainingSpace": true,
+   "hiddenFilters": [
+    {
+     "id": 1,
+     "key": "Status",
+     "label": "Status",
+     "value": "Planned"
+    }
+   ],
+   "id": 4,
+   "label": "Planned",
+   "layoutParent": 2,
+   "metric": "Count",
+   "rowSpan": 1,
+   "size": "extraSmall",
+   "spreadsheet": 114984,
+   "valueType": "calculated"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Stat",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e0e7ff; background: linear-gradient(135deg, #eef2ff 0%, #ffffff 70%); box-shadow: 0 4px 16px rgba(79,70,229,.10);",
+    "blockLabel": "font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #4f46e5;"
+   },
+   "decimalPlaces": 0,
+   "fillRemainingSpace": true,
+   "hiddenFilters": [],
+   "id": 5,
+   "label": "Clients",
+   "layoutParent": 2,
+   "metric": "Count",
+   "rowSpan": 1,
+   "size": "extraSmall",
+   "spreadsheet": 114983,
+   "valueType": "calculated"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Stat",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e0e7ff; background: linear-gradient(135deg, #eef2ff 0%, #ffffff 70%); box-shadow: 0 4px 16px rgba(79,70,229,.10);",
+    "blockLabel": "font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: #4f46e5;"
+   },
+   "decimalPlaces": 0,
+   "field": "Budget",
+   "fillRemainingSpace": true,
+   "hiddenFilters": [
+    {
+     "id": 1,
+     "key": "Status",
+     "label": "Status",
+     "value": "In progress"
+    }
+   ],
+   "id": 6,
+   "label": "Budget in progress (USD)",
+   "layoutParent": 2,
+   "metric": "Sum",
+   "rowSpan": 1,
+   "size": "extraSmall",
+   "spreadsheet": 114984,
+   "valueType": "calculated"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 7,
+   "label": "Projects and budget",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "columnData": {
+    "config": {
+     "Budget": {
+      "active": false
+     },
+     "Client": {
+      "active": true,
+      "label": "Client"
+     },
+     "Code": {
+      "active": true,
+      "label": "Code"
+     },
+     "Due": {
+      "active": true,
+      "label": "Due"
+     },
+     "Progress": {
+      "active": true,
+      "label": "Progress (%)"
+     },
+     "Project": {
+      "active": true,
+      "label": "Project"
+     },
+     "Start": {
+      "active": false
+     },
+     "Status": {
+      "active": true,
+      "label": "Status"
+     }
+    },
+    "order": [
+     "Code",
+     "Project",
+     "Client",
+     "Status",
+     "Due",
+     "Progress"
+    ]
+   },
+   "columnSpan": 3,
+   "componentId": "Table",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06); transition: box-shadow .2s ease, transform .2s ease; &:hover { box-shadow: 0 2px 4px rgba(16,24,40,.06), 0 12px 28px rgba(16,24,40,.10); transform: translateY(-1px); }",
+    "blockLabel": "font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b7280;"
+   },
+   "fillRemainingSpace": true,
+   "id": 8,
+   "label": "All projects",
+   "layoutParent": 7,
+   "recordClickAction": "default",
+   "resultsPerPage": 10,
+   "rowSpan": 1,
+   "showCreate": false,
+   "showSearch": true,
+   "spreadsheet": 114984
+  },
+  {
+   "chartType": "PieChart",
+   "colorScheme": 5,
+   "columnSpan": 1,
+   "componentId": "Chart",
+   "customCss": {
+    "blockContainer": "border-radius: 14px; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06); transition: box-shadow .2s ease, transform .2s ease; &:hover { box-shadow: 0 2px 4px rgba(16,24,40,.06), 0 12px 28px rgba(16,24,40,.10); transform: translateY(-1px); }",
+    "blockLabel": "font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b7280;"
+   },
+   "decimalPlaces": 0,
+   "fillRemainingSpace": true,
+   "id": 9,
+   "label": "Budget by client",
+   "labelKey": "Client",
+   "layoutParent": 7,
+   "position": "below",
+   "recordClickAction": "none",
+   "rowSpan": 1,
+   "showLegend": true,
+   "spreadsheet": 114984,
+   "valueKey": "Budget",
+   "variant": "Doughnut"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); body, body * { font-family: 'Inter', system-ui, -apple-system, sans-serif !important; } h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #111827; margin: 0; } h2 { font-size: 20px; font-weight: 700; color: #1f2937; margin: 0; } p { color: #4b5563; line-height: 1.55; } table th { text-transform: uppercase; font-size: 12px !important; letter-spacing: .04em; color: #6b7280 !important; }</style>",
+   "id": 10,
+   "label": "__theme__",
+   "layoutParent": null,
+   "rowSpan": 1
+  }
+ ],
+ "customCss": {
+  "root": "padding: 32px 40px; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 24px; background: #f6f7fb; min-height: 100vh;"
+ },
+ "deleted_at": null,
+ "id": 100865,
+ "name": "Projects",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": false,
+ "route": "projects"
+}

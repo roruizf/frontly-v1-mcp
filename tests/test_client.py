@@ -1,0 +1,481 @@
+"""Offline tests for frontly.client using httpx.MockTransport (no network, no real token)."""
+from __future__ import annotations
+
+import base64
+import json
+
+import httpx
+import pytest
+from cryptography.hazmat.primitives import padding
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+from frontly import client as fclient
+from frontly.client import CONFIG_KEY, Frontly, FrontlyError, decrypt
+
+
+def encrypt(obj) -> str:
+    padder = padding.PKCS7(128).padder()
+    data = padder.update(json.dumps(obj).encode()) + padder.finalize()
+    enc = Cipher(algorithms.AES(CONFIG_KEY), modes.ECB()).encryptor()
+    return base64.b64encode(enc.update(data) + enc.finalize()).decode()
+
+
+def make_config():
+    return {
+        "app": {"id": 1, "name": "Test", "primary_color": "#000", "subdomain": "test",
+                "data_relations": [{"id": 1, "sheet1": 11, "sheet2": 10, "column1": "frontly_id",
+                                    "column2": "wall_id", "relationId": ""}]},
+        "apps": [{"id": 1, "name": "Test", "subdomain": "test"}],
+        "spreadsheets": [{"id": 10, "title": "Layers", "headers": ["frontly_id", "name", "thickness", "wall_id"]},
+                         {"id": 11, "title": "Walls", "headers": ["frontly_id", "wall", "U"]}],
+        "pages": [
+            {"id": 100, "name": "Home", "route": "home", "newLayoutSystem": True,
+             "blocks": [
+                 {"id": 1, "componentId": "Row", "layoutParent": None},
+                 {"id": 2, "componentId": "Text", "text": "hi", "layoutParent": 1},
+                 {"id": 3, "componentId": "Table", "spreadsheet": 10,
+                  "columnData": {"order": ["name"], "config": {}}},
+             ],
+             "actions": [{"id": 1, "label": "Go", "steps": [{"id": 1, "type": "NAVIGATE", "page": 100}]}]},
+            {"id": 101, "name": "Old", "route": "old", "deleted_at": "2026-01-01"},
+        ],
+    }
+
+
+class FakeServer:
+    def __init__(self):
+        self.cfg = make_config()
+        self.calls: list[tuple[str, str, dict | None]] = []
+        self.next_id = 200
+
+    def __call__(self, req: httpx.Request) -> httpx.Response:
+        body = json.loads(req.content) if req.content else None
+        self.calls.append((req.method, req.url.path, body))
+        assert req.headers["Authorization"] == "Token test-token"
+        assert req.url.params["domain"] == "app.frontly.ai"
+        path = req.url.path
+        if req.method == "GET" and path == "/config/":
+            return httpx.Response(200, json=encrypt(self.cfg))
+        if req.method == "POST" and path == "/page/":
+            self.cfg["pages"] = [body if p["id"] == body["id"] else p for p in self.cfg["pages"]]
+            return httpx.Response(200, json={})
+        if req.method == "POST" and path == "/create_page/":
+            p = {"id": self.next_id, "name": body["name"], "route": body["route"], "newLayoutSystem": True}
+            self.next_id += 1
+            self.cfg["pages"].append(p)
+            return httpx.Response(200, json=p)
+        if req.method == "DELETE" and path == "/page/":
+            for p in self.cfg["pages"]:
+                if p["id"] == body["id"]:
+                    p["deleted_at"] = "now"
+            return httpx.Response(200, json={})
+        if req.method == "POST" and path == "/sheet_management/":
+            tabs = [{"tab_id": i, "tab_name": n, "spreadsheet_id": body["spreadsheet_id"]}
+                    for i, n in enumerate(["Calc", "Leads", "Old"])]
+            return httpx.Response(200, json={"tabs": tabs})
+        if req.method == "POST" and path == "/import_tabs/":
+            new = [{"id": 500 + i, "tab_name": t["tab_name"], "spreadsheet_id": t["spreadsheet_id"],
+                    "tab_id": t["tab_id"], "headers": ["frontly_id"]} for i, t in enumerate(body["tabs"])]
+            self.cfg["spreadsheets"] += new
+            return httpx.Response(200, json={"spreadsheets": new})
+        if req.method == "POST" and path == "/app_settings/":
+            self.cfg["app"].update(body)
+            return httpx.Response(200, json={})
+        return httpx.Response(404, json={"error": "not found"})
+
+    def count(self, method, path):
+        return sum(1 for m, p, _ in self.calls if m == method and p == path)
+
+
+@pytest.fixture(autouse=True)
+def _no_local_guard(monkeypatch):
+    """The developer's .env may set an allowlist or read-only mode: tests must not depend on it."""
+    monkeypatch.delenv("FRONTLY_ALLOWED_APPS", raising=False)
+    monkeypatch.delenv("FRONTLY_READONLY", raising=False)
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    monkeypatch.setattr(fclient, "BACKUP_DIR", tmp_path / "backups")
+    srv = FakeServer()
+    f = Frontly(token="test-token", transport=httpx.MockTransport(srv))
+    return f, srv, tmp_path
+
+
+def test_decrypt_roundtrip():
+    assert decrypt(encrypt({"a": [1, "ñ"]})) == {"a": [1, "ñ"]}
+
+
+def test_unauthorized_raises(tmp_path):
+    f = Frontly(token="x", transport=httpx.MockTransport(lambda r: httpx.Response(401)))
+    with pytest.raises(FrontlyError, match="401"):
+        f.config(1)
+
+
+def test_pages_skip_deleted_and_copy(env):
+    f, srv, _ = env
+    assert [p["id"] for p in f.pages(1)] == [100]
+    p = f.page(1, 100)
+    p["blocks"].clear()
+    assert len(f.page(1, 100)["blocks"]) == 3  # cache not mutated
+
+
+def test_config_cache_and_invalidation(env):
+    f, srv, _ = env
+    f.page(1, 100)
+    f.data_sources(1)
+    f.list_apps(1)
+    assert srv.count("GET", "/config/") == 1
+    f.update_app_settings(1, {"primary_color": "#fff"})
+    assert f.config(1)["app"]["primary_color"] == "#fff"
+
+
+def test_save_page_dry_run_does_not_write(env):
+    f, srv, _ = env
+    p = f.page(1, 100)
+    r = f.save_page(1, p, dry_run=True)
+    assert r["dry_run"] and srv.count("POST", "/page/") == 0
+
+
+def test_save_page_writes_with_backup(env):
+    f, srv, tmp = env
+    p = f.page(1, 100)
+    p["blocks"][1]["text"] = "changed"
+    r = f.save_page(1, p)
+    assert r["saved"] and srv.count("POST", "/page/") == 1
+    assert (tmp / "backups" / "1").exists()
+    assert f.page(1, 100)["blocks"][1]["text"] == "changed"
+
+
+@pytest.mark.parametrize("mutate,msg", [
+    (lambda p: p["blocks"].append({"id": 2, "componentId": "Text"}), "duplicate"),
+    (lambda p: p["blocks"].append({"id": 9, "componentId": "Text", "layoutParent": 77}), "layoutParent=77"),
+    (lambda p: p["blocks"].append({"id": 9, "componentId": "Table", "spreadsheet": 999}), "spreadsheet=999"),
+    (lambda p: p["blocks"].append({"id": 9, "componentId": "Button", "clickAction": 5}), "clickAction=5"),
+    (lambda p: p["blocks"].append({"id": 9, "componentId": "NotABlock"}), "componentId"),
+    (lambda p: p["actions"][0]["steps"].append({"id": 2, "type": "NOTIFICATION", "parent": 9}), "parent=9"),
+])
+def test_validation_errors_block_save(env, mutate, msg):
+    f, srv, _ = env
+    p = f.page(1, 100)
+    mutate(p)
+    with pytest.raises(FrontlyError, match=msg):
+        f.save_page(1, p, dry_run=True)
+    assert srv.count("POST", "/page/") == 0
+
+
+def test_validation_warns_on_unknown_field(env):
+    f, _, _ = env
+    errs, warns = f.validate_page({**f.page(1, 100), "blocks": [
+        {"id": 1, "componentId": "Table", "spreadsheet": 10, "columnData": {"order": ["nope"]}}]}, 1)
+    assert not errs and any("nope" in w for w in warns)
+
+
+def test_add_update_remove_block(env):
+    f, srv, _ = env
+    r = f.add_block(1, 100, {"componentId": "Text", "text": "new"})
+    assert r["block_id"] == 4
+    b = next(b for b in f.page(1, 100)["blocks"] if b["id"] == 4)
+    assert b["columnSpan"] == 4 and b["layoutParent"] is None
+    f.update_block(1, 100, 4, {"text": "upd", "columnSpan": 2})
+    b = next(b for b in f.page(1, 100)["blocks"] if b["id"] == 4)
+    assert b["text"] == "upd" and b["columnSpan"] == 2
+    r = f.remove_block(1, 100, 1)  # Row with child 2
+    assert r["removed"] == [1, 2]
+    assert [b["id"] for b in f.page(1, 100)["blocks"]] == [3, 4]
+
+
+def test_update_missing_block(env):
+    f, _, _ = env
+    with pytest.raises(FrontlyError, match="99"):
+        f.update_block(1, 100, 99, {"text": "x"})
+
+
+def test_delete_page_guard(env):
+    f, srv, _ = env
+    with pytest.raises(FrontlyError, match="not created"):
+        f.delete_page(1, 100)
+    assert srv.count("DELETE", "/page/") == 0
+    p = f.create_page(1, "agent-test", "agent-test")
+    assert f.delete_page(1, p["id"])["deleted"]
+    assert p["id"] not in [x["id"] for x in f.pages(1)]
+    assert f.delete_page(1, 100, confirm_name="Home")["deleted"]
+
+
+def test_theme_page_is_pure_and_idempotent():
+    from frontly.themes import THEME_BLOCK_LABEL, theme_page
+    page = make_config()["pages"][0]
+    p1, s1 = theme_page(page, "modern-light")
+    assert page["blocks"][-1]["componentId"] == "Table"  # input untouched
+    tb = [b for b in p1["blocks"] if b.get("label") == THEME_BLOCK_LABEL]
+    assert len(tb) == 1 and tb[0]["content"].startswith("<style>") and "\n" not in tb[0]["content"]
+    assert "blockContainer" in next(b for b in p1["blocks"] if b["id"] == 3)["customCss"]
+    p2, _ = theme_page(p1, "slate-pro")  # switching themes replaces theme CSS, keeps one theme block
+    assert len([b for b in p2["blocks"] if b.get("label") == THEME_BLOCK_LABEL]) == 1
+    assert "#0f766e" in next(b for b in p2["blocks"] if b["id"] == 3)["customCss"]["blockLabel"]
+
+
+def test_theme_keeps_user_css_unless_overwrite():
+    from frontly.themes import theme_page
+    page = make_config()["pages"][0]
+    page["blocks"][2]["customCss"] = {"blockContainer": "border: 3px solid red;"}
+    p1, _ = theme_page(page, "modern-light")
+    assert p1["blocks"][2]["customCss"]["blockContainer"] == "border: 3px solid red;"
+    p2, _ = theme_page(page, "modern-light", overwrite=True)
+    assert "14px" in p2["blocks"][2]["customCss"]["blockContainer"]
+
+
+def test_shorthand_columns_hide_everything_else(env):
+    from frontly.shorthand import expand_block
+    f, _, _ = env
+    b = expand_block({"id": 9, "componentId": "Table", "spreadsheet": 10,
+                      "columns": ["name", {"key": "thickness", "label": "e [m]"}],
+                      "filters": {"wall_id": 1}}, f.config(1))
+    cd = b["columnData"]
+    assert cd["order"] == ["name", "thickness"] and cd["config"]["thickness"]["label"] == "e [m]"
+    assert cd["config"]["wall_id"]["active"] is False
+    assert cd["config"]["wall_id__U"]["active"] is False  # relation column from data_relations
+    assert "frontly_id" not in cd["config"]
+    assert b["hiddenFilters"] == [{"key": "wall_id", "value": "1", "id": 1, "label": "wall_id"}]
+    assert "columns" not in b and "filters" not in b
+
+
+def test_save_page_expands_shorthands_and_reports_diff(env):
+    f, srv, _ = env
+    r = f.add_block(1, 100, {"componentId": "Table", "spreadsheet": 10, "columns": ["name"]})
+    assert r["diff"]["blocks_added"] == [4]
+    saved = next(b for b in srv.cfg["pages"][0]["blocks"] if b["id"] == 4)
+    assert saved["columnData"]["config"]["thickness"]["active"] is False
+    r = f.update_block(1, 100, 2, {"text": "x"}, dry_run=True)
+    assert r["diff"]["blocks_changed"] == {2: ["text"]}
+
+
+def test_table_order_without_hidden_columns_warns(env):
+    f, _, _ = env
+    page = f.page(1, 100)
+    page["blocks"][2]["columnData"] = {"order": ["name"], "config": {}}
+    _, warns = f.validate_page(page, 1)
+    assert any("does not hide" in w for w in warns)
+
+
+def test_backups_rollback_and_recreate(env):
+    f, srv, _ = env
+    f.update_block(1, 100, 2, {"text": "v2"})          # backup holds text "hi"
+    bks = f.list_backups(1, page_id=100)
+    assert bks and bks[0]["blocks"] == 3
+    r = f.rollback_page(1, 100, bks[0]["name"], dry_run=True)
+    assert r["diff"]["blocks_changed"] == {2: ["text"]}
+    f.rollback_page(1, 100, bks[0]["name"])
+    assert f.page(1, 100)["blocks"][1]["text"] == "hi"
+    r = f.recreate_page(1, 100, bks[0]["name"], route="home-copy")
+    new = f.page(1, r["new_page_id"])
+    assert new["route"] == "home-copy" and len(new["blocks"]) == 3
+
+
+def test_page_url(env):
+    f, _, _ = env
+    assert f.page_url(1, 100) == "https://test.frontly.ai/home"
+
+
+def test_cli_dry_runs_do_not_write(env, monkeypatch, capsys):
+    from frontly import cli
+    f, srv, _ = env
+    monkeypatch.setattr(cli, "Frontly", lambda: f)
+    assert cli.main(["--app", "1", "block-update", "100", "2", '{"text": "cli"}']) == 0
+    assert cli.main(["--app", "1", "page-delete", "100", "--confirm-name", "Home"]) == 0
+    assert cli.main(["--app", "1", "app-settings", '{"primary_color": "#123"}']) == 0
+    assert srv.count("POST", "/page/") == 0 and srv.count("DELETE", "/page/") == 0
+    assert srv.count("POST", "/app_settings/") == 0
+    assert cli.main(["--app", "1", "block-update", "100", "2", '{"text": "cli"}', "--yes"]) == 0
+    assert srv.count("POST", "/page/") == 1
+
+
+def test_compose_layout_rows_and_actions(env):
+    from frontly.compose import compose
+    f, _, _ = env
+    blocks, actions = compose([
+        {"componentId": "RichText", "content": "<h1>T</h1>"},
+        {"row": [{"componentId": "Stat", "label": "A", "spreadsheet": 10, "metric": "Count"},
+                 {"componentId": "Button", "text": "Go", "onClick": [{"notify": "hi"}, {"navigate": "home"}]}]},
+        {"componentId": "Table", "spreadsheet": 10, "columns": ["name"], "onRecordClick": "default"},
+    ], f.config(1))
+    by = {b["id"]: b for b in blocks}
+    assert [b["componentId"] for b in blocks] == ["RichText", "Row", "Stat", "Button", "Table"]
+    assert by[3]["layoutParent"] == 2 and by[3]["fillRemainingSpace"] is True and by[2]["layoutParent"] is None
+    assert by[4]["clickAction"] == 1 and by[5]["recordClickAction"] == "default"
+    steps = actions[0]["steps"]
+    assert [s["type"] for s in steps] == ["NOTIFICATION", "NAVIGATE"]
+    assert steps[1]["parent"] == steps[0]["id"] and steps[1]["page"] == 100  # route resolved
+
+
+def test_compose_page_saves_valid_page(env):
+    f, srv, _ = env
+    r = f.compose_page(1, 100, [{"row": [{"componentId": "Text", "text": "a"},
+                                         {"componentId": "Button", "text": "b", "onClick": {"url": "https://x.y"}}]}],
+                       theme="modern-light")
+    assert r["saved"] and not r["warnings"]
+    saved = srv.cfg["pages"][0]
+    assert saved["actions"][0]["steps"][0]["destination"] == "url"
+    assert any(b.get("label") == "__theme__" for b in saved["blocks"])
+
+
+def test_compose_unknown_route_fails(env):
+    from frontly.compose import ComposeError, compose
+    f, _, _ = env
+    with pytest.raises(ComposeError, match="nope"):
+        compose([{"componentId": "Button", "onClick": {"navigate": "nope"}}], f.config(1))
+
+
+def test_connect_google_sheet_dry_run_then_import_and_dedupe(env):
+    f, srv, _ = env
+    r = f.connect_google_sheet(1, "SHEET", ["Calc", "Leads"], dry_run=True)
+    assert r["importing"] == ["Calc", "Leads"] and srv.count("POST", "/import_tabs/") == 0
+    r = f.connect_google_sheet(1, "SHEET", ["Calc", "Leads"])
+    assert [d["tab"] for d in r["data_sources"]] == ["Calc", "Leads"]
+    r = f.connect_google_sheet(1, "SHEET")  # already imported tabs are skipped
+    assert r["importing"] == ["Old"]
+
+
+def test_generated_reference_is_up_to_date():
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    r = subprocess.run([sys.executable, str(root / "tools/gen_reference.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+# ---------------------------------------------------------------- write guard, rows, field rules, apps as code
+def _rows_server(srv):
+    """Extend FakeServer with /google_sheets/ row calls on data source 10 (Layers)."""
+    rows = [{"frontly_id": "1", "name": "brick", "thickness": "0.14", "wall_id": "1"}]
+    orig = srv.__class__.__call__
+
+    def handler(req):
+        if req.url.path == "/google_sheets/":
+            body = json.loads(req.content)
+            srv.calls.append((req.method, req.url.path, body))
+            m = body["method"]
+            if m == "GET_ALL":
+                return httpx.Response(200, json={"data": rows, "headers": ["frontly_id", "name", "thickness",
+                                                                           "wall_id"]})
+            if m == "GET_ROW":
+                return httpx.Response(200, json={"data": next(r for r in rows if r["frontly_id"] == body["row_id"])})
+            if m == "CREATE_ROW":
+                assert isinstance(body["values"], list)  # list of {key, value}, as the editor sends it
+                r = {"frontly_id": str(len(rows) + 1), **{kv["key"]: kv["value"] for kv in body["values"]}}
+                rows.append(r)
+                return httpx.Response(200, json=r)
+            if m == "UPDATE_ROW":
+                r = next(r for r in rows if r["frontly_id"] == body["row_id"])
+                r.update({kv["key"]: kv["value"] for kv in body["values"]})
+                return httpx.Response(200, json=r)
+            if m == "DELETE_ROW":
+                rows[:] = [r for r in rows if r["frontly_id"] != body["row_id"]]
+                return httpx.Response(200, json={})
+        return orig(srv, req)
+    return handler, rows
+
+
+def _env_with_rows(tmp_path, monkeypatch, **kw):
+    monkeypatch.setattr(fclient, "BACKUP_DIR", tmp_path / "backups")
+    srv = FakeServer()
+    srv.cfg["spreadsheets"][0]["field_data"] = {"config": {"thickness": {"type": "float"},
+                                                           "wall_id": {"type": "integer"}}}
+    handler, rows = _rows_server(srv)
+    return Frontly(token="test-token", transport=httpx.MockTransport(handler), **kw), srv, rows
+
+
+def test_rows_crud_with_type_checks(tmp_path, monkeypatch):
+    f, srv, rows = _env_with_rows(tmp_path, monkeypatch)
+    assert f.list_rows(1, 10)["rows"][0]["name"] == "brick"
+    bad = f.create_row(1, 10, {"name": "x", "thickness": "0,2", "wall_id": "1.5", "nope": 1})
+    assert bad["refused"] and len(bad["errors"]) == 3 and len(rows) == 1
+    assert f.create_row(1, 10, {"name": "wool", "thickness": "0.05"}, dry_run=True)["dry_run"] and len(rows) == 1
+    f.create_row(1, 10, {"name": "wool", "thickness": "0.05", "wall_id": "1"})
+    assert len(rows) == 2
+    d = f.update_row(1, 10, "2", {"thickness": "0.08"}, dry_run=True)
+    assert d["changes"] == {"thickness": {"from": "0.05", "to": "0.08"}} and rows[1]["thickness"] == "0.05"
+    f.update_row(1, 10, "2", {"thickness": "0.08"})
+    assert rows[1]["thickness"] == "0.08"
+    assert f.delete_row(1, 10, "2", dry_run=True)["would_delete"]["name"] == "wool" and len(rows) == 2
+    f.delete_row(1, 10, "2")
+    assert len(rows) == 1
+
+
+def test_write_guard_allowlist_and_read_only(tmp_path, monkeypatch):
+    f, srv, rows = _env_with_rows(tmp_path, monkeypatch, allowed_apps={999})
+    assert f.list_rows(1, 10)["rows"]  # reads are never limited
+    with pytest.raises(FrontlyError, match="FRONTLY_ALLOWED_APPS"):
+        f.create_row(1, 10, {"name": "x"})
+    with pytest.raises(FrontlyError, match="FRONTLY_ALLOWED_APPS"):
+        f.create_app("x", "x")
+    f2, _, _ = _env_with_rows(tmp_path, monkeypatch, read_only=True)
+    with pytest.raises(FrontlyError, match="read-only"):
+        f2.create_page(1, "P", "p")
+    assert f2.pages(1)
+
+
+def test_rowtypes_dates_booleans_options_and_formulas():
+    from frontly.rowtypes import check_values
+
+    ds = {"title": "T", "headers": ["frontly_id", "Date", "Ok", "Status", "Phone", "Email"],
+          "field_data": {"config": {"Date": {"type": "date"}, "Ok": {"componentId": "Switch"},
+                                    "Status": {"componentId": "Select", "options": [{"value": "New"}]}}}}
+    r = check_values(ds, {"Date": "2026-12-12", "Ok": "sí", "Status": "New", "Phone": "+56 9", "Email": "a@b"},
+                     "DD/MM/YYYY")
+    assert r["values"] == {"Date": "12/12/2026", "Ok": "TRUE", "Status": "New", "Phone": "'+56 9", "Email": "a@b"}
+    assert not r["errors"] and len(r["warnings"]) == 2
+    assert check_values(ds, {"Status": "Old", "Date": "tomorrow"})["errors"]
+
+
+def test_field_rules_in_validation(env):
+    f, srv, _ = env
+    page = f.page(1, 100)
+    page["blocks"].append({"id": 9, "componentId": "QuoteCalculator", "spreadsheet": 10,
+                           "inputs": [{"label": "N", "cell": "C16", "isNumber": True, "minOffset": "x"},
+                                      {"label": "Phone", "cell": "N16", "required": False, "customRegex": "^[0-9]+$"},
+                                      {"label": "Name", "cell": "bad", "isAlphabetical": True},
+                                      {"label": "Region", "cell": "C18", "componentId": "Select"}],
+                           "results": [{"label": "Total", "cell": "N4"}]})
+    errs, warns = f.validate_page(page, 1)
+    text = " ".join(errs + warns)
+    assert "minOffset" in text and "Select needs options" in text and "is not a cell" in text
+    assert "rejects an empty value" in text and "accents" in text
+
+
+def test_apps_as_code_pull_diff_push(env, tmp_path):
+    from frontly import appcode
+
+    f, srv, _ = env
+    srv.cfg["app"]["openai_api_key"] = "sk-secret"
+    r = appcode.pull(f, 1, tmp_path / "apps")
+    root = tmp_path / "apps" / "test"
+    assert r["pages"] == 1 and (root / "pages" / "home.json").exists()
+    assert json.loads((root / "app.json").read_text())["openai_api_key"] == "<removed>"
+    assert appcode.diff(f, 1, tmp_path / "apps")["changed"] == {}
+    page = json.loads((root / "pages" / "home.json").read_text())
+    page["blocks"][1]["text"] = "hello"
+    (root / "pages" / "home.json").write_text(json.dumps(page))
+    d = appcode.diff(f, 1, tmp_path / "apps")
+    assert d["changed"]["home.json"]["blocks_changed"] == {2: ["text"]} or "home.json" in d["changed"]
+    before = srv.count("POST", "/page/")
+    assert appcode.push(f, 1, tmp_path / "apps")["would_push"] == ["home.json"]
+    assert srv.count("POST", "/page/") == before
+    appcode.push(f, 1, tmp_path / "apps", dry_run=False)
+    assert srv.count("POST", "/page/") == before + 1
+    assert appcode.diff(f, 1, tmp_path / "apps")["changed"] == {}
+
+
+def test_public_page_warns_about_private_data_source(env):
+    f, srv, _ = env
+    page = f.page(1, 100)
+    page["requireLogin"] = False
+    page["blocks"].append({"id": 9, "componentId": "Table", "spreadsheet": 10})
+    _, warns = f.validate_page(page, 1)
+    assert any("signed-out visitors will see no data" in w for w in warns)
+    srv.cfg["spreadsheets"][0]["allow_public_access"] = True
+    f._invalidate(1)
+    _, warns = f.validate_page(page, 1)
+    assert not any("signed-out" in w for w in warns)

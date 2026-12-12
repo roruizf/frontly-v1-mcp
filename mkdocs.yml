@@ -1,0 +1,95 @@
+site_name: frontly-v1-mcp
+site_url: https://roruizf.github.io/frontly-v1-mcp/
+site_description: Build and maintain Frontly V1 apps by talking to Claude (unofficial MCP server and CLI).
+site_author: Roberto Ruiz Flores
+repo_url: https://github.com/roruizf/frontly-v1-mcp
+repo_name: roruizf/frontly-v1-mcp
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+# Internal working notes (plan, execution log, client app notes) and raw data: kept in the repo, not published.
+exclude_docs: |
+  PLAN.md
+  PROGRESS.md
+  PROJECT.md
+  apps/
+  blocks/catalog.json
+
+hooks:
+  - mkdocs_hooks.py
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tabs.link
+    - toc.follow
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  font: false
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+validation:
+  links:
+    anchors: warn
+
+nav:
+  - Home: index.md
+  - Get started:
+      - getting-started/installation.md
+      - getting-started/connect-claude.md
+      - getting-started/quickstart.md
+  - Guide:
+      - guide/how-it-works.md
+      - guide/building-pages.md
+      - Data and Google Sheets: guide/data.md
+      - Forms, field types and validation: guide/fields.md
+      - Testing like a visitor: guide/testing.md
+      - Apps as code: guide/apps-as-code.md
+      - Themes and design: guide/themes.md
+      - guide/safety.md
+      - Example prompts: guide/prompts.md
+  - Examples:
+      - Client portal (demo app): examples/client-portal.md
+      - Public quote calculator: examples/quote-calculator.md
+  - Reference:
+      - reference/mcp-tools.md
+      - reference/cli.md
+      - Page and block format: BLOCKS.md
+      - Block catalog: blocks/README.md
+      - Internal API: API.md
+      - reference/troubleshooting.md
+  - Project:
+      - project/roadmap.md
+      - project/changelog.md

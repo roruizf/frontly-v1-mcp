@@ -1,0 +1,34 @@
+# Changelog
+
+## 2026-12-12 (public release)
+
+- **Demo app** for the documentation: a client portal for a fictional studio (`tools/pages/demo_portal.py`,
+  `examples/frontly-mcp-demo/`). The examples now use it.
+- **`set_data_source_options`** (`allow_public_access`, `title`) and a validator warning when a public page reads a
+  data source that is not public.
+
+## 2026-12-12 (later)
+
+- **Allowed apps and read-only mode** (`FRONTLY_ALLOWED_APPS`, `FRONTLY_READONLY`), enforced on every write.
+- **Row tools**: `list_rows`, `get_row`, `create_row`, `update_row`, `delete_row`, with column-type checks
+  (whole numbers, decimals, dates in the app's format, yes/no, options, text that would become a formula).
+- **Column types**: `set_column_types`.
+- **Field rules** checked by `validate_page`, following Frontly's own validator (see
+  [Forms, field types and validation](../guide/fields.md)).
+- **Visitor test**: `check_page`, desktop and phone, signed out or in, fill, submit, expected texts.
+- **Apps as code**: `pull` / `diff` / `push`.
+- **CLI parity**: `compose`, `app-create`, `sheet-connect`, `column-types`, `rows`, `row-*`, `quote`,
+  `check-page`, `pull`, `diff`, `push`.
+
+## 2026-12-12
+
+- **Quote calculators and Google Sheets.** `connect_google_sheet` (import tabs as data sources) and `run_quote`
+  (test a QuoteCalculator); `create_app` can copy the Google connection from another app. First real app: a public
+  quote calculator (see the [example](../examples/quote-calculator.md)).
+- **Themes.** Media queries in themes for phone-friendly spacing.
+- **Documentation site** (this site), with the MCP and CLI references generated from the code.
+- **compose_page**: whole pages from a compact layout with rows, columns and actions.
+- **Undo and safety**: block shorthands, page diff on every dry run, local backups with `rollback_page` and
+  `recreate_page`, screenshots of the live page, a full CLI.
+- **Foundations**: API client with decryption and cache, validation against a block catalog extracted from the
+  editor, block-level edits, themes, MCP server, offline tests.
