@@ -8,4 +8,13 @@ _No property panel of its own._
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 5,
+ "label": "Custom",
+ "rowSpan": 1,
+ "columnSpan": 4,
+ "componentId": "Custom",
+ "layoutParent": null
+}
+```

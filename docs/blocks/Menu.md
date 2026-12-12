@@ -13,4 +13,29 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 6,
+ "icon": "FiMoreHorizontal",
+ "items": [
+  {
+   "id": 1,
+   "icon": "FiSmile",
+   "label": "Say hello",
+   "clickAction": 3
+  },
+  {
+   "id": 2,
+   "icon": "FiFolder",
+   "label": "Go to projects",
+   "clickAction": 4
+  }
+ ],
+ "label": "Menu",
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "componentId": "Menu",
+ "layoutParent": 2,
+ "fillRemainingSpace": true
+}
+```

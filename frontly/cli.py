@@ -71,6 +71,9 @@ def build_parser() -> argparse.ArgumentParser:
         lambda sp: sp.add_argument("--app-styling", action="store_true", help="also app-wide styling"),
         lambda sp: sp.add_argument("--overwrite", action="store_true"), yes)
     cmd("app-settings", "partial app settings update (JSON or @file)", lambda sp: sp.add_argument("changes"), yes)
+    cmd("navigation", "navigation bar: page order and hidden pages (ids, routes or names, comma-separated)",
+        lambda sp: sp.add_argument("--order", default=""), lambda sp: sp.add_argument("--hidden"),
+        lambda sp: sp.add_argument("--type", choices=["header", "sidebar"]), yes)
     # backups
     cmd("backup", "back up the current app")
     cmd("backup-all", "back up all apps")
@@ -208,6 +211,10 @@ def main(argv=None) -> int:
         elif c == "app-settings":
             changes = load_json(a.changes)
             out({"dry_run": True, "changes": changes} if dry else f.update_app_settings(app, changes))
+        elif c == "navigation":
+            split = lambda v: [x.strip() for x in v.split(",") if x.strip()]  # noqa: E731
+            out(f.set_navigation(app, order=split(a.order), hidden=None if a.hidden is None else split(a.hidden),
+                                 nav_type=a.type, dry_run=dry))
         elif c == "backup":
             print(f.backup(app))
         elif c == "backup-all":

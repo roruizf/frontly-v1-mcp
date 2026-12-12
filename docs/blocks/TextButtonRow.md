@@ -11,4 +11,20 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 7,
+ "text": "Need a quote for your website?",
+ "label": "TextButtonRow",
+ "actions": [
+  {
+   "label": "Get a quote",
+   "value": 5
+  }
+ ],
+ "rowSpan": 1,
+ "columnSpan": 4,
+ "componentId": "TextButtonRow",
+ "layoutParent": null
+}
+```

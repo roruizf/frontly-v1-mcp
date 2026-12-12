@@ -55,7 +55,9 @@ Keys: `pages`, `forms`, `user`, `organization`, `spreadsheets`, `apps`, `custom_
 | GET | `/page_history/?id=<page_id>` | – | `[{id, date}]`, most recent first. Each `POST /page/` creates a version. The editor says "last 3 days" |
 | POST | `/page_history/` | `{version_id, page_id}` | `{new_page}`: does **not** overwrite; creates another page `"<name> (Restored from V<id>)"`, route `"<route>-2"` |
 | DELETE | `/page/` | `{id}` | `{}`. Verified 2026-12-12 on agent pages 100859–100861: the page disappears from `/config/` entirely (no `deleted_at`), so it is a hard delete as far as the API shows. `client.delete_page` only deletes pages created in the session or with `confirm_name` |
-| POST | `/app_settings/` | **only the fields that change**, e.g. `{primary_color}` | `{}`. Tested: does not touch `navigation` or `styling`. The editor sends one object per section (`{styling:{...}}`, `{user_schema}`, `dataPolicy`) |
+| POST | `/app_settings/` | **only the fields that change**, e.g. `{primary_color}` | `{}`. Tested: does not touch `navigation` or `styling`. The editor sends one object per section (`{styling:{...}}`, `{user_schema}`, `dataPolicy`). A key is replaced whole: send the full `navigation` object |
+| POST | `/app_settings/` `{navigation}` | `navigation.pageOrder = [{value: page_id, label, hidePage, section}]` | Verified 2026-12-12: the live app orders and hides pages from it at once. The editor panel shows it as `pageOptions`, which the live app ignores. `set_navigation` |
+| POST | `/custom_blocks/` | `{config: {name, description, reusable, repeating, blocks, actions}}` | the new custom block with its `id` (verified 2026-12-12: used by a `MODAL` step). `PATCH /custom_blocks/<id>/` saves `{...block, blocks, actions}` |
 
 ## Endpoints read from the JS, untested
 
@@ -64,6 +66,8 @@ Keys: `pages`, `forms`, `user`, `organization`, `spreadsheets`, `apps`, `custom_
 | POST | `/sheet_management/` | Add Google Sheet: `{title, spreadsheet_id}` → `{tabs:[{tab_id, spreadsheet_id, ...}]}` or `{error}`. Save changes to a data source: the **full data source object** |
 | POST | `/import_tabs/` | `{tabs:[tabs chosen from the previous response]}` → `{spreadsheets:[...]}` (new data sources). Verified 2026-12-12: each tab gets a `frontly_id` column inserted at A (cells shift right). Needs the app to have Google credentials (`google_sheets_connected`), which are per app and only copied at `/create_app/` with `copy_data_integrations` |
 | POST | `/copy_page/` | copy a page to another app |
+| GET/PATCH | `/errors/` | the app's error log |
+| GET/POST/DELETE | `/admin_users_list/`, `/admin_create_user/`, `/admin_edit_user/`, `/admin_delete_user/`, `/client_user_magic_link/ {id}` | app users and their login links |
 | POST | `/create_app/` | `{name, subdomain, copy_data_integrations, ai_prompt?}` (AI: 10–8000 chars, 120 s timeout) → encrypted |
 | POST | `/copy_app/` | `{app_id, service, action:"duplicate"|"template", install_location}` |
 | DELETE | `/app_settings/` | `{id}` — **deletes the app** |
@@ -71,7 +75,7 @@ Keys: `pages`, `forms`, `user`, `organization`, `spreadsheets`, `apps`, `custom_
 | POST | `/google_sheets/` (`/google_sheets_anonymous/` without login) | row ops `{spreadsheet_id: <data source id>, method, domain: <subdomain>.frontly.ai, ...}`: `CREATE_ROW {values}`, `UPDATE_ROW {row_id, row_id_column, values}`, `CREATE_MULTIPLE_ROWS {rows}`, `UPDATE_AND_RETREIVE {updates:{cell:value}, results:[cells]}` → `{cell: formatted value}` (QuoteCalculator; verified 2026-12-12) |
 | POST | `/add_frontly_db/`, `/copy_sheet_to_frontly_db/`, `/import_frontly_db_records/`, `/import_supabase_table/` | data |
 | GET/POST/PATCH/DELETE | `/actions/` | reusable saved actions |
-| GET/POST/DELETE | `/forms/`, `/custom_blocks/`, `/content/` | |
+| GET/POST/DELETE | `/forms/` (full-screen forms), `/content/` (content library) | |
 | POST | `/ai_block_action/`, `/ai_block_action_new/`, `/save_block_generation/`, `/openai_action/` | block AI |
 | GET/POST | `/make_scenarios/`, `/webhook/` | integrations |
 | POST | `/domains/` | custom domains |

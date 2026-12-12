@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased (Phase 10: coverage)
+
+- **[Coverage of Frontly V1](../reference/coverage.md)**: 125 features from the editor code, Frontly's help center and
+  the demo app, each with its status (60 supported, 34 partial, 24 gaps, 7 out of scope).
+- **[Gallery](../examples/gallery.md)**: a live example of all 34 blocks and 25 action steps on the demo app; every
+  page of the block catalog now shows a real example.
+- **`set_navigation`** (CLI `navigation`): page order and pages hidden from the navigation bar, header or sidebar.
+- **[Templating](../reference/templating.md)** reference: every `{{ }}` context, step outputs, increments.
+- Catalog: the `OPEN_AI` step was missing and the `GOOGLE` step had no fields.
+- Fixed: the `fields` / `columns` shorthands no longer overwrite the card fields of Grid, Kanban and Calendar or
+  the board columns of Kanban.
+- Validator: MODAL without a custom block, FORM_VALUES without target blocks, Menu and TextButtonRow pointing at
+  missing actions, `| increment`.
+
 ## 2026-12-12 (public release)
 
 - **Demo app** for the documentation: a client portal for a fictional studio (`tools/pages/demo_portal.py`,

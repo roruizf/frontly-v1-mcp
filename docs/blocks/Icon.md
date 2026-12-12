@@ -13,4 +13,18 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 4,
+ "icon": "FiStar",
+ "size": 32,
+ "color": "#2339D6",
+ "label": "Icon",
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "clickAction": 1,
+ "componentId": "Icon",
+ "layoutParent": 2,
+ "fillRemainingSpace": true
+}
+```

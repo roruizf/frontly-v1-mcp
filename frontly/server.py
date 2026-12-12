@@ -283,6 +283,14 @@ def update_app_settings(changes: dict, app_id: int | None = None) -> Any:
 
 
 @mcp.tool()
+def set_navigation(order: list | None = None, hidden: list | None = None, nav_type: str | None = None,
+                   app_id: int | None = None, dry_run: bool = True) -> Any:
+    """Navigation bar: page order and pages hidden from it (page ids, routes or names), and header/sidebar.
+    Hidden pages stay reachable by URL. Writes app.navigation.pageOrder, keeping colors and logo."""
+    return fc().set_navigation(_app(app_id), order=order, hidden=hidden, nav_type=nav_type, dry_run=dry_run)
+
+
+@mcp.tool()
 def create_app_with_ai(name: str, subdomain: str, prompt: str) -> Any:
     """EXPERIMENTAL: create a new app with Frontly's AI generator (uses Frontly AI credits)."""
     return fc().create_app(name, subdomain, ai_prompt=prompt)

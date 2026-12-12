@@ -13,4 +13,21 @@ Fields common to every step: `id`, `type`, `parent` (id of the previous step or 
 
 ## Real examples
 
-_No example in the demo app yet._
+```json
+{
+ "id": 1,
+ "text": "Waiting 2 s",
+ "type": "SPINNER",
+ "action": "show",
+ "parent": null
+}
+```
+
+```json
+{
+ "id": 3,
+ "type": "SPINNER",
+ "action": "hide",
+ "parent": 2
+}
+```

@@ -1,0 +1,265 @@
+{
+ "actions": [
+  {
+   "id": 1,
+   "label": "Icon onClick",
+   "steps": [
+    {
+     "id": 1,
+     "notificationType": "SUCCESS",
+     "parent": null,
+     "text": "Icon clicked",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "notificationType": "SUCCESS",
+     "parent": null,
+     "text": "Button clicked",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "label": "menu1",
+   "steps": [
+    {
+     "id": 1,
+     "notificationType": "SUCCESS",
+     "parent": null,
+     "text": "Hello from the menu",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "label": "menu2",
+   "steps": [
+    {
+     "destination": "page",
+     "id": 1,
+     "page": 100865,
+     "parent": null,
+     "type": "NAVIGATE"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "label": "Get a quote",
+   "steps": [
+    {
+     "destination": "page",
+     "id": 1,
+     "page": 100868,
+     "parent": null,
+     "type": "NAVIGATE"
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Content blocks</h1><p>One example of each content block. Fictional data.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 2,
+   "label": "Small blocks",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Text",
+   "fillRemainingSpace": true,
+   "fontSize": 16,
+   "fontWeight": 400,
+   "id": 3,
+   "isMarkdown": true,
+   "label": "Text",
+   "layoutParent": 2,
+   "rowSpan": 1,
+   "text": "Plain text block, **markdown** on."
+  },
+  {
+   "clickAction": 1,
+   "color": "#2339D6",
+   "columnSpan": 1,
+   "componentId": "Icon",
+   "fillRemainingSpace": true,
+   "icon": "FiStar",
+   "id": 4,
+   "label": "Icon",
+   "layoutParent": 2,
+   "rowSpan": 1,
+   "size": 32
+  },
+  {
+   "clickAction": 2,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "icon": "FiArrowRight",
+   "id": 5,
+   "label": "Button",
+   "layoutParent": 2,
+   "rowSpan": 1,
+   "text": "Primary button",
+   "type": "primary"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Menu",
+   "fillRemainingSpace": true,
+   "icon": "FiMoreHorizontal",
+   "id": 6,
+   "items": [
+    {
+     "clickAction": 3,
+     "icon": "FiSmile",
+     "id": 1,
+     "label": "Say hello"
+    },
+    {
+     "clickAction": 4,
+     "icon": "FiFolder",
+     "id": 2,
+     "label": "Go to projects"
+    }
+   ],
+   "label": "Menu",
+   "layoutParent": 2,
+   "rowSpan": 1
+  },
+  {
+   "actions": [
+    {
+     "label": "Get a quote",
+     "value": 5
+    }
+   ],
+   "columnSpan": 4,
+   "componentId": "TextButtonRow",
+   "id": 7,
+   "label": "TextButtonRow",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "text": "Need a quote for your website?"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 8,
+   "label": "Media",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "borderRadius": 8,
+   "columnSpan": 1,
+   "componentId": "Image",
+   "fillRemainingSpace": true,
+   "height": 220,
+   "id": 9,
+   "label": "Image",
+   "layoutParent": 8,
+   "objectFit": "cover",
+   "rowSpan": 1,
+   "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Video",
+   "fillRemainingSpace": true,
+   "height": 220,
+   "id": 10,
+   "label": "Video",
+   "layoutParent": 8,
+   "rowSpan": 1,
+   "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Iframe",
+   "height": 200,
+   "id": 11,
+   "label": "Iframe",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "url": "https://example.com"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Progress",
+   "id": 12,
+   "label": "Progress",
+   "layoutParent": null,
+   "orientation": "responsive",
+   "rowSpan": 1,
+   "steps": [
+    {
+     "description": "Scope agreed",
+     "id": 1,
+     "label": "Brief"
+    },
+    {
+     "description": "Mock-ups",
+     "id": 2,
+     "label": "Design"
+    },
+    {
+     "description": "Development",
+     "id": 3,
+     "label": "Build"
+    },
+    {
+     "description": "Go live",
+     "id": 4,
+     "label": "Launch"
+    }
+   ]
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Placeholder",
+   "height": 40,
+   "id": 13,
+   "label": "Placeholder",
+   "layoutParent": null,
+   "rowSpan": 1
+  }
+ ],
+ "customCss": {
+  "root": "padding: 30px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 30px;"
+ },
+ "deleted_at": null,
+ "id": 100869,
+ "name": "Gallery: content",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": false,
+ "route": "gallery-content"
+}

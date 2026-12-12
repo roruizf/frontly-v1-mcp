@@ -24,9 +24,9 @@
 
 ```json
 {
- "id": 7,
+ "id": 2,
  "gap": 20,
- "label": "Projects and budget",
+ "label": "Row with two columns",
  "rowSpan": 1,
  "flexWrap": false,
  "columnSpan": 4,
@@ -39,9 +39,9 @@
 
 ```json
 {
- "id": 2,
+ "id": 5,
  "gap": 20,
- "label": "KPIs",
+ "label": "Timeline and detail",
  "rowSpan": 1,
  "flexWrap": false,
  "columnSpan": 4,

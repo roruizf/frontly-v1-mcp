@@ -30,6 +30,7 @@ usage: frontly [-h] [--app APP] command ...
 | [`block-remove`](#block-remove) | remove a block (and its children) |
 | [`theme-apply`](#theme-apply) | apply a theme to a page |
 | [`app-settings`](#app-settings) | partial app settings update (JSON or @file) |
+| [`navigation`](#navigation) | navigation bar: page order and hidden pages (ids, routes or names, comma-separated) |
 | [`backup`](#backup) | back up the current app |
 | [`backup-all`](#backup-all) | back up all apps |
 | [`backups`](#backups) | list local backups |
@@ -294,6 +295,22 @@ frontly app-settings [-h] [--yes] changes
 | Argument | Help | Default |
 |---|---|---|
 | `changes` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## navigation
+
+navigation bar: page order and hidden pages (ids, routes or names, comma-separated)
+
+```text
+frontly navigation [-h] [--order ORDER] [--hidden HIDDEN]
+                          [--type {header,sidebar}] [--yes]
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `--order` |  | `` |
+| `--hidden` |  |  |
+| `--type` |  |  |
 | `--yes` | really write (otherwise dry run) |  |
 
 ## backup

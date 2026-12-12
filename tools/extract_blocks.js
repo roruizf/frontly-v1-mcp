@@ -30,7 +30,10 @@ const helpers = {
   Le: { Z: (o, k, v) => ((o[k] = v), o) },
   b: { Z: (a) => Array.from(a || []) },
   p: { Z: (a) => a },
-  ru: new Proxy({}, { get: () => () => undefined }),
+  ru: new Proxy({
+    // lodash get with default: lets step definitions such as GOOGLE call .map() on a missing value
+    get: (o, path, d) => { let v = o; for (const k of String(path).split(".")) { v = v == null ? undefined : v[k]; } return v === undefined ? d : v; },
+  }, { get: (t, k) => t[k] || (() => undefined) }),
   of: { jsx: () => null, jsxs: () => null, Fragment: null },
 };
 const ctx = vm.createContext({ ...helpers, console, Object, Array, JSON, Math, Number, String, Boolean, Date, RegExp, Error, Symbol, Map: globalThis.Map, Set });
@@ -81,7 +84,7 @@ const props = (res) => (Array.isArray(res) ? res : []).filter((r) => r && typeof
   return o;
 });
 const actions = {};
-const reStep = /[,;{}]([A-Za-z$_]{2,4})=function\([\w,]*\)\{(?:var [^;]{0,600};)?return\{label:"[^"]*",[^]{0,500}?type:"([A-Z_]+)"/g;
+const reStep = /[,;{}]([A-Za-z$_]{2,4})=function\([\w,]*\)\{(?:var [^;]{0,600};)?return ?(?:[^]{0,700}?\],)?\{label:"[^"]*",[^]{0,500}?type:"([A-Z_]+)"/g;
 let m;
 const argStub = new Proxy([], { get: (t, k) => (k in Array.prototype ? t[k].bind(t) : k === "length" ? 0 : k === Symbol.toPrimitive ? () => "" : argStub) });
 while ((m = reStep.exec(src))) {
@@ -91,7 +94,7 @@ while ((m = reStep.exec(src))) {
   try {
     let r;
     for (let i = 0; i < 50; i++) {
-      try { r = ctx[fname](argStub, argStub); break; }
+      try { r = ctx[fname](...Array(8).fill(argStub)); break; }
       catch (e) { const mm = /^(\S+) is not defined/.exec(e.message); if (!mm || state[mm[1]]) throw e; define(mm[1]); }
     }
     actions[type] = { label: r.label, description: r.description, category: r.category, fields: props(r.fields || r.resources) };

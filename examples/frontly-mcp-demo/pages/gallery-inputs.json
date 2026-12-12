@@ -1,0 +1,183 @@
+{
+ "actions": [
+  {
+   "id": 1,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "notificationType": "SUCCESS",
+     "parent": null,
+     "text": "{{ form.city }} / {{ form.service }} / {{ form.urgent }} / {{ form.notes }}",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "blocks": [
+      50
+     ],
+     "id": 1,
+     "parent": null,
+     "type": "FORM_VALUES",
+     "values": [
+      {
+       "id": 1,
+       "key": "city",
+       "value": "Valparaiso"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "showFieldErrors": true,
+     "type": "FORM_VALIDATION"
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Standalone inputs</h1><p>Inputs outside a form. Their values are read as form.key inside double braces.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 2,
+   "label": "Inputs",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Input",
+   "fillRemainingSpace": true,
+   "id": 50,
+   "key": "city",
+   "label": "Input",
+   "layoutParent": 2,
+   "placeholder": "City",
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Select",
+   "fillRemainingSpace": true,
+   "id": 51,
+   "key": "service",
+   "label": "Select",
+   "layoutParent": 2,
+   "options": [
+    {
+     "label": "Website",
+     "value": "Website"
+    },
+    {
+     "label": "Online store",
+     "value": "Online store"
+    },
+    {
+     "label": "Branding",
+     "value": "Branding"
+    }
+   ],
+   "rowSpan": 1,
+   "selectText": "Choose a service"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Switch",
+   "fillRemainingSpace": true,
+   "id": 52,
+   "key": "urgent",
+   "label": "Switch",
+   "layoutParent": 2,
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "TextArea",
+   "id": 53,
+   "key": "notes",
+   "label": "TextArea",
+   "layoutParent": null,
+   "placeholder": "Notes",
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 54,
+   "label": "Input actions",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "clickAction": 1,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 55,
+   "layoutParent": 54,
+   "rowSpan": 1,
+   "text": "Show input values",
+   "type": "primary"
+  },
+  {
+   "clickAction": 2,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 56,
+   "layoutParent": 54,
+   "rowSpan": 1,
+   "text": "Set input values (FORM_VALUES)",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 3,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 57,
+   "layoutParent": 54,
+   "rowSpan": 1,
+   "text": "Validate (FORM_VALIDATION)",
+   "type": "secondary"
+  }
+ ],
+ "customCss": {
+  "root": "padding: 30px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 30px;"
+ },
+ "deleted_at": null,
+ "id": 100872,
+ "name": "Gallery: inputs",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": false,
+ "route": "gallery-inputs"
+}

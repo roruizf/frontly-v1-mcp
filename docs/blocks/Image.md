@@ -16,4 +16,18 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 9,
+ "url": "https://images.unsplash.com/photo-1497366216548-37526070297c",
+ "label": "Image",
+ "height": 220,
+ "rowSpan": 1,
+ "objectFit": "cover",
+ "columnSpan": 1,
+ "componentId": "Image",
+ "borderRadius": 8,
+ "layoutParent": 8,
+ "fillRemainingSpace": true
+}
+```

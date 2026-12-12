@@ -19,4 +19,28 @@ Fields common to every step: `id`, `type`, `parent` (id of the previous step or 
 
 ## Real examples
 
-_No example in the demo app yet._
+```json
+{
+ "id": 1,
+ "url": "https://example.com/hook",
+ "body": [
+  {
+   "id": 1,
+   "key": "project",
+   "value": "P-101"
+  }
+ ],
+ "type": "WEBHOOK",
+ "method": "POST",
+ "parent": null,
+ "headers": [
+  {
+   "id": 1,
+   "key": "X-Demo",
+   "value": "1"
+  }
+ ],
+ "runLocation": "backEnd",
+ "waitForResponse": true
+}
+```

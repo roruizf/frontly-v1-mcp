@@ -40,6 +40,7 @@ def _known_props(component: str) -> set[str]:
     return {p.get("id") or p.get("key") for p in props} | COMMON_PROPS
 
 
+INCREMENT_PIPE_RE = re.compile(r"\|\s*(increment|decrement)\b")
 CELL_RE = re.compile(r"^[A-Z]{1,3}[1-9][0-9]*$")
 FIELD_TYPES = {"Input", "Select", "Switch", "Checkbox", "DateTimePicker", "TextArea", "Hidden", "MultiSelect",
                "ImageUpload", "FileUpload", "Signature"}
@@ -150,6 +151,14 @@ def validate_page(page: dict, config: dict | None = None) -> tuple[list[str], li
             v = b.get(ref)
             if isinstance(v, int) and v not in action_ids:
                 errs.append(f"{tag}: {ref}={v} does not point to any action in page.actions")
+        # Menu items and TextButtonRow buttons point to page actions too (TextButtonRow shows the action's label)
+        for it in (b.get("items") or []) if comp == "Menu" else []:
+            if isinstance(it, dict) and isinstance(it.get("clickAction"), int) and it["clickAction"] not in action_ids:
+                errs.append(f"{tag}: menu item {it.get('label')!r} clickAction={it['clickAction']} is not an action")
+        for it in (b.get("actions") or []) if comp == "TextButtonRow" else []:
+            if isinstance(it, dict) and it.get("value") not in action_ids:
+                errs.append(f"{tag}: button value={it.get('value')!r} is not an action id (the button text is "
+                            "that action's label)")
         if catalog().get("blocks", {}).get(comp, {}).get("properties"):
             unknown = sorted(set(b) - _known_props(comp))
             if unknown:
@@ -206,4 +215,14 @@ def validate_page(page: dict, config: dict | None = None) -> tuple[list[str], li
             if config is not None and t == "GOOGLE" and s.get("spreadsheet") is not None \
                     and s["spreadsheet"] not in sources:
                 errs.append(f"{tag}: spreadsheet={s['spreadsheet']} is not a data source of the app")
+            if t == "MODAL" and s.get("action", "show") == "show":
+                cbs = {c.get("id") for c in (config or {}).get("custom_blocks") or []}
+                if not s.get("blockId"):
+                    errs.append(f"{tag}: a MODAL shows a custom block: set blockId (app custom_blocks)")
+                elif config is not None and s["blockId"] not in cbs:
+                    warns.append(f"{tag}: blockId={s['blockId']} is not a custom block of the app")
+            if t == "FORM_VALUES" and not s.get("clear") and not s.get("blocks"):
+                warns.append(f"{tag}: FORM_VALUES needs blocks=[ids of the Form or input blocks] to set values")
+            if INCREMENT_PIPE_RE.search(json.dumps(s)):
+                warns.append(f"{tag}: '| increment' is not Frontly syntax; write {{{{ localState.n.increment.1 }}}}")
     return errs, warns

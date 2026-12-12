@@ -13,4 +13,32 @@ Fields common to every step: `id`, `type`, `parent` (id of the previous step or 
 
 ## Real examples
 
-_No example in the demo app yet._
+```json
+{
+ "id": 1,
+ "type": "LOCAL_STATE",
+ "parent": null,
+ "values": [
+  {
+   "id": 1,
+   "key": "counter",
+   "value": "{{ localState.counter.increment.1 }}"
+  }
+ ]
+}
+```
+
+```json
+{
+ "id": 2,
+ "type": "LOCAL_STATE",
+ "parent": 1,
+ "values": [
+  {
+   "id": 1,
+   "key": "list",
+   "value": "{{ step.1 }}"
+  }
+ ]
+}
+```

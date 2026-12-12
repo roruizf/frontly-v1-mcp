@@ -11,4 +11,16 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 10,
+ "url": "https://www.youtube.com/watch",
+ "label": "Video",
+ "height": 220,
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "componentId": "Video",
+ "layoutParent": 8,
+ "fillRemainingSpace": true
+}
+```

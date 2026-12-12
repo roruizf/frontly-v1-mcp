@@ -479,3 +479,50 @@ def test_public_page_warns_about_private_data_source(env):
     f._invalidate(1)
     _, warns = f.validate_page(page, 1)
     assert not any("signed-out" in w for w in warns)
+
+
+def test_shorthand_keeps_native_fields_and_columns():
+    from frontly.shorthand import expand_block
+    grid = {"componentId": "Grid", "spreadsheet": 10, "fields": [{"key": "name", "fontStyle": "headingMd"}]}
+    kanban = {"componentId": "Kanban", "spreadsheet": 10, "columnKey": "status",
+              "columns": [{"label": "To do", "value": "To do"}]}
+    assert expand_block(grid, None)["fields"] == grid["fields"]
+    assert "fieldData" not in expand_block(grid, None)
+    assert expand_block(kanban, None)["columns"] == kanban["columns"]
+    assert "columnData" in expand_block({"componentId": "Table", "columns": ["name"]}, None)
+
+
+def test_set_navigation_writes_page_order(env):
+    f, srv, _ = env
+    srv.cfg["app"]["navigation"] = {"type": "header", "backgroundColor": "#123456",
+                                    "pageOptions": [{"value": 100, "hidePage": False}]}
+    f.create_page(1, "Secret", "secret")
+    dry = f.set_navigation(1, order=["secret"], hidden=["secret"], dry_run=True)
+    assert srv.count("POST", "/app_settings/") == 0
+    nav = dry["navigation"]
+    assert [o["value"] for o in nav["pageOrder"]] == [200, 100]
+    assert nav["pageOrder"][0]["hidePage"] is True and nav["pageOrder"][1]["hidePage"] is False
+    assert "pageOptions" not in nav and nav["backgroundColor"] == "#123456"
+    f.set_navigation(1, order=["secret"], hidden=["secret"])
+    f.set_navigation(1, order=["home"], nav_type="sidebar")
+    saved = srv.cfg["app"]["navigation"]
+    assert saved["type"] == "sidebar" and [o["value"] for o in saved["pageOrder"]] == [100, 200]
+    assert saved["pageOrder"][1]["hidePage"] is True  # hidden=None keeps the previous flags
+    with pytest.raises(FrontlyError):
+        f.set_navigation(1, order=["nope"], dry_run=True)
+
+
+def test_validator_modal_form_values_menu_rules():
+    from frontly.validate import validate_page
+    page = {"id": 1, "name": "x", "route": "x", "blocks": [
+        {"id": 1, "componentId": "Menu", "items": [{"id": 1, "label": "a", "clickAction": 9}]},
+        {"id": 2, "componentId": "TextButtonRow", "actions": [{"value": 8, "label": "b"}]}],
+        "actions": [{"id": 1, "steps": [
+            {"id": 1, "type": "MODAL", "action": "show"},
+            {"id": 2, "type": "FORM_VALUES", "values": [], "parent": 1},
+            {"id": 3, "type": "LOCAL_STATE", "values": [{"key": "n", "value": "{{ localState.n | increment 1 }}"}],
+             "parent": 2}]}]}
+    errs, warns = validate_page(page, {"spreadsheets": [], "pages": [], "custom_blocks": []})
+    text = " ".join(errs + warns)
+    assert "menu item" in text and "button value=8" in text and "set blockId" in text
+    assert "FORM_VALUES needs blocks" in text and "increment.1" in text

@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>AI blocks</h1><p>Need the app's AI settings; configured here for reference.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "AIBlock",
+   "id": 2,
+   "label": "AIBlock: ask about projects",
+   "layoutParent": null,
+   "maxCharacters": 2000,
+   "rowSpan": 1,
+   "spreadsheet": 114984,
+   "submitButtonText": "Ask"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "SmartBlock",
+   "id": 3,
+   "label": "SmartBlock: ask about tasks",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "spreadsheet": 114985,
+   "submitButtonText": "Ask"
+  },
+  {
+   "assistantName": "Northwind assistant",
+   "columnSpan": 4,
+   "componentId": "Chatbot",
+   "id": 4,
+   "initialMessage": "Hi! Ask me about our services.",
+   "label": "Chatbot",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "systemPrompt": "You answer questions about Northwind Studio's services. Fictional company."
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Custom",
+   "id": 5,
+   "label": "Custom",
+   "layoutParent": null,
+   "rowSpan": 1
+  }
+ ],
+ "customCss": {
+  "root": "padding: 30px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 30px;"
+ },
+ "deleted_at": null,
+ "id": 100873,
+ "name": "Gallery: AI",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": true,
+ "route": "gallery-ai"
+}

@@ -4055,8 +4055,109 @@
     }
    ]
   },
+  "OPEN_AI": {
+   "label": "AI Request",
+   "description": "Trigger a request to an AI service like OpenAI or Claude",
+   "category": "ai",
+   "fields": [
+    {
+     "id": "prompt",
+     "label": "Prompt",
+     "componentId": "TextArea"
+    },
+    {
+     "id": "model",
+     "label": "Model",
+     "componentId": "OpenAiModelSelect"
+    },
+    {
+     "id": "responseType",
+     "label": "Response Type",
+     "componentId": "Select",
+     "defaultValue": "text",
+     "hint": "Choose the type of response formatting to expect from the AI.",
+     "options": [
+      "text",
+      "object"
+     ]
+    },
+    {
+     "id": "objectSchema",
+     "label": "Response Object Fields",
+     "componentId": "KeyValuePairs",
+     "hint": "Define custom fields for the AI to respond with, which can be used in the next steps",
+     "showIf": "\"object\"===(0,ru.get)(t,\"responseType\",\"text\")"
+    },
+    {
+     "id": "examples",
+     "label": "Training Examples",
+     "componentId": "MultiForm"
+    }
+   ]
+  },
   "GOOGLE": {
-   "error": "Cannot read properties of undefined (reading 'find')"
+   "label": "Data Source Request",
+   "description": "Create, update or delete a Data Source row",
+   "category": "data",
+   "fields": [
+    {
+     "id": "spreadsheet",
+     "section": "dataSource",
+     "componentId": "SpreadsheetSelect",
+     "sectionHint": "Select the spreadsheet used to populate this Block with data",
+     "wizard": true
+    },
+    {
+     "id": "actionType",
+     "label": "Action Type",
+     "componentId": "Select",
+     "defaultValue": "create",
+     "options": [
+      "get",
+      "create",
+      "edit",
+      "delete"
+     ],
+     "showIf": "t.spreadsheet"
+    },
+    {
+     "id": "rowId",
+     "label": "Row ID",
+     "componentId": "DynamicString",
+     "hint": "The frontly_id of the row to update",
+     "showIf": "[\"get\",\"edit\",\"delete\"].includes((0,ru.get)(t,\"actionType\",\"create\"))"
+    },
+    {
+     "id": "rowIdColumn",
+     "label": "Row Column",
+     "componentId": "Select",
+     "defaultValue": "frontly_id",
+     "hint": "The column to use in the row finding condition. Defaults to frontly_id.",
+     "options": [],
+     "showIf": "!s&&[\"get\",\"edit\",\"delete\"].includes((0,ru.get)(t,\"actionType\",\"create\"))"
+    },
+    {
+     "id": "formData",
+     "section": "requestFields",
+     "componentId": "GoogleForm",
+     "hint": "Enter the values to submit to the Google Sheet row. Empty values will be omitted.",
+     "showIf": "t.spreadsheet&&[\"edit\",\"create\"].includes((0,ru.get)(t,\"actionType\",\"create\"))"
+    },
+    {
+     "id": "disableSuccessNotification",
+     "label": "Disable Success Notification",
+     "componentId": "Switch",
+     "hint": "Disable the success notification popup",
+     "showIf": "![\"get\"].includes((0,ru.get)(t,\"actionType\",\"create\"))"
+    },
+    {
+     "id": "successNotificationText",
+     "label": "Success Notification Text",
+     "componentId": "DynamicString",
+     "hint": "Disable the success notification popup",
+     "showIf": "!t.disableSuccessNotification&&![\"get\"].includes((0,ru.get)(t,\"actionType\",\"create\"))"
+    }
+   ]
   },
   "NAVIGATE": {
    "label": "Navigate To Page",
@@ -4226,7 +4327,31 @@
    ]
   },
   "CSV_DOWNLOAD": {
-   "error": "Cannot read properties of undefined (reading 'find')"
+   "label": "CSV Download",
+   "description": "Download the data from an active block as a CSV file",
+   "category": "other",
+   "fields": [
+    {
+     "id": "block",
+     "label": "Block",
+     "componentId": "Select",
+     "hint": "Select the block to download the data from",
+     "options": []
+    },
+    {
+     "id": "fileName",
+     "label": "File Name",
+     "componentId": "Input",
+     "hint": "The name of the file to download. Defaults to 'data'. Don't include the .csv extension in the filename."
+    },
+    {
+     "id": "headers",
+     "label": "Columns",
+     "componentId": "MultiSelect",
+     "hint": "The columns to include in the CSV download. Leave empty to include all columns.",
+     "options": []
+    }
+   ]
   },
   "ZAPIER": {
    "label": "Zapier Trigger",

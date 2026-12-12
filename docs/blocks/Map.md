@@ -32,4 +32,18 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 10,
+ "label": "Map (needs latitude/longitude columns)",
+ "height": 300,
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "showCreate": false,
+ "componentId": "Map",
+ "spreadsheet": 114983,
+ "layoutParent": 8,
+ "recordClickAction": "none",
+ "fillRemainingSpace": true
+}
+```

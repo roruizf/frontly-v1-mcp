@@ -83,10 +83,13 @@ nav:
   - Examples:
       - Client portal (demo app): examples/client-portal.md
       - Public quote calculator: examples/quote-calculator.md
+      - Gallery of every block and step: examples/gallery.md
   - Reference:
       - reference/mcp-tools.md
       - reference/cli.md
       - Page and block format: BLOCKS.md
+      - Templating: reference/templating.md
+      - Coverage of Frontly V1: reference/coverage.md
       - Block catalog: blocks/README.md
       - Internal API: API.md
       - reference/troubleshooting.md

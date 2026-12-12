@@ -15,6 +15,16 @@ Fields common to every step: `id`, `type`, `parent` (id of the previous step or 
 
 ```json
 {
+ "id": 1,
+ "text": "{{ form.city }} / {{ form.service }} / {{ form.urgent }} / {{ form.notes }}",
+ "type": "NOTIFICATION",
+ "parent": null,
+ "notificationType": "SUCCESS"
+}
+```
+
+```json
+{
  "id": 2,
  "text": "Thanks! We saved your quote and will be in touch.",
  "type": "NOTIFICATION",

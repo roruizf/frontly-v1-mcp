@@ -14,4 +14,15 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 52,
+ "key": "urgent",
+ "label": "Switch",
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "componentId": "Switch",
+ "layoutParent": 2,
+ "fillRemainingSpace": true
+}
+```

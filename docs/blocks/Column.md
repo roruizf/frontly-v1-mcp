@@ -21,4 +21,34 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 3,
+ "gap": 10,
+ "label": "Column A",
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "componentId": "Column",
+ "layoutParent": 2,
+ "backgroundColor": "#F3F5FF",
+ "verticalAlignment": "flex-start",
+ "fillRemainingSpace": true,
+ "horizontalAlignment": "flex-start"
+}
+```
+
+```json
+{
+ "id": 6,
+ "gap": 10,
+ "label": "Column B",
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "componentId": "Column",
+ "layoutParent": 2,
+ "backgroundColor": "#FFF7E6",
+ "verticalAlignment": "flex-start",
+ "fillRemainingSpace": true,
+ "horizontalAlignment": "flex-start"
+}
+```

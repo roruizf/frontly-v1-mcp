@@ -19,4 +19,16 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 50,
+ "key": "city",
+ "label": "Input",
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "componentId": "Input",
+ "placeholder": "City",
+ "layoutParent": 2,
+ "fillRemainingSpace": true
+}
+```

@@ -14,4 +14,18 @@ Fields common to every step: `id`, `type`, `parent` (id of the previous step or 
 
 ## Real examples
 
-_No example in the demo app yet._
+```json
+{
+ "id": 1,
+ "type": "ZAPIER",
+ "parent": null,
+ "values": [
+  {
+   "id": 1,
+   "key": "project",
+   "value": "P-101"
+  }
+ ],
+ "webhookUrl": "<hidden>"
+}
+```

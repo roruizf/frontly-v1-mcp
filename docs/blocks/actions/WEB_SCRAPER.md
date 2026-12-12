@@ -12,4 +12,11 @@ Fields common to every step: `id`, `type`, `parent` (id of the previous step or 
 
 ## Real examples
 
-_No example in the demo app yet._
+```json
+{
+ "id": 1,
+ "url": "https://example.com",
+ "type": "WEB_SCRAPER",
+ "parent": null
+}
+```

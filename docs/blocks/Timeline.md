@@ -18,4 +18,19 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 6,
+ "label": "Timeline",
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "componentId": "Timeline",
+ "leftContent": "Start",
+ "spreadsheet": 114984,
+ "layoutParent": 5,
+ "rightContent": "Project",
+ "sortingColumn": "Start",
+ "sortingDirection": "asc",
+ "fillRemainingSpace": true
+}
+```

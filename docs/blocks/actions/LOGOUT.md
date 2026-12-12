@@ -10,4 +10,10 @@ _Could not be extracted from the bundle; use the real examples._
 
 ## Real examples
 
-_No example in the demo app yet._
+```json
+{
+ "id": 1,
+ "type": "LOGOUT",
+ "parent": null
+}
+```

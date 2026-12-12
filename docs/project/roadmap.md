@@ -6,9 +6,9 @@ Complete for the way it has been used: build and change pages (Google Sheets dat
 quote calculators), themes, backups and rollback, row tools with type checks, field rules, the visitor test on
 desktop and phone, apps as code, write limits. Two real apps were built with it.
 
-**Not yet complete as a map of Frontly V1.** Out of 34 block types and 24 action steps in the editor, about 10
-blocks and 4 steps have been used on live pages. Users and sign-in, user groups and page access, navigation,
-data sources other than Google Sheets, payments and most integrations have not been checked.
+**Mapped in Phase 10** ([coverage](../reference/coverage.md)): all 34 block types and 25 action steps have a live
+example; 125 features have a status. The main gaps are users and access (groups, page access, sign-up settings,
+user fields), relations, Frontly DB, custom variables and content library, translations and display conditions.
 
 ## Plan
 

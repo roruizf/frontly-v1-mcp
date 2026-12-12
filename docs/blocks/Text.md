@@ -17,4 +17,31 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 2,
+ "text": "Local state: {{ localState.counter || 0 }} · list: {{ localState.list }} · cookie: {{ cookies.gallery_demo }}",
+ "label": "Local state",
+ "rowSpan": 1,
+ "fontSize": 16,
+ "columnSpan": 4,
+ "componentId": "Text",
+ "layoutParent": null
+}
+```
+
+```json
+{
+ "id": 3,
+ "text": "Plain text block, **markdown** on.",
+ "label": "Text",
+ "rowSpan": 1,
+ "fontSize": 16,
+ "columnSpan": 1,
+ "fontWeight": 400,
+ "isMarkdown": true,
+ "componentId": "Text",
+ "layoutParent": 2,
+ "fillRemainingSpace": true
+}
+```

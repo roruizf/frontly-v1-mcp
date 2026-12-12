@@ -12,4 +12,11 @@ Fields common to every step: `id`, `type`, `parent` (id of the previous step or 
 
 ## Real examples
 
-_No example in the demo app yet._
+```json
+{
+ "id": 2,
+ "type": "TIME_DELAY",
+ "parent": 1,
+ "seconds": 2
+}
+```

@@ -51,6 +51,63 @@
  "name": "Frontly MCP Demo – Northwind Client Portal",
  "navigation": {
   "backgroundColor": "#2339D6",
+  "pageOrder": [
+   {
+    "hidePage": false,
+    "label": "Projects",
+    "value": 100865
+   },
+   {
+    "hidePage": false,
+    "label": "Tasks",
+    "value": 100866
+   },
+   {
+    "hidePage": false,
+    "label": "Request a project",
+    "value": 100867
+   },
+   {
+    "hidePage": false,
+    "label": "Get a quote",
+    "value": 100868
+   },
+   {
+    "hidePage": true,
+    "label": "Gallery: actions",
+    "value": 100874
+   },
+   {
+    "hidePage": true,
+    "label": "Gallery: AI",
+    "value": 100873
+   },
+   {
+    "hidePage": true,
+    "label": "Gallery: content",
+    "value": 100869
+   },
+   {
+    "hidePage": true,
+    "label": "Gallery: data",
+    "value": 100871
+   },
+   {
+    "hidePage": true,
+    "label": "Gallery: inputs",
+    "value": 100872
+   },
+   {
+    "hidePage": true,
+    "label": "Gallery: integrations",
+    "value": 100875
+   },
+   {
+    "hidePage": true,
+    "label": "Gallery: layout",
+    "value": 100870
+   }
+  ],
   "textColor": "light",
   "type": "header"
  },
@@ -82,7 +139,7 @@
  "timezone": "",
  "total_asset_storage": 0,
  "translations": null,
- "updated_date": "2026-12-12 14:17:47.647992+00:00",
+ "updated_date": "2026-12-12 14:52:44.953474+00:00",
  "user_groups": null,
  "user_login_action": null,
  "user_schema": null,

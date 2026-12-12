@@ -40,4 +40,51 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 3,
+ "label": "Kanban",
+ "fields": [
+  {
+   "id": 1,
+   "key": "Task",
+   "fontStyle": "headingSm"
+  },
+  {
+   "id": 2,
+   "key": "Owner",
+   "fontStyle": "bodySm"
+  }
+ ],
+ "columns": [
+  {
+   "id": 1,
+   "label": "To do",
+   "value": "To do"
+  },
+  {
+   "id": 2,
+   "label": "In progress",
+   "value": "In progress"
+  },
+  {
+   "id": 3,
+   "label": "Blocked",
+   "value": "Blocked"
+  },
+  {
+   "id": 4,
+   "label": "Done",
+   "value": "Done"
+  }
+ ],
+ "rowSpan": 1,
+ "columnKey": "Status",
+ "columnSpan": 4,
+ "showCreate": false,
+ "componentId": "Kanban",
+ "spreadsheet": 114985,
+ "layoutParent": null,
+ "recordClickAction": "none"
+}
+```

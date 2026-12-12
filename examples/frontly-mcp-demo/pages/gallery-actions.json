@@ -1,0 +1,528 @@
+{
+ "actions": [
+  {
+   "id": 1,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "notificationType": "SUCCESS",
+     "parent": null,
+     "text": "Hello from a NOTIFICATION step",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "destination": "page",
+     "id": 1,
+     "page": 100865,
+     "parent": null,
+     "type": "NAVIGATE",
+     "urlParams": [
+      {
+       "key": "from",
+       "value": "gallery"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "destination": "url",
+     "externalLink": "https://example.com",
+     "id": 1,
+     "openNewWindow": true,
+     "parent": null,
+     "type": "NAVIGATE"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "type": "LOCAL_STATE",
+     "values": [
+      {
+       "id": 1,
+       "key": "counter",
+       "value": "{{ localState.counter.increment.1 }}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "list": "{{ localState.list }}",
+     "operation": "addToCommaSeparatedString",
+     "parent": null,
+     "type": "LOGIC",
+     "uniqueValues": false,
+     "value": "item"
+    },
+    {
+     "id": 2,
+     "parent": 1,
+     "type": "LOCAL_STATE",
+     "values": [
+      {
+       "id": 1,
+       "key": "list",
+       "value": "{{ step.1 }}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "type": "COPY_TO_CLIPBOARD",
+     "value": "Copied from the gallery"
+    },
+    {
+     "id": 2,
+     "notificationType": "SUCCESS",
+     "parent": 1,
+     "text": "Copied",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "expiryTime": "1",
+     "id": 1,
+     "key": "gallery_demo",
+     "parent": null,
+     "type": "SET_COOKIE",
+     "value": "set"
+    },
+    {
+     "id": 2,
+     "notificationType": "SUCCESS",
+     "parent": 1,
+     "text": "Cookie set",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "action": "show",
+     "id": 1,
+     "parent": null,
+     "text": "Waiting 2 s",
+     "type": "SPINNER"
+    },
+    {
+     "id": 2,
+     "parent": 1,
+     "seconds": 2,
+     "type": "TIME_DELAY"
+    },
+    {
+     "action": "hide",
+     "id": 3,
+     "parent": 2,
+     "type": "SPINNER"
+    },
+    {
+     "id": 4,
+     "notificationType": "SUCCESS",
+     "parent": 3,
+     "text": "Done waiting",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "javascript": "return 6 * 7;",
+     "parent": null,
+     "type": "JAVASCRIPT"
+    },
+    {
+     "id": 2,
+     "notificationType": "SUCCESS",
+     "parent": 1,
+     "text": "JS returned {{ step.1 }}",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "blocks": [
+      900
+     ],
+     "id": 1,
+     "parent": null,
+     "type": "REFRESH_BLOCKS"
+    },
+    {
+     "id": 2,
+     "notificationType": "SUCCESS",
+     "parent": 1,
+     "text": "Refreshed",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "block": 900,
+     "fileName": "clients",
+     "id": 1,
+     "parent": null,
+     "type": "CSV_DOWNLOAD"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "actionType": "get",
+     "disableSuccessNotification": true,
+     "id": 1,
+     "parent": null,
+     "rowId": "1",
+     "spreadsheet": 114983,
+     "type": "GOOGLE"
+    },
+    {
+     "id": 2,
+     "notificationType": "SUCCESS",
+     "parent": 1,
+     "text": "Row 1: {{ step.1.Client }}",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "action": "show",
+     "blockId": 9959,
+     "id": 1,
+     "label": "Gallery modal",
+     "modalStyle": "modal",
+     "parent": null,
+     "type": "MODAL"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "type": "CUSTOM_VARIABLE",
+     "variables": []
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Client-side action steps</h1><p>Each button runs one step type. Safe to click.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Text",
+   "fontSize": 16,
+   "id": 2,
+   "label": "Local state",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "text": "Local state: {{ localState.counter || 0 }} · list: {{ localState.list }} · cookie: {{ cookies.gallery_demo }}"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": true,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 3,
+   "label": "Row 1",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "clickAction": 1,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 4,
+   "layoutParent": 3,
+   "rowSpan": 1,
+   "text": "NOTIFICATION",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 2,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 5,
+   "layoutParent": 3,
+   "rowSpan": 1,
+   "text": "NAVIGATE (page + params)",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 3,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 6,
+   "layoutParent": 3,
+   "rowSpan": 1,
+   "text": "NAVIGATE (url, new window)",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 4,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 7,
+   "layoutParent": 3,
+   "rowSpan": 1,
+   "text": "LOCAL_STATE +1",
+   "type": "secondary"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": true,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 8,
+   "label": "Row 2",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "clickAction": 5,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 9,
+   "layoutParent": 8,
+   "rowSpan": 1,
+   "text": "LOGIC (add to list)",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 6,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 10,
+   "layoutParent": 8,
+   "rowSpan": 1,
+   "text": "COPY_TO_CLIPBOARD",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 7,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 11,
+   "layoutParent": 8,
+   "rowSpan": 1,
+   "text": "SET_COOKIE",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 8,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 12,
+   "layoutParent": 8,
+   "rowSpan": 1,
+   "text": "TIME_DELAY + SPINNER",
+   "type": "secondary"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": true,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 13,
+   "label": "Row 3",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "clickAction": 9,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 14,
+   "layoutParent": 13,
+   "rowSpan": 1,
+   "text": "JAVASCRIPT",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 10,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 15,
+   "layoutParent": 13,
+   "rowSpan": 1,
+   "text": "REFRESH_BLOCKS",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 11,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 16,
+   "layoutParent": 13,
+   "rowSpan": 1,
+   "text": "CSV_DOWNLOAD",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 12,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 17,
+   "layoutParent": 13,
+   "rowSpan": 1,
+   "text": "GOOGLE get row 1",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 13,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 18,
+   "layoutParent": 13,
+   "rowSpan": 1,
+   "text": "MODAL (custom block)",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 14,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 19,
+   "layoutParent": 13,
+   "rowSpan": 1,
+   "text": "CUSTOM_VARIABLE",
+   "type": "secondary"
+  },
+  {
+   "columnData": {
+    "config": {
+     "City": {
+      "active": true
+     },
+     "Client": {
+      "active": true
+     },
+     "Contact": {
+      "active": false
+     },
+     "Email": {
+      "active": false
+     },
+     "Phone": {
+      "active": false
+     },
+     "Since": {
+      "active": true
+     }
+    },
+    "order": [
+     "Client",
+     "City",
+     "Since"
+    ]
+   },
+   "columnSpan": 4,
+   "componentId": "Table",
+   "id": 900,
+   "label": "Clients",
+   "layoutParent": null,
+   "recordClickAction": "none",
+   "resultsPerPage": 5,
+   "rowSpan": 1,
+   "showCreate": false,
+   "spreadsheet": 114983
+  }
+ ],
+ "customCss": {
+  "root": "padding: 30px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 30px;"
+ },
+ "deleted_at": null,
+ "id": 100874,
+ "name": "Gallery: actions",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": false,
+ "route": "gallery-actions"
+}

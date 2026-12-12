@@ -11,4 +11,14 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 9,
+ "label": "Layout",
+ "layout": 8,
+ "rowSpan": 1,
+ "columnSpan": 4,
+ "componentId": "Layout",
+ "layoutParent": null
+}
+```

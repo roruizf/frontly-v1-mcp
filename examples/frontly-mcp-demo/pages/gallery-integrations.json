@@ -1,0 +1,351 @@
+{
+ "actions": [
+  {
+   "id": 1,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "body": "<p>Hello {{ user.first_name }}</p>",
+     "id": 1,
+     "parent": null,
+     "recipientEmails": "{{ user.email }}",
+     "senderName": "Northwind",
+     "subject": "Gallery test",
+     "type": "EMAIL"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "body": [
+      {
+       "id": 1,
+       "key": "project",
+       "value": "P-101"
+      }
+     ],
+     "headers": [
+      {
+       "id": 1,
+       "key": "X-Demo",
+       "value": "1"
+      }
+     ],
+     "id": 1,
+     "method": "POST",
+     "parent": null,
+     "runLocation": "backEnd",
+     "type": "WEBHOOK",
+     "url": "https://example.com/hook",
+     "waitForResponse": true
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "type": "ZAPIER",
+     "values": [
+      {
+       "id": 1,
+       "key": "project",
+       "value": "P-101"
+      }
+     ],
+     "webhookUrl": "https://hooks.zapier.com/hooks/catch/0/demo"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "scenario": null,
+     "type": "MAKE",
+     "values": [
+      {
+       "id": 1,
+       "key": "project",
+       "value": "P-101"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "prompt": "Write a one-line tagline for a web studio.",
+     "responseType": "text",
+     "type": "OPEN_AI"
+    },
+    {
+     "id": 2,
+     "notificationType": "SUCCESS",
+     "parent": 1,
+     "text": "{{ step.1.response }}",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "aiResponseView": true,
+     "dataSource": 114985,
+     "id": 1,
+     "parent": null,
+     "prompt": "Three tasks for a website launch",
+     "type": "AI_GENERATE_RECORDS"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "type": "WEB_SCRAPER",
+     "url": "https://example.com"
+    },
+    {
+     "id": 2,
+     "notificationType": "SUCCESS",
+     "parent": 1,
+     "text": "{{ step.1 }}",
+     "type": "NOTIFICATION"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "type": "UPDATE_USER",
+     "values": [
+      {
+       "id": 1,
+       "key": "first_name",
+       "value": "Demo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "actionType": "create",
+     "formData": {
+      "Status": "To do",
+      "Task": "Gallery test task"
+     },
+     "id": 1,
+     "parent": null,
+     "spreadsheet": 114985,
+     "type": "GOOGLE"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "id": 1,
+     "parent": null,
+     "type": "LOGOUT"
+    }
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Server-side and account steps</h1><p>Configured for reference. Not clicked by the tests: they send e-mails, call external services or change the signed-in user.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": true,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 2,
+   "label": "Integrations",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "clickAction": 1,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 3,
+   "layoutParent": 2,
+   "rowSpan": 1,
+   "text": "EMAIL",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 2,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 4,
+   "layoutParent": 2,
+   "rowSpan": 1,
+   "text": "WEBHOOK",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 3,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 5,
+   "layoutParent": 2,
+   "rowSpan": 1,
+   "text": "ZAPIER",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 4,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 6,
+   "layoutParent": 2,
+   "rowSpan": 1,
+   "text": "MAKE",
+   "type": "secondary"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": true,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 7,
+   "label": "AI",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "clickAction": 5,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 8,
+   "layoutParent": 7,
+   "rowSpan": 1,
+   "text": "OPEN_AI",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 6,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 9,
+   "layoutParent": 7,
+   "rowSpan": 1,
+   "text": "AI_GENERATE_RECORDS",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 7,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 10,
+   "layoutParent": 7,
+   "rowSpan": 1,
+   "text": "WEB_SCRAPER",
+   "type": "secondary"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": true,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 11,
+   "label": "User and data",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "clickAction": 8,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 12,
+   "layoutParent": 11,
+   "rowSpan": 1,
+   "text": "UPDATE_USER",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 9,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 13,
+   "layoutParent": 11,
+   "rowSpan": 1,
+   "text": "GOOGLE create task",
+   "type": "secondary"
+  },
+  {
+   "clickAction": 10,
+   "columnSpan": 1,
+   "componentId": "Button",
+   "fillRemainingSpace": true,
+   "id": 14,
+   "layoutParent": 11,
+   "rowSpan": 1,
+   "text": "LOGOUT",
+   "type": "secondary"
+  }
+ ],
+ "customCss": {
+  "root": "padding: 30px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 30px;"
+ },
+ "deleted_at": null,
+ "id": 100875,
+ "name": "Gallery: integrations",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": true,
+ "route": "gallery-integrations"
+}

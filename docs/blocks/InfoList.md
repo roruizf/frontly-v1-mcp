@@ -17,4 +17,51 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 7,
+ "label": "InfoList (project 2)",
+ "rowId": "2",
+ "rowSpan": 1,
+ "fieldData": {
+  "order": [
+   "Code",
+   "Project",
+   "Client",
+   "Status",
+   "Budget"
+  ],
+  "config": {
+   "Due": {
+    "active": false
+   },
+   "Code": {
+    "active": true
+   },
+   "Start": {
+    "active": false
+   },
+   "Budget": {
+    "active": true
+   },
+   "Client": {
+    "active": true
+   },
+   "Status": {
+    "active": true
+   },
+   "Project": {
+    "active": true
+   },
+   "Progress": {
+    "active": false
+   }
+  }
+ },
+ "columnSpan": 1,
+ "componentId": "InfoList",
+ "spreadsheet": 114984,
+ "layoutParent": 5,
+ "fillRemainingSpace": true
+}
+```

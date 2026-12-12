@@ -8,66 +8,67 @@ Properties common to almost every block: `id`, `componentId`, `label`, `columnSp
 
 | Component | Editor props | Real examples |
 |---|---|---|
-| [AIBlock](AIBlock.md) | 7 | 0 |
-| [Button](Button.md) | 10 | 0 |
-| [Calendar](Calendar.md) | 35 | 0 |
+| [AIBlock](AIBlock.md) | 7 | 1 |
+| [Button](Button.md) | 10 | 28 |
+| [Calendar](Calendar.md) | 35 | 1 |
 | [Chart](Chart.md) | 41 | 1 |
-| [Chart2](Chart2.md) | 26 | 0 |
-| [Chatbot](Chatbot.md) | 11 | 0 |
-| [Column](Column.md) | 12 | 0 |
-| [Custom](Custom.md) | 0 | 0 |
+| [Chart2](Chart2.md) | 26 | 1 |
+| [Chatbot](Chatbot.md) | 11 | 1 |
+| [Column](Column.md) | 12 | 2 |
+| [Custom](Custom.md) | 0 | 1 |
 | [Form](Form.md) | 16 | 1 |
-| [Grid](Grid.md) | 35 | 0 |
-| [Icon](Icon.md) | 4 | 0 |
-| [Iframe](Iframe.md) | 2 | 0 |
-| [Image](Image.md) | 7 | 0 |
-| [InfoList](InfoList.md) | 8 | 0 |
-| [Input](Input.md) | 10 | 0 |
-| [Kanban](Kanban.md) | 31 | 0 |
-| [Layout](Layout.md) | 2 | 0 |
-| [Map](Map.md) | 23 | 0 |
-| [Menu](Menu.md) | 4 | 0 |
-| [Placeholder](Placeholder.md) | 1 | 0 |
-| [Progress](Progress.md) | 3 | 0 |
+| [Grid](Grid.md) | 35 | 1 |
+| [Icon](Icon.md) | 4 | 1 |
+| [Iframe](Iframe.md) | 2 | 1 |
+| [Image](Image.md) | 7 | 1 |
+| [InfoList](InfoList.md) | 8 | 1 |
+| [Input](Input.md) | 10 | 1 |
+| [Kanban](Kanban.md) | 31 | 1 |
+| [Layout](Layout.md) | 2 | 1 |
+| [Map](Map.md) | 23 | 1 |
+| [Menu](Menu.md) | 4 | 1 |
+| [Placeholder](Placeholder.md) | 1 | 1 |
+| [Progress](Progress.md) | 3 | 1 |
 | [QuoteCalculator](QuoteCalculator.md) | 10 | 1 |
-| [RichText](RichText.md) | 1 | 8 |
-| [Row](Row.md) | 13 | 3 |
-| [Select](Select.md) | 10 | 0 |
-| [SmartBlock](SmartBlock.md) | 4 | 0 |
+| [RichText](RichText.md) | 1 | 15 |
+| [Row](Row.md) | 13 | 16 |
+| [Select](Select.md) | 10 | 1 |
+| [SmartBlock](SmartBlock.md) | 4 | 1 |
 | [Stat](Stat.md) | 18 | 8 |
-| [Switch](Switch.md) | 5 | 0 |
-| [Table](Table.md) | 27 | 2 |
-| [Text](Text.md) | 8 | 0 |
-| [TextArea](TextArea.md) | 9 | 0 |
-| [TextButtonRow](TextButtonRow.md) | 2 | 0 |
-| [Timeline](Timeline.md) | 9 | 0 |
-| [Video](Video.md) | 2 | 0 |
+| [Switch](Switch.md) | 5 | 1 |
+| [Table](Table.md) | 27 | 3 |
+| [Text](Text.md) | 8 | 6 |
+| [TextArea](TextArea.md) | 9 | 1 |
+| [TextButtonRow](TextButtonRow.md) | 2 | 1 |
+| [Timeline](Timeline.md) | 9 | 1 |
+| [Video](Video.md) | 2 | 1 |
 
 ## Action steps (`page.actions[].steps[].type`)
 
 | Type | What it does | Fields | Real examples |
 |---|---|---|---|
-| [AI_GENERATE_RECORDS](actions/AI_GENERATE_RECORDS.md) | Generate Records (BETA) | 5 | 0 |
-| [COPY_TO_CLIPBOARD](actions/COPY_TO_CLIPBOARD.md) | Copy to Clipboard | 1 | 0 |
-| [CSV_DOWNLOAD](actions/CSV_DOWNLOAD.md) |  | 0 | 0 |
-| [CUSTOM_VARIABLE](actions/CUSTOM_VARIABLE.md) | Custom Variables | 1 | 0 |
-| [EMAIL](actions/EMAIL.md) | Send Email | 5 | 0 |
-| [FORM_VALIDATION](actions/FORM_VALIDATION.md) | Form Validation | 1 | 0 |
-| [FORM_VALUES](actions/FORM_VALUES.md) | Set Form Values | 3 | 0 |
-| [GOOGLE](actions/GOOGLE.md) |  | 0 | 1 |
-| [JAVASCRIPT](actions/JAVASCRIPT.md) | JavaScript | 1 | 0 |
-| [LOCAL_STATE](actions/LOCAL_STATE.md) | Update Local State | 2 | 0 |
-| [LOGIC](actions/LOGIC.md) | Logic | 1 | 0 |
-| [LOGOUT](actions/LOGOUT.md) | Logout | 0 | 0 |
-| [MAKE](actions/MAKE.md) | 'Make' Scenario | 3 | 0 |
-| [MODAL](actions/MODAL.md) | Modal | 4 | 0 |
-| [NAVIGATE](actions/NAVIGATE.md) | Navigate To Page | 6 | 0 |
-| [NOTIFICATION](actions/NOTIFICATION.md) | Notification | 2 | 1 |
-| [REFRESH_BLOCKS](actions/REFRESH_BLOCKS.md) | Refresh Blocks | 1 | 0 |
-| [SET_COOKIE](actions/SET_COOKIE.md) | Set Browser Cookie | 3 | 0 |
-| [SPINNER](actions/SPINNER.md) | Spinner | 2 | 0 |
-| [TIME_DELAY](actions/TIME_DELAY.md) | Time Delay | 1 | 0 |
-| [UPDATE_USER](actions/UPDATE_USER.md) | Update Active User | 1 | 0 |
-| [WEBHOOK](actions/WEBHOOK.md) | Webhook | 8 | 0 |
-| [WEB_SCRAPER](actions/WEB_SCRAPER.md) | Web Scraper | 1 | 0 |
-| [ZAPIER](actions/ZAPIER.md) | Zapier Trigger | 3 | 0 |
+| [AI_GENERATE_RECORDS](actions/AI_GENERATE_RECORDS.md) | Generate Records (BETA) | 5 | 1 |
+| [COPY_TO_CLIPBOARD](actions/COPY_TO_CLIPBOARD.md) | Copy to Clipboard | 1 | 1 |
+| [CSV_DOWNLOAD](actions/CSV_DOWNLOAD.md) | CSV Download | 3 | 1 |
+| [CUSTOM_VARIABLE](actions/CUSTOM_VARIABLE.md) | Custom Variables | 1 | 1 |
+| [EMAIL](actions/EMAIL.md) | Send Email | 5 | 1 |
+| [FORM_VALIDATION](actions/FORM_VALIDATION.md) | Form Validation | 1 | 1 |
+| [FORM_VALUES](actions/FORM_VALUES.md) | Set Form Values | 3 | 1 |
+| [GOOGLE](actions/GOOGLE.md) | Data Source Request | 7 | 3 |
+| [JAVASCRIPT](actions/JAVASCRIPT.md) | JavaScript | 1 | 1 |
+| [LOCAL_STATE](actions/LOCAL_STATE.md) | Update Local State | 2 | 2 |
+| [LOGIC](actions/LOGIC.md) | Logic | 1 | 1 |
+| [LOGOUT](actions/LOGOUT.md) | Logout | 0 | 1 |
+| [MAKE](actions/MAKE.md) | 'Make' Scenario | 3 | 1 |
+| [MODAL](actions/MODAL.md) | Modal | 4 | 1 |
+| [NAVIGATE](actions/NAVIGATE.md) | Navigate To Page | 6 | 4 |
+| [NOTIFICATION](actions/NOTIFICATION.md) | Notification | 2 | 14 |
+| [OPEN_AI](actions/OPEN_AI.md) | AI Request | 5 | 1 |
+| [REFRESH_BLOCKS](actions/REFRESH_BLOCKS.md) | Refresh Blocks | 1 | 1 |
+| [SET_COOKIE](actions/SET_COOKIE.md) | Set Browser Cookie | 3 | 1 |
+| [SPINNER](actions/SPINNER.md) | Spinner | 2 | 2 |
+| [TIME_DELAY](actions/TIME_DELAY.md) | Time Delay | 1 | 1 |
+| [UPDATE_USER](actions/UPDATE_USER.md) | Update Active User | 1 | 1 |
+| [WEBHOOK](actions/WEBHOOK.md) | Webhook | 8 | 1 |
+| [WEB_SCRAPER](actions/WEB_SCRAPER.md) | Web Scraper | 1 | 1 |
+| [ZAPIER](actions/ZAPIER.md) | Zapier Trigger | 3 | 1 |

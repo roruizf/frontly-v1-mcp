@@ -104,6 +104,9 @@ Read-only research; writes only on the demo app (35173), with backup and dry run
 5. 🛑 **Propose Phase 11** to Roberto: the gaps ranked by how often a real app needs them, each with effort and
    risk. Build nothing big before he chooses.
 
+Status (2026-12-12): steps 1–4 done (coverage page, gallery pages, catalog fix, `set_navigation`, templating
+reference, validator rules; see `docs/PROGRESS.md`). Step 5 is waiting for Roberto.
+
 Done when every row has a status and a source, the site builds (`mkdocs build --strict`), tests pass.
 
 ## Phase 11 — Close the fundamental gaps chosen by Roberto (→ v0.2.0)

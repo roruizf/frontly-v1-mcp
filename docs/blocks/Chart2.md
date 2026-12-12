@@ -35,4 +35,21 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 9,
+ "label": "Chart2 (budget by status)",
+ "rowSpan": 1,
+ "chartType": "bar",
+ "columnSpan": 1,
+ "labelField": "Status",
+ "valueField": "Budget",
+ "componentId": "Chart2",
+ "spreadsheet": 114984,
+ "groupByField": "Status",
+ "layoutParent": 8,
+ "groupByMetric": "sum",
+ "recordClickAction": "none",
+ "fillRemainingSpace": true
+}
+```

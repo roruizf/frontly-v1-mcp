@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Data blocks</h1><p>Projects, tasks and clients of the fictional Northwind Studio.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "badge": "Status",
+   "cardWidth": "250px",
+   "columnSpan": 4,
+   "componentId": "Grid",
+   "fields": [
+    {
+     "fontStyle": "headingMd",
+     "id": 1,
+     "key": "Project"
+    },
+    {
+     "fontStyle": "bodyMd",
+     "id": 2,
+     "key": "Client",
+     "label": "Client"
+    },
+    {
+     "fontStyle": "bodySm",
+     "id": 3,
+     "key": "Due",
+     "label": "Due"
+    }
+   ],
+   "gridMode": "dynamic",
+   "id": 2,
+   "label": "Grid",
+   "layoutParent": null,
+   "recordClickAction": "none",
+   "resultsPerPage": 6,
+   "rowSpan": 1,
+   "showCreate": false,
+   "spreadsheet": 114984
+  },
+  {
+   "columnKey": "Status",
+   "columnSpan": 4,
+   "columns": [
+    {
+     "id": 1,
+     "label": "To do",
+     "value": "To do"
+    },
+    {
+     "id": 2,
+     "label": "In progress",
+     "value": "In progress"
+    },
+    {
+     "id": 3,
+     "label": "Blocked",
+     "value": "Blocked"
+    },
+    {
+     "id": 4,
+     "label": "Done",
+     "value": "Done"
+    }
+   ],
+   "componentId": "Kanban",
+   "fields": [
+    {
+     "fontStyle": "headingSm",
+     "id": 1,
+     "key": "Task"
+    },
+    {
+     "fontStyle": "bodySm",
+     "id": 2,
+     "key": "Owner"
+    }
+   ],
+   "id": 3,
+   "label": "Kanban",
+   "layoutParent": null,
+   "recordClickAction": "none",
+   "rowSpan": 1,
+   "showCreate": false,
+   "spreadsheet": 114985
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Calendar",
+   "endDate": "Due",
+   "eventLabel": "Project",
+   "id": 4,
+   "isPreventPastEvents": false,
+   "label": "Calendar",
+   "layoutParent": null,
+   "recordClickAction": "none",
+   "rowSpan": 1,
+   "showCreate": false,
+   "spreadsheet": 114984,
+   "startDate": "Start",
+   "weekStart": "monday"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 5,
+   "label": "Timeline and detail",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Timeline",
+   "fillRemainingSpace": true,
+   "id": 6,
+   "label": "Timeline",
+   "layoutParent": 5,
+   "leftContent": "Start",
+   "rightContent": "Project",
+   "rowSpan": 1,
+   "sortingColumn": "Start",
+   "sortingDirection": "asc",
+   "spreadsheet": 114984
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "InfoList",
+   "fieldData": {
+    "config": {
+     "Budget": {
+      "active": true
+     },
+     "Client": {
+      "active": true
+     },
+     "Code": {
+      "active": true
+     },
+     "Due": {
+      "active": false
+     },
+     "Progress": {
+      "active": false
+     },
+     "Project": {
+      "active": true
+     },
+     "Start": {
+      "active": false
+     },
+     "Status": {
+      "active": true
+     }
+    },
+    "order": [
+     "Code",
+     "Project",
+     "Client",
+     "Status",
+     "Budget"
+    ]
+   },
+   "fillRemainingSpace": true,
+   "id": 7,
+   "label": "InfoList (project 2)",
+   "layoutParent": 5,
+   "rowId": "2",
+   "rowSpan": 1,
+   "spreadsheet": 114984
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 8,
+   "label": "Chart2 and map",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "chartType": "bar",
+   "columnSpan": 1,
+   "componentId": "Chart2",
+   "fillRemainingSpace": true,
+   "groupByField": "Status",
+   "groupByMetric": "sum",
+   "id": 9,
+   "label": "Chart2 (budget by status)",
+   "labelField": "Status",
+   "layoutParent": 8,
+   "recordClickAction": "none",
+   "rowSpan": 1,
+   "spreadsheet": 114984,
+   "valueField": "Budget"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Map",
+   "fillRemainingSpace": true,
+   "height": 300,
+   "id": 10,
+   "label": "Map (needs latitude/longitude columns)",
+   "layoutParent": 8,
+   "recordClickAction": "none",
+   "rowSpan": 1,
+   "showCreate": false,
+   "spreadsheet": 114983
+  }
+ ],
+ "customCss": {
+  "root": "padding: 30px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 30px;"
+ },
+ "deleted_at": null,
+ "id": 100871,
+ "name": "Gallery: data",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": false,
+ "route": "gallery-data"
+}

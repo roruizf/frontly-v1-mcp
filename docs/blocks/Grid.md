@@ -44,4 +44,39 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 2,
+ "badge": "Status",
+ "label": "Grid",
+ "fields": [
+  {
+   "id": 1,
+   "key": "Project",
+   "fontStyle": "headingMd"
+  },
+  {
+   "id": 2,
+   "key": "Client",
+   "label": "Client",
+   "fontStyle": "bodyMd"
+  },
+  {
+   "id": 3,
+   "key": "Due",
+   "label": "Due",
+   "fontStyle": "bodySm"
+  }
+ ],
+ "rowSpan": 1,
+ "gridMode": "dynamic",
+ "cardWidth": "250px",
+ "columnSpan": 4,
+ "showCreate": false,
+ "componentId": "Grid",
+ "spreadsheet": 114984,
+ "layoutParent": null,
+ "resultsPerPage": 6,
+ "recordClickAction": "none"
+}
+```

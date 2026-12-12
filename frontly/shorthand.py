@@ -7,6 +7,9 @@ Shorthand keys accepted on any block (removed after expansion):
   ``active: false`` (``columnData.order`` alone does not hide anything).
 - ``fields`` (Form, InfoList...) -> ``fieldData`` (same rules).
   Items are a column key or ``{"key": ..., "label": ..., <any per-field config>}``.
+  Not on blocks where the key is a real editor property: ``Grid``/``Kanban``/``Calendar`` ``fields`` are the card
+  fields (``[{"key", "fontStyle", "label"}]``) and ``Kanban`` ``columns`` are the board columns
+  (``[{"label", "value"}]``); those are stored as they are.
 - ``filters`` -> ``hiddenFilters``: ``{"construction_id": "1"}`` or a list of ``{"key", "value", ...}``.
 """
 from __future__ import annotations
@@ -83,10 +86,17 @@ def _expand_filters(filters: Any) -> list[dict]:
     return out
 
 
+def _native_props(component: Any) -> set:
+    from .validate import catalog  # lazy: validate imports nothing from here, but keep the module light
+    props = catalog().get("blocks", {}).get(component, {}).get("properties", [])
+    return {p.get("id") or p.get("key") for p in props}
+
+
 def expand_block(block: dict, config: dict | None) -> dict:
     b = copy.deepcopy(block)
+    native = _native_props(b.get("componentId"))
     for short, full in FIELD_KEY.items():
-        if short in b:
+        if short in b and short not in native:
             items = b.pop(short)
             ds_keys = all_column_keys(config, b.get("spreadsheet")) if config else []
             b[full] = _expand_fields(items, ds_keys, b.get(full))

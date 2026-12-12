@@ -44,4 +44,21 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 4,
+ "label": "Calendar",
+ "endDate": "Due",
+ "rowSpan": 1,
+ "startDate": "Start",
+ "weekStart": "monday",
+ "columnSpan": 4,
+ "eventLabel": "Project",
+ "showCreate": false,
+ "componentId": "Calendar",
+ "spreadsheet": 114984,
+ "layoutParent": null,
+ "recordClickAction": "none",
+ "isPreventPastEvents": false
+}
+```

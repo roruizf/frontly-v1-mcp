@@ -1,0 +1,106 @@
+{
+ "actions": [],
+ "blocks": [
+  {
+   "columnSpan": 4,
+   "componentId": "RichText",
+   "content": "<h1>Layout blocks</h1><p>Row, Column and Layout containers.</p>",
+   "id": 1,
+   "layoutParent": null,
+   "rowSpan": 1
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Row",
+   "flexWrap": false,
+   "gap": 20,
+   "horizontalAlignment": "flex-start",
+   "id": 2,
+   "label": "Row with two columns",
+   "layoutParent": null,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "backgroundColor": "#F3F5FF",
+   "columnSpan": 1,
+   "componentId": "Column",
+   "fillRemainingSpace": true,
+   "gap": 10,
+   "horizontalAlignment": "flex-start",
+   "id": 3,
+   "label": "Column A",
+   "layoutParent": 2,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Text",
+   "fillRemainingSpace": true,
+   "id": 4,
+   "layoutParent": 3,
+   "rowSpan": 1,
+   "text": "Column A, item 1"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Text",
+   "fillRemainingSpace": true,
+   "id": 5,
+   "layoutParent": 3,
+   "rowSpan": 1,
+   "text": "Column A, item 2"
+  },
+  {
+   "backgroundColor": "#FFF7E6",
+   "columnSpan": 1,
+   "componentId": "Column",
+   "fillRemainingSpace": true,
+   "gap": 10,
+   "horizontalAlignment": "flex-start",
+   "id": 6,
+   "label": "Column B",
+   "layoutParent": 2,
+   "rowSpan": 1,
+   "verticalAlignment": "flex-start"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Text",
+   "fillRemainingSpace": true,
+   "id": 7,
+   "layoutParent": 6,
+   "rowSpan": 1,
+   "text": "Column B, item 1"
+  },
+  {
+   "columnSpan": 1,
+   "componentId": "Text",
+   "fillRemainingSpace": true,
+   "id": 8,
+   "layoutParent": 6,
+   "rowSpan": 1,
+   "text": "Column B, item 2"
+  },
+  {
+   "columnSpan": 4,
+   "componentId": "Layout",
+   "id": 9,
+   "label": "Layout",
+   "layout": 8,
+   "layoutParent": null,
+   "rowSpan": 1
+  }
+ ],
+ "customCss": {
+  "root": "padding: 30px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 30px;"
+ },
+ "deleted_at": null,
+ "id": 100870,
+ "name": "Gallery: layout",
+ "newLayoutSystem": true,
+ "published": true,
+ "requireLogin": false,
+ "route": "gallery-layout"
+}

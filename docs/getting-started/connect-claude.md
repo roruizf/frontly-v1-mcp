@@ -19,7 +19,7 @@ command line.
     claude mcp add frontly-v1 -- "$PWD\.venv\Scripts\python.exe" -m frontly.server
     ```
 
-Check it with `/mcp` inside Claude Code: `frontly-v1` should list 42 tools.
+Check it with `/mcp` inside Claude Code: `frontly-v1` should list 43 tools.
 
 ## Claude Desktop
 

@@ -444,6 +444,43 @@ class Frontly:
         self._invalidate(app_id)
         return r
 
+    def set_navigation(self, app_id: int, order: list | None = None, hidden: list | None = None,
+                       nav_type: str | None = None, dry_run: bool = False) -> dict:
+        """Page order and hidden pages of the navigation bar (verified 2026-12-12 on the demo app).
+
+        The live app reads ``app.navigation.pageOrder = [{value: page_id, label, hidePage, section}]``; the editor
+        panel shows it under the name ``pageOptions``, which the live app ignores. ``order`` and ``hidden`` take page
+        ids, routes or names; pages not in ``order`` keep their place after the listed ones. ``nav_type`` is
+        ``header`` or ``sidebar``. The rest of ``navigation`` (colors, logo, sections) is kept.
+        """
+        cfg = self.config(app_id, fresh=True)
+        pages = [p for p in cfg.get("pages", []) if not p.get("deleted_at")]
+
+        def pid(ref: Any) -> int:
+            for p in pages:
+                if ref in (p.get("id"), p.get("route"), p.get("name"), str(p.get("id"))):
+                    return p["id"]
+            raise FrontlyError(f"set_navigation: no page {ref!r} in app {app_id}")
+
+        nav = dict((cfg.get("app") or {}).get("navigation") or {})
+        old = {o.get("value"): o for o in nav.get("pageOrder") or [] if isinstance(o, dict)}
+        ids = [pid(r) for r in (order or [])]
+        ids += [o for o in old if o not in ids and any(p["id"] == o for p in pages)]
+        ids += [p["id"] for p in pages if p["id"] not in ids]
+        hide = {pid(r) for r in (hidden or [])} if hidden is not None else None
+        names = {p["id"]: p.get("name") for p in pages}
+        nav["pageOrder"] = [{**old.get(i, {}), "value": i, "label": names[i],
+                             "hidePage": (i in hide) if hide is not None else bool(old.get(i, {}).get("hidePage"))}
+                            for i in ids]
+        nav.pop("pageOptions", None)
+        if nav_type:
+            if nav_type not in ("header", "sidebar"):
+                raise FrontlyError("nav_type must be 'header' or 'sidebar'")
+            nav["type"] = nav_type
+        if dry_run:
+            return {"dry_run": True, "navigation": nav}
+        return {"saved": True, "result": self.update_app_settings(app_id, {"navigation": nav}), "navigation": nav}
+
     def create_app(self, name: str, subdomain: str, ai_prompt: str | None = None,
                    copy_data_integrations: bool = False, from_app_id: int | None = None) -> Any:
         """Create an app. With ai_prompt it uses Frontly's own AI generator (10-8000 chars).

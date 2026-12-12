@@ -16,4 +16,16 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 2,
+ "label": "AIBlock: ask about projects",
+ "rowSpan": 1,
+ "columnSpan": 4,
+ "componentId": "AIBlock",
+ "spreadsheet": 114984,
+ "layoutParent": null,
+ "maxCharacters": 2000,
+ "submitButtonText": "Ask"
+}
+```

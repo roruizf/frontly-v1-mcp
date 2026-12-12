@@ -19,4 +19,30 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 51,
+ "key": "service",
+ "label": "Select",
+ "options": [
+  {
+   "label": "Website",
+   "value": "Website"
+  },
+  {
+   "label": "Online store",
+   "value": "Online store"
+  },
+  {
+   "label": "Branding",
+   "value": "Branding"
+  }
+ ],
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "selectText": "Choose a service",
+ "componentId": "Select",
+ "layoutParent": 2,
+ "fillRemainingSpace": true
+}
+```

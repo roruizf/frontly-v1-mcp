@@ -19,4 +19,32 @@
 
 ## Real examples
 
-_No example in the demo app yet. Create one in the editor once and read it with `get_page`._
+```json
+{
+ "id": 5,
+ "icon": "FiArrowRight",
+ "text": "Primary button",
+ "type": "primary",
+ "label": "Button",
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "clickAction": 2,
+ "componentId": "Button",
+ "layoutParent": 2,
+ "fillRemainingSpace": true
+}
+```
+
+```json
+{
+ "id": 56,
+ "text": "Set input values (FORM_VALUES)",
+ "type": "secondary",
+ "rowSpan": 1,
+ "columnSpan": 1,
+ "clickAction": 2,
+ "componentId": "Button",
+ "layoutParent": 54,
+ "fillRemainingSpace": true
+}
+```

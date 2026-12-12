@@ -99,10 +99,14 @@ If a type has no examples, create it once in the editor, save and read it with `
   {"id":1,"type":"NAVIGATE","destination":"page","page":73075,"parent":null}
 ]}
 ```
-Step types seen in the editor: `NAVIGATE`, `MODAL`, `NOTIFICATION`, `FORM_VALUES`, `LOGIC`,
-`LOCAL_STATE`, `CUSTOM_VARIABLE`, `REFRESH_BLOCKS`, `CSV_DOWNLOAD`, `COPY_TO_CLIPBOARD`, `EMAIL`,
-`WEBHOOK`, `ZAPIER`, `MAKE`, `OPEN_AI`, `AI_GENERATE_RECORDS`, `JAVASCRIPT`, `SET_COOKIE`,
-`TIME_DELAY`, `UPDATE_USER`, `LOGOUT`, `WEB_SCRAPER`. The fields of each step: copy them from a real example.
+The editor has 25 step types: `NAVIGATE`, `GOOGLE` (data source request: get / create / edit / delete a row),
+`MODAL`, `NOTIFICATION`, `FORM_VALUES`, `FORM_VALIDATION`, `LOGIC`, `LOCAL_STATE`, `CUSTOM_VARIABLE`,
+`REFRESH_BLOCKS`, `CSV_DOWNLOAD`, `COPY_TO_CLIPBOARD`, `EMAIL`, `WEBHOOK`, `ZAPIER`, `MAKE`, `OPEN_AI`,
+`AI_GENERATE_RECORDS`, `JAVASCRIPT`, `SET_COOKIE`, `SPINNER`, `TIME_DELAY`, `UPDATE_USER`, `LOGOUT`, `WEB_SCRAPER`.
+Each has a reference page with a live example (`block_reference("MODAL")`). Steps run in order (`parent` = previous
+step id); a later step reads an earlier one's output as `{{ step.<N> }}` ([Templating](reference/templating.md)).
+Gotchas found live: `MODAL` shows a custom block (`blockId`), `FORM_VALUES` needs `blocks`, standalone inputs are
+`{{ form.<key> }}`.
 
 ## App styling (`app.styling`, via `/app_settings/`)
 
