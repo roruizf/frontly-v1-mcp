@@ -24,7 +24,8 @@ COMMON_PROPS = {
     "fieldData", "columnData", "clickAction", "recordClickAction", "borderStyle", "borderColor",
     "borderRadius", "padding", "minHeight", "width", "height", "hideHeader", "labelColor", "fontColor",
     "visibleFiltersTheme", "showRecordCount", "isCustomBlock", "customBlock", "reusableBlockId",
-    "fillRemainingSpace", "margin", "parentComponentId", "removeFromLayout", "content", "userGroups",
+    "fillRemainingSpace", "margin", "parentComponentId", "removeFromLayout", "content", "userGroups", "inputs",
+    "resultsPerPage", "showSearch", "showCreate", "sortingColumn", "sortingDirection",
     "showEdit", "showDelete",
 }
 # Components found in real pages even though they are not in the panel registry.
@@ -224,6 +225,17 @@ def validate_page(page: dict, config: dict | None = None) -> tuple[list[str], li
                 if headers - {"frontly_id", "frontly_data"} and missing:
                     warns.append(f"{tag}: fields not in '{src.get('title')}': {', '.join(missing[:8])}")
 
+        if comp == "Custom" and config is not None:
+            cbs = {c.get("id"): c for c in config.get("custom_blocks") or []}
+            cb = cbs.get(b.get("customBlock"))
+            if cb is None:
+                errs.append(f"{tag}: customBlock={b.get('customBlock')!r} is not a custom block of the app "
+                            "(list_custom_blocks)")
+            elif not cb.get("reusable"):
+                warns.append(f"{tag}: custom block {cb.get('name')!r} is standard: Frontly copies standard blocks "
+                             "into the page; place reusable or repeating ones")
+            elif cb.get("repeating") and not b.get("spreadsheet"):
+                errs.append(f"{tag}: repeating custom block {cb.get('name')!r} needs a spreadsheet (data source)")
         if comp == "QuoteCalculator":
             for i, f in enumerate(b.get("inputs") or []):
                 _check_field(f"{tag} input {f.get('label') or i}", f, errs, warns, quote=True)

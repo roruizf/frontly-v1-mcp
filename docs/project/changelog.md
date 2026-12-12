@@ -15,6 +15,10 @@
 - **[Relations](../guide/data.md#relations-between-data-sources)** (`set_relations`, `list_relations`) and
   **[refreshing fields](../guide/data.md#when-the-sheets-columns-change)** after the sheet changes
   (`refresh_fields`, types kept unless `auto_detect_types`). Validator: `x__y` columns without a relation.
+- **[Custom blocks](../guide/building-pages.md#custom-blocks)**: `create_custom_block` (from a compact layout;
+  standard, reusable or repeating), `update_custom_block`, `list_custom_blocks` (with the pages using each),
+  `get_custom_block`, `delete_custom_block` (refused while used). `compose_page`: `{"custom_block": ...}` items and
+  the `{"modal": ...}` step. Validator: Custom blocks pointing at missing, standard or data-less repeating blocks.
 - The CLI prints network errors (timeouts) as one line instead of a traceback.
 - Demo app: the public *Projects* and *Tasks* tables and the gallery Timeline let signed-out visitors edit and
   delete records (Frontly's default); their detail views are now read-only.

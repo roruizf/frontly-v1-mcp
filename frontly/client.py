@@ -18,6 +18,7 @@ from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
 from .shorthand import expand_page, page_diff
+from .customblocks import CustomBlocksMixin
 from .relations import RelationsMixin
 from .users import UsersMixin
 from .validate import validate_page
@@ -81,7 +82,7 @@ def _env_apps(value: str | None) -> set[int] | None:
     return ids or None
 
 
-class Frontly(UsersMixin, RelationsMixin):
+class Frontly(UsersMixin, RelationsMixin, CustomBlocksMixin):
     def __init__(self, token: str | None = None, timeout: float = 60.0,
                  transport: httpx.BaseTransport | None = None,
                  allowed_apps: set[int] | None = None, read_only: bool | None = None):
@@ -111,6 +112,7 @@ class Frontly(UsersMixin, RelationsMixin):
         self._config_cache: dict[int, tuple[float, dict]] = {}
         self.created_pages: set[int] = set()  # pages created by this client (may be deleted)
         self.created_users: set[int] = set()  # end users created by this client (may be deleted)
+        self.created_custom_blocks: set[int] = set()
 
     def _invalidate(self, app_id: int | None = None) -> None:
         if app_id is None:

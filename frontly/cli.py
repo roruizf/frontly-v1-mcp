@@ -165,6 +165,19 @@ def build_parser() -> argparse.ArgumentParser:
         lambda sp: sp.add_argument("--auto-detect-types", action="store_true",
                                    help="overwrite column types (off: keep them)"),
         lambda sp: sp.add_argument("--disable-new-fields", action="store_true"), yes)
+    # custom blocks
+    cbref = lambda sp: sp.add_argument("custom_block", help="id or name")  # noqa: E731
+    cmd("custom-blocks", "custom blocks: id, name, kind, pages using them")
+    cmd("custom-block-get", "full JSON of a custom block", cbref)
+    cmd("custom-block-create", "create a custom block from a compact layout (JSON list or @file)",
+        lambda sp: sp.add_argument("name"), lambda sp: sp.add_argument("layout"),
+        lambda sp: sp.add_argument("--kind", choices=["standard", "reusable", "repeating"], default="standard"),
+        lambda sp: sp.add_argument("--description", default=""), yes)
+    cmd("custom-block-update", "replace a custom block's content (layout) and/or name", cbref,
+        lambda sp: sp.add_argument("--layout"), lambda sp: sp.add_argument("--name"),
+        lambda sp: sp.add_argument("--description"), yes)
+    cmd("custom-block-delete", "delete a custom block (refused while used; needs the exact name)", cbref,
+        lambda sp: sp.add_argument("--confirm-name", required=True), yes)
     # apps as code
     base = lambda sp: sp.add_argument("--dir", default="apps", help="base folder (default: apps/)")  # noqa: E731
     cmd("pull", "write the app's pages, settings and data sources as JSON files", base)
@@ -348,6 +361,21 @@ def main(argv=None) -> int:
             ref = int(a.data_source) if a.data_source.isdigit() else a.data_source
             out(f.refresh_fields(app, ref, auto_detect_types=a.auto_detect_types,
                                  disable_new_fields=a.disable_new_fields, dry_run=dry))
+        elif c.startswith("custom-block"):
+            ref = getattr(a, "custom_block", None)
+            ref = int(ref) if ref and ref.isdigit() else ref
+            if c == "custom-blocks":
+                out(f.list_custom_blocks(app))
+            elif c == "custom-block-get":
+                out(f.get_custom_block(app, ref))
+            elif c == "custom-block-create":
+                out(f.create_custom_block(app, a.name, layout=load_json(a.layout), kind=a.kind,
+                                          description=a.description, dry_run=dry))
+            elif c == "custom-block-update":
+                out(f.update_custom_block(app, ref, layout=load_json(a.layout) if a.layout else None, name=a.name,
+                                          description=a.description, dry_run=dry))
+            else:
+                out(f.delete_custom_block(app, ref, confirm_name=a.confirm_name, dry_run=dry))
         elif c in ("pull", "diff", "push"):
             from . import appcode
             if c == "pull":

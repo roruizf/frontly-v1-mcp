@@ -62,6 +62,11 @@ usage: frontly [-h] [--app APP] command ...
 | [`relations`](#relations) | data relations and the relation columns they add |
 | [`relations-set`](#relations-set) | define ALL data relations: JSON [{parent, parent_column, child, child_column, display_column}] or @file |
 | [`fields-refresh`](#fields-refresh) | re-read a data source's headers after the sheet changed |
+| [`custom-blocks`](#custom-blocks) | custom blocks: id, name, kind, pages using them |
+| [`custom-block-get`](#custom-block-get) | full JSON of a custom block |
+| [`custom-block-create`](#custom-block-create) | create a custom block from a compact layout (JSON list or @file) |
+| [`custom-block-update`](#custom-block-update) | replace a custom block's content (layout) and/or name |
+| [`custom-block-delete`](#custom-block-delete) | delete a custom block (refused while used; needs the exact name) |
 | [`pull`](#pull) | write the app's pages, settings and data sources as JSON files |
 | [`diff`](#diff) | compare the local files with the live app |
 | [`push`](#push) | save changed pages from the local files (validated, backed up) |
@@ -769,6 +774,77 @@ frontly fields-refresh [-h] [--auto-detect-types]
 | `data_source` | id or title |  |
 | `--auto-detect-types` | overwrite column types (off: keep them) |  |
 | `--disable-new-fields` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## custom-blocks
+
+custom blocks: id, name, kind, pages using them
+
+```text
+frontly custom-blocks [-h]
+```
+
+## custom-block-get
+
+full JSON of a custom block
+
+```text
+frontly custom-block-get [-h] custom_block
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `custom_block` | id or name |  |
+
+## custom-block-create
+
+create a custom block from a compact layout (JSON list or @file)
+
+```text
+frontly custom-block-create [-h] [--kind {standard,reusable,repeating}]
+                                   [--description DESCRIPTION] [--yes]
+                                   name layout
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `name` |  |  |
+| `layout` |  |  |
+| `--kind` |  | `standard` |
+| `--description` |  | `` |
+| `--yes` | really write (otherwise dry run) |  |
+
+## custom-block-update
+
+replace a custom block's content (layout) and/or name
+
+```text
+frontly custom-block-update [-h] [--layout LAYOUT] [--name NAME]
+                                   [--description DESCRIPTION] [--yes]
+                                   custom_block
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `custom_block` | id or name |  |
+| `--layout` |  |  |
+| `--name` |  |  |
+| `--description` |  |  |
+| `--yes` | really write (otherwise dry run) |  |
+
+## custom-block-delete
+
+delete a custom block (refused while used; needs the exact name)
+
+```text
+frontly custom-block-delete [-h] --confirm-name CONFIRM_NAME [--yes]
+                                   custom_block
+```
+
+| Argument | Help | Default |
+|---|---|---|
+| `custom_block` | id or name |  |
+| `--confirm-name` |  |  |
 | `--yes` | really write (otherwise dry run) |  |
 
 ## pull

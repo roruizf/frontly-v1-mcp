@@ -24,16 +24,16 @@ Built in Phase 10 (2026-12-12) from three sources:
 
 | Area | Rows | Supported | Partial | Gap | Out of scope |
 |---|---|---|---|---|---|
-| App settings and navigation | 16 | 4 | 6 | 5 | 1 |
+| App settings and navigation | 16 | 5 | 5 | 5 | 1 |
 | Users and access | 12 | 9 | 1 | 2 | 0 |
 | Data sources | 14 | 7 | 3 | 2 | 2 |
-| Blocks (34 types in 31 rows) | 31 | 24 | 4 | 3 | 0 |
+| Blocks (34 types in 31 rows) | 31 | 25 | 4 | 2 | 0 |
 | Action steps | 25 | 14 | 11 | 0 | 0 |
 | Templating and logic | 10 | 8 | 1 | 1 | 0 |
 | Integrations | 7 | 0 | 3 | 1 | 3 |
 | Styling and mobile | 5 | 3 | 2 | 0 | 0 |
 | Publishing | 5 | 3 | 1 | 0 | 1 |
-| **Total** | **125** | **72** | **32** | **14** | **7** |
+| **Total** | **125** | **74** | **31** | **13** | **7** |
 
 Plan limits are described at the end.
 
@@ -59,7 +59,7 @@ The editor's Settings page has 15 sections (bundle: option list with `general`, 
 | Translations of public texts | bundle `e2r` (`app.translations`); help A/9124304 | key only | – | – | gap |
 | Content library (`{{ content.key }}`) | bundle `O0r`, `/content/`; help A/9875740 | [Templating](templating.md) | – | – | gap |
 | Custom variables (`{{ custom.key }}`) | bundle `R0r` (`app.custom_variables`); help A/8797034 | [Templating](templating.md) | – | – | gap |
-| Custom blocks (reusable, repeating, modal content) | bundle `/custom_blocks/` (POST `{config}`, PATCH `/<id>/`); help A/9302501, A/9341549 | [API](../API.md) | raw `request` only | yes: created one for the MODAL step | partial |
+| Custom blocks (standard, reusable, repeating; modal content) | bundle `/custom_blocks/` (POST `{config}`, PATCH, DELETE, duplicate); help A/9302501, A/9341549 | [Building pages](../guide/building-pages.md#custom-blocks) | `create_custom_block`, `update_custom_block`, `list_custom_blocks`, `delete_custom_block`; compose `custom_block`, `{"modal": ...}` | yes: modal content, repeating cards, update; inputs of reusable blocks not covered | supported |
 | Full-screen forms (`/forms/`) | bundle `/forms/`; help A/8809733 | key only | – | – | gap |
 | Custom JavaScript (`app.custom_javascript`) | app key; org flag `allow_custom_javascript` | here | `update_app_settings` | – | partial |
 
@@ -136,7 +136,7 @@ All 34 block types of the editor panel have a live example on the demo app; thei
 | AIBlock | gallery-ai | renders | partial: needs the app's AI key to answer |
 | SmartBlock | gallery-ai | renders | partial: same |
 | Chatbot | gallery-ai | `/chatbot/create_ai_thread/` returns 404 | gap: needs AI settings |
-| Custom | gallery-ai | renders its label only | gap: purpose unclear (custom blocks are placed differently) |
+| Custom | team-overview | yes, repeating "Task card" | supported: places a reusable or repeating custom block (`customBlock: id`); see [custom blocks](../guide/building-pages.md#custom-blocks) |
 
 ## Action steps
 

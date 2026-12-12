@@ -1,5 +1,21 @@
 {
- "actions": [],
+ "actions": [
+  {
+   "id": 1,
+   "label": "Button onClick",
+   "steps": [
+    {
+     "action": "show",
+     "blockId": 9960,
+     "id": 1,
+     "label": "Team guidelines",
+     "modalStyle": "modal",
+     "parent": null,
+     "type": "MODAL"
+    }
+   ]
+  }
+ ],
  "blocks": [
   {
    "columnSpan": 4,
@@ -8,6 +24,19 @@
    "id": 1,
    "layoutParent": null,
    "rowSpan": 1
+  },
+  {
+   "clickAction": 1,
+   "columnSpan": 4,
+   "componentId": "Button",
+   "customCss": {
+    "buttonContainer": "border-radius: 10px; font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,40,.08); transition: transform .15s ease; &:hover { transform: translateY(-1px); }"
+   },
+   "id": 2,
+   "layoutParent": null,
+   "rowSpan": 1,
+   "text": "How we work",
+   "type": "basic"
   },
   {
    "columnData": {
@@ -23,9 +52,39 @@
       "active": true,
       "label": "Owner"
      },
+     "Priority": {
+      "active": false
+     },
      "Project": {
       "active": true,
       "label": "Project"
+     },
+     "Project__Budget": {
+      "active": false
+     },
+     "Project__Client": {
+      "active": false
+     },
+     "Project__Code": {
+      "active": false
+     },
+     "Project__Due": {
+      "active": false
+     },
+     "Project__Progress": {
+      "active": false
+     },
+     "Project__Project": {
+      "active": false
+     },
+     "Project__Start": {
+      "active": false
+     },
+     "Project__Status": {
+      "active": false
+     },
+     "Project__frontly_id": {
+      "active": false
      },
      "Status": {
       "active": true,
@@ -50,7 +109,7 @@
     "blockContainer": "border-radius: 14px; border: 1px solid #e5e7eb; background: #ffffff; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 16px rgba(16,24,40,.06); transition: box-shadow .2s ease, transform .2s ease; &:hover { box-shadow: 0 2px 4px rgba(16,24,40,.06), 0 12px 28px rgba(16,24,40,.10); transform: translateY(-1px); }",
     "blockLabel": "font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b7280;"
    },
-   "id": 2,
+   "id": 3,
    "label": "All tasks",
    "layoutParent": null,
    "recordClickAction": "none",
@@ -62,9 +121,22 @@
   },
   {
    "columnSpan": 4,
+   "componentId": "Custom",
+   "customBlock": 9961,
+   "id": 4,
+   "label": "Task cards",
+   "layoutParent": null,
+   "resultsPerPage": 6,
+   "rowSpan": 1,
+   "showCreate": false,
+   "showSearch": false,
+   "spreadsheet": 114985
+  },
+  {
+   "columnSpan": 4,
    "componentId": "RichText",
    "content": "<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap'); body, body * { font-family: 'Inter', system-ui, -apple-system, sans-serif !important; } h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: #111827; margin: 0; } h2 { font-size: 20px; font-weight: 700; color: #1f2937; margin: 0; } p { color: #4b5563; line-height: 1.55; } table th { text-transform: uppercase; font-size: 12px !important; letter-spacing: .04em; color: #6b7280 !important; }</style>",
-   "id": 3,
+   "id": 5,
    "label": "__theme__",
    "layoutParent": null,
    "rowSpan": 1

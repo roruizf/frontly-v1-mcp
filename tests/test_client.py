@@ -753,3 +753,71 @@ def test_refresh_fields_dry_run_and_refresh(tmp_path, monkeypatch):
     body = [c for c in srv.calls if c[1] == "/google_sheets/"][-1][2]
     assert body["refresh_object"] == {"auto_detect_types": False, "disable_new_fields": True}
     assert r["refreshed"] == "Layers"
+
+
+# ---------------------------------------------------------------- custom blocks
+def _cb_env(tmp_path, monkeypatch):
+    monkeypatch.setattr(fclient, "BACKUP_DIR", tmp_path / "backups")
+    srv = FakeServer()
+    srv.cfg["custom_blocks"] = []
+    orig = srv.__class__.__call__
+
+    def handler(req):
+        body = json.loads(req.content) if req.content else None
+        path = req.url.path
+        if path.startswith("/custom_blocks/"):
+            srv.calls.append((req.method, path, body))
+            if req.method == "POST":
+                cb = {"id": 900 + len(srv.cfg["custom_blocks"]), "original_id": None, **body["config"]}
+                srv.cfg["custom_blocks"].append(cb)
+                return httpx.Response(200, json=cb)
+            cid = int(path.strip("/").split("/")[-1])
+            if req.method == "PATCH":
+                srv.cfg["custom_blocks"] = [body if c["id"] == cid else c for c in srv.cfg["custom_blocks"]]
+            if req.method == "DELETE":
+                srv.cfg["custom_blocks"] = [c for c in srv.cfg["custom_blocks"] if c["id"] != cid]
+            return httpx.Response(200, json={})
+        return orig(srv, req)
+    return Frontly(token="test-token", transport=httpx.MockTransport(handler)), srv
+
+
+def test_custom_blocks_create_place_modal_update_delete(tmp_path, monkeypatch):
+    f, srv = _cb_env(tmp_path, monkeypatch)
+    card = [{"column": [{"componentId": "Text", "text": "{{ record.name }}"}]}]
+    with pytest.raises(FrontlyError):
+        f.create_custom_block(1, "Bad", layout=card, kind="weird", dry_run=True)
+    dry = f.create_custom_block(1, "Card", layout=card, kind="repeating", dry_run=True)
+    assert dry["would_create"]["repeating"] is True and dry["would_create"]["blocks"][1]["layoutParent"] == 1
+    assert srv.count("POST", "/custom_blocks/") == 0
+    card_id = f.create_custom_block(1, "Card", layout=card, kind="repeating")["created"]["id"]
+    help_id = f.create_custom_block(1, "Help", layout=[{"componentId": "Text", "text": "hi"}])["created"]["id"]
+    with pytest.raises(FrontlyError):
+        f.create_custom_block(1, "card", layout=card)  # name taken
+    res = f.compose_page(1, 100, [
+        {"componentId": "Button", "text": "Help", "onClick": {"modal": "help"}},
+        {"custom_block": "Card", "spreadsheet": 10, "resultsPerPage": 5}])
+    page = next(p for p in srv.cfg["pages"] if p["id"] == 100)
+    custom = next(b for b in page["blocks"] if b["componentId"] == "Custom")
+    assert custom["customBlock"] == card_id and res["saved"]
+    assert page["actions"][0]["steps"][0] == {"type": "MODAL", "action": "show", "modalStyle": "modal",
+                                              "label": "Help", "blockId": help_id, "id": 1, "parent": None}
+    assert {c["name"]: c["used_on"] for c in f.list_custom_blocks(1)} == {"Card": ["home"], "Help": ["home"]}
+    from frontly.compose import ComposeError
+    with pytest.raises(ComposeError):
+        f.compose_page(1, 100, [{"custom_block": "Help"}], dry_run=True)  # standard: not placeable
+    errs, _ = f.validate_page({"id": 100, "name": "Home", "route": "home", "blocks": [
+        {"id": 1, "componentId": "Custom", "customBlock": card_id},
+        {"id": 2, "componentId": "Custom", "customBlock": 12345}], "actions": []}, 1)
+    assert any("needs a spreadsheet" in e for e in errs) and any("12345" in e for e in errs)
+    up = f.update_custom_block(1, "Card", name="Task card", dry_run=True)
+    assert up["dry_run"] and srv.count("PATCH", f"/custom_blocks/{card_id}/") == 0
+    f.update_custom_block(1, card_id, layout=[{"componentId": "Text", "text": "{{ record.wall }}"}])
+    assert srv.cfg["custom_blocks"][0]["blocks"][0]["text"] == "{{ record.wall }}"
+    with pytest.raises(FrontlyError):
+        f.delete_custom_block(1, "Card")  # used on home
+    f.compose_page(1, 100, [{"componentId": "Text", "text": "x"}])
+    other = Frontly(token="test-token", transport=f.http._transport)
+    with pytest.raises(FrontlyError):
+        other.delete_custom_block(1, "Card")  # not created in that session
+    f.delete_custom_block(1, "Card")
+    assert [c["name"] for c in srv.cfg["custom_blocks"]] == ["Help"]

@@ -66,7 +66,7 @@ Keys: `pages`, `forms`, `user`, `organization`, `spreadsheets`, `apps`, `custom_
 | POST | `/app_settings/` `{user_groups}`, `{user_schema}`, `{authentication, default_user_group, user_login_action, user_signup_action}` | see [Users and access](guide/users.md) | verified 2026-12-12. Pages and blocks store their groups as `userGroups: [ids]` (saved with `POST /page/`) |
 | POST | `/app_settings/` `{data_relations}` | `[{id, sheet1 (parent), column1, sheet2 (child), column2, display_column, relationId}]`, the whole list | `{}` (verified 2026-12-12). The child gets columns `<relationId or column2>__<parent column>` |
 | POST | `/google_sheets/` `GET_ALL` + `refresh_object: {auto_detect_types, disable_new_fields}` | "Refresh Fields" | updates `headers` and `field_data` (verified 2026-12-12). A plain `GET_ALL` already updates `headers` |
-| POST | `/custom_blocks/` | `{config: {name, description, reusable, repeating, blocks, actions}}` | the new custom block with its `id` (verified 2026-12-12: used by a `MODAL` step). `PATCH /custom_blocks/<id>/` saves `{...block, blocks, actions}` |
+| POST | `/custom_blocks/` | `{config: {name, description, reusable, repeating, blocks, actions}}` | the new custom block with its `id` (verified 2026-12-12: standard for `MODAL`, repeating placed as `{componentId: Custom, customBlock}`). `PATCH /custom_blocks/<id>/` saves `{...block, blocks, actions}` (verified); `DELETE /custom_blocks/<id>/` and `POST /custom_blocks/duplicate/<id>/` read from the bundle |
 
 ## Endpoints read from the JS, untested
 

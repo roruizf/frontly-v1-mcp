@@ -193,7 +193,8 @@ def compose_page(page_id: int, layout: list, app_id: int | None = None, theme: s
     (see save_page). List blocks on public pages: set permissions={"edit": False, "delete": False} or visitors can
     edit and delete records in the default detail view. Action shorthands (each step may add run_if):
       onClick / onRecordClick / onSubmit = step or list of steps, e.g. {"navigate": "<route>"},
-      {"url": "https://..."}, {"notify": "Saved"}, {"refresh": [3]}, or a full step with "type".
+      {"url": "https://..."}, {"notify": "Saved"}, {"refresh": [3]}, {"modal": "<custom block>"}, or a full step
+      with "type". {"custom_block": "<name>"} places a reusable/repeating custom block.
     Example: [{"componentId":"RichText","content":"<h1>Projects</h1>"},
               {"row":[{"componentId":"Stat","label":"Total","spreadsheet":1,"metric":"Count","size":"extraSmall"},
                       {"componentId":"Button","text":"New","onClick":{"navigate":"new-project"}}]},
@@ -532,6 +533,49 @@ def refresh_fields(data_source: str, auto_detect_types: bool = False, disable_ne
     ref = int(data_source) if str(data_source).isdigit() else data_source
     return fc().refresh_fields(_app(app_id), ref, auto_detect_types=auto_detect_types,
                                disable_new_fields=disable_new_fields, dry_run=dry_run)
+
+
+# ------------------------------------------------------------------ custom blocks
+@mcp.tool()
+def list_custom_blocks(app_id: int | None = None) -> list[dict]:
+    """Custom blocks of the app: id, name, kind (standard / reusable / repeating) and the pages using them."""
+    return fc().list_custom_blocks(_app(app_id))
+
+
+@mcp.tool()
+def get_custom_block(custom_block: str, app_id: int | None = None) -> dict:
+    """Full JSON of a custom block (id or name): blocks and actions."""
+    ref = int(custom_block) if str(custom_block).isdigit() else custom_block
+    return fc().get_custom_block(_app(app_id), ref)
+
+
+@mcp.tool()
+def create_custom_block(name: str, layout: list, kind: str = "standard", description: str = "",
+                        app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Create a custom block from a compact layout (same format as compose_page). kind (fixed forever):
+    "standard" = content of a MODAL step (compose step {"modal": "<name>"}); "reusable" = placed on pages with
+    {"custom_block": "<name>"}; "repeating" = drawn once per record of a data source, texts use {{ record.x }},
+    placed with {"custom_block": "<name>", "spreadsheet": <id>, "resultsPerPage": 10}. dry_run=True by default."""
+    return fc().create_custom_block(_app(app_id), name, layout=layout, kind=kind, description=description,
+                                    dry_run=dry_run)
+
+
+@mcp.tool()
+def update_custom_block(custom_block: str, layout: list | None = None, name: str | None = None,
+                        description: str | None = None, app_id: int | None = None, dry_run: bool = True) -> dict:
+    """Replace a custom block's content with a new layout and/or rename it. Every page using it changes."""
+    ref = int(custom_block) if str(custom_block).isdigit() else custom_block
+    return fc().update_custom_block(_app(app_id), ref, layout=layout, name=name, description=description,
+                                    dry_run=dry_run)
+
+
+@mcp.tool()
+def delete_custom_block(custom_block: str, confirm_name: str | None = None, app_id: int | None = None,
+                        dry_run: bool = True) -> dict:
+    """Delete a custom block (irreversible). Refused while a page uses it; only blocks created in this session or
+    with confirm_name = its exact name AND the owner's approval."""
+    ref = int(custom_block) if str(custom_block).isdigit() else custom_block
+    return fc().delete_custom_block(_app(app_id), ref, confirm_name=confirm_name, dry_run=dry_run)
 
 
 def main() -> None:

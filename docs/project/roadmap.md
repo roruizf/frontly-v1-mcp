@@ -31,6 +31,7 @@ user fields), relations, Frontly DB, custom variables and content library, trans
 | 10 | Frontly DB tables | medium | medium: beta, operation limits |
 | 11 | Steps that send things out (`EMAIL`, `WEBHOOK`, `OPEN_AI`), tested against a test target | low | low–medium: they really send |
 | 12 | Users table from a data source (`users_sheet_config`) and profile editing settings | low | low |
+| 13 | Inputs of reusable custom blocks (`{{ input.x }}`) and custom detail views (`recordClickAction: custom`) | medium | low |
 | – | Map, Chart2 grouping, Chatbot (did not work on the demo) | unknown | low |
 
 ## Registered for later (not scheduled)

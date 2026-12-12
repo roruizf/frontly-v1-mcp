@@ -21,9 +21,12 @@ The value is one step or a list of steps (chained: each step's parent is the pre
 - ``{"url": "https://...", "newWindow": true}``
 - ``{"notify": "text", "error": false}``
 - ``{"refresh": [block ids]}`` / ``{"logout": true}``
+- ``{"modal": <custom block id or name>}`` (MODAL step showing a custom block) / ``{"close_modal": true}``
 - any full step dict with ``type`` (see block_reference("NAVIGATE") etc.)
 
-Block shorthands ``columns`` / ``fields`` / ``filters`` (frontly.shorthand) also work inside the layout.
+Block shorthands ``columns`` / ``fields`` / ``filters`` / ``show_if`` / ``permissions`` (frontly.shorthand) also
+work inside the layout. ``{"custom_block": <id or name>, ...}`` places a reusable or repeating custom block
+(``componentId: Custom``; a repeating one also takes ``spreadsheet``, ``resultsPerPage``, ``showSearch``...).
 """
 from __future__ import annotations
 
@@ -72,6 +75,13 @@ def _step(s: Any, config: dict | None) -> dict:
         return {"type": "REFRESH_BLOCKS", "blocks": list(s["refresh"])}
     if s.get("logout"):
         return {"type": "LOGOUT"}
+    if "modal" in s:
+        from .customblocks import resolve
+        cb = resolve(config, s["modal"]) if config is not None else {"id": s["modal"], "name": str(s["modal"])}
+        return {"type": "MODAL", "action": "show", "modalStyle": s.get("style", "modal"),
+                "label": s.get("label", cb.get("name")), "blockId": cb["id"]}
+    if s.get("close_modal"):
+        return {"type": "MODAL", "action": "hide"}
     raise ComposeError(f"unknown step shorthand {s!r}")
 
 
@@ -109,6 +119,15 @@ class _Builder:
             b.setdefault("verticalAlignment", "flex-start")
             if kind == "row":
                 b.setdefault("flexWrap", False)
+        if "custom_block" in b:
+            from .customblocks import kind_of, resolve
+            cb = resolve(self.config, b.pop("custom_block")) if self.config is not None else None
+            if cb is not None and kind_of(cb) == "standard":
+                raise ComposeError(f"custom block {cb.get('name')!r} is standard (a template or modal content): "
+                                   "only reusable or repeating custom blocks are placed on pages")
+            b["componentId"] = "Custom"
+            b["customBlock"] = cb["id"] if cb else b.get("customBlock")
+            b.setdefault("label", cb.get("name") if cb else "Custom block")
         if not b.get("componentId"):
             raise ComposeError(f"block without componentId: {item!r}")
         b["id"] = b.get("id") or self.next_block

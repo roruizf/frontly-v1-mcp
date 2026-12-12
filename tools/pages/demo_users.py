@@ -8,7 +8,8 @@ App 35173 (frontly-mcp-demo.frontly.ai), on top of tools/pages/demo_portal.py:
   against the Tasks ``Owner`` column, and a greeting with ``{{ user.Team }}``; a note shown only to the Design
   team (``show_if``); only the Design team can edit records, nobody can delete them (``permissions``; these conditions see the user,
   not the record);
-- page ``team-overview`` (group Managers): every task;
+- page ``team-overview`` (group Managers): every task, a "How we work" button that opens the standard custom block
+  "Team guidelines" in a modal, and the repeating custom block "Task card" (one card per task, ``{{ record.x }}``);
 - login page header "Sign in to the Northwind portal"; new sign-ups go to the Team group;
 - test users: Omar Test (Team; owner of the task "Access review"), used by check_page --as-user; Sofia Demo and
   Lucas Demo (Team), Elena Ward (Managers), Nora Nogroup (no group: a signed-in user without groups sees every
@@ -34,6 +35,19 @@ USERS = [("omar.test@example.com", "Omar", "Test", ["Team"], "Development"),
          ("nora.nogroup@example.com", "Nora", "Nogroup", [], "Development")]
 TASK_COLUMNS = [{"key": "Task", "label": "Task"}, {"key": "Project", "label": "Project"},
                 {"key": "Status", "label": "Status"}, {"key": "Due", "label": "Due"}]
+CUSTOM_BLOCKS = {
+    "Team guidelines": ("standard", "Content of the 'How we work' modal", [
+        {"column": [
+            {"componentId": "Text", "text": "How we work", "fontSize": 20, "fontWeight": 600},
+            {"componentId": "Text", "text": "Update the status of your tasks every Friday. Move a task to Blocked "
+             "as soon as you wait for someone, and say who in the task."},
+        ]}]),
+    "Task card": ("repeating", "One card per task (repeating custom block)", [
+        {"column": [
+            {"componentId": "Text", "text": "{{ record.Task }}", "fontSize": 16, "fontWeight": 600},
+            {"componentId": "Text", "text": "{{ record.Owner }} · {{ record.Status }} · due {{ record.Due }}"},
+        ]}]),
+}
 PAGES = {
     "my-tasks": ("My tasks", ["Team", "Managers"], [
         {"componentId": "RichText", "content": "<h1>My tasks</h1><p>Hello {{ user.first_name }} "
@@ -48,9 +62,12 @@ PAGES = {
     "team-overview": ("Team overview", ["Managers"], [
         {"componentId": "RichText", "content": "<h1>Team overview</h1><p>Every task and who owns it "
          "(managers only).</p>"},
+        {"componentId": "Button", "text": "How we work", "type": "basic", "onClick": {"modal": "Team guidelines"}},
         {"componentId": "Table", "label": "All tasks", "spreadsheet": TASKS, "showSearch": True,
          "showCreate": False, "resultsPerPage": 10, "onRecordClick": "none",
          "columns": TASK_COLUMNS + [{"key": "Owner", "label": "Owner"}]},
+        {"custom_block": "Task card", "label": "Task cards", "spreadsheet": TASKS, "resultsPerPage": 6,
+         "showSearch": False, "showCreate": False},
     ]),
 }
 
@@ -64,6 +81,14 @@ if __name__ == "__main__":
     dry = "--yes" not in sys.argv
     show("user fields", f.set_user_fields(A, [{"name": "Team", "type": "Select", "options": TEAMS,
                                                 "editableByUser": False, "includeInSignup": False}], dry_run=dry))
+    have_cb = {c["name"]: c for c in f.list_custom_blocks(A)}
+    for name, (kind, desc, layout) in CUSTOM_BLOCKS.items():
+        if name in have_cb:
+            show(f"custom block {name}", f.update_custom_block(A, name, layout=layout, dry_run=dry))
+        elif dry:
+            print(f"would create custom block {name} ({kind})")
+        else:
+            show(f"custom block {name}", f.create_custom_block(A, name, layout=layout, kind=kind, description=desc))
     existing = {p.get("route"): p["id"] for p in f.pages(A)}
     for route, (name, _, _) in PAGES.items():
         if route not in existing:
@@ -71,8 +96,8 @@ if __name__ == "__main__":
                 print(f"would create page {route}")
                 continue
             existing[route] = f.create_page(A, name, route)["id"]
-    if dry and not all(r in existing for r in PAGES):
-        print("(pages and groups need the pages first: run with --yes)")
+    if dry and (not all(r in existing for r in PAGES) or not all(n in have_cb for n in CUSTOM_BLOCKS)):
+        print("(pages and groups need the pages and custom blocks first: run with --yes)")
         sys.exit(0)
     show("groups", f.set_user_groups(A, GROUPS, dry_run=dry))
     for route, (name, groups, layout) in PAGES.items():

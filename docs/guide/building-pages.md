@@ -34,6 +34,7 @@ Frontly().compose_page(app_id, page_id, [
 | a block dict | one block (any `componentId` from the [catalog](../blocks/README.md)) |
 | `{"row": [...]}` | blocks side by side; they share the width, and stay on one line |
 | `{"column": [...]}` | blocks stacked inside a column (useful inside a row) |
+| `{"custom_block": "<name or id>", ...}` | a reusable or repeating [custom block](#custom-blocks) |
 
 **Actions.** `onClick`, `onRecordClick` and `onSubmit` take one step or a list of steps:
 
@@ -44,7 +45,10 @@ Frontly().compose_page(app_id, page_id, [
 | `{"notify": "Saved", "error": false}` | show a message |
 | `{"refresh": [block ids]}` | reload blocks |
 | `{"logout": true}` | sign the user out |
+| `{"modal": "<custom block name or id>"}` / `{"close_modal": true}` | open a standard custom block in a modal / close it |
 | any full step with `"type"` | e.g. a `GOOGLE` row create or a `WEBHOOK` call ([action steps](../blocks/README.md)) |
+
+Any step can add `"run_if"` ([conditions](conditions.md)).
 
 ## Block shorthands
 
@@ -59,6 +63,29 @@ Frontly().compose_page(app_id, page_id, [
 - `columns` (Table) and `fields` (Form, InfoList) show only the listed fields, in that order, and hide every other
   column, relation columns included.
 - `filters` becomes the block's hidden filters.
+- `show_if` and `permissions` set display conditions and record permissions
+  ([Conditions and record permissions](conditions.md)).
+
+## Custom blocks
+
+A custom block is a group of blocks saved once and used in several places. Its kind is chosen at creation and
+cannot change:
+
+| Kind | Used as | Example on the demo (*Team overview*) |
+|---|---|---|
+| `standard` | the content of a modal (`{"modal": "<name>"}` step); the editor can also copy it into a page as a template | "Team guidelines", opened by the *How we work* button |
+| `reusable` | a block on any page, `{"custom_block": "<name>"}`; editing it changes every page | – |
+| `repeating` | a block drawn once per record of a data source; its texts use `{{ record.<column> }}` | "Task card": `{"custom_block": "Task card", "spreadsheet": <Tasks>, "resultsPerPage": 6}` |
+
+```text
+create_custom_block("Task card", kind="repeating", layout=[{"column": [
+    {"componentId": "Text", "text": "{{ record.Task }}", "fontSize": 16, "fontWeight": 600},
+    {"componentId": "Text", "text": "{{ record.Owner }} · {{ record.Status }} · due {{ record.Due }}"}]}])
+```
+
+The layout uses the same format as `compose_page`. `update_custom_block` replaces the content or renames it;
+`list_custom_blocks` shows each block's kind and the pages that use it; `delete_custom_block` is refused while a
+page uses it. Inputs of reusable blocks (`{{ input.x }}`) are not covered by the tools yet: set them in the editor.
 
 ## Layout rules learned the hard way
 

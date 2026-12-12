@@ -129,3 +129,22 @@ Fields" `y0r`, `GET_ALL` call), help A/8022597, A/9948879.
 - One `/config/` read timed out (60 s) before a refresh; nothing was written; the retry worked. The CLI now reports
   network errors in one line.
 - Tests: 47 pass.
+
+## 2026-12-12 — Phase 11.4: custom blocks
+
+Sources: editor bundle (save-as-custom-block dialog, Settings › Custom Blocks, the block picker that places
+`{componentId: "Custom", customBlock}`, the MODAL step runner, `saveCustomBlockChanges`), help A/9302501, A/9341549.
+
+- `POST /custom_blocks/ {config: {name: "Team guidelines", reusable: false, repeating: false, blocks, actions}}` →
+  id 9960; `{name: "Task card", reusable: true, repeating: true, ...}` → id 9961. Blocks built from a compact layout
+  (Column + Texts with `{{ record.Task }}` ...), validated first.
+- `POST /page/` team-overview (via `tools/pages/demo_users.py`): Button with a MODAL step `{blockId: 9960}` and
+  `{componentId: "Custom", customBlock: 9961, spreadsheet: Tasks, resultsPerPage: 6}`.
+- `check_page --as-user` (Omar moved to Managers, then back to Team), desktop + phone, no JS errors: the cards show
+  "Lucas · In progress · due 2026-12-18" (one per task); pressing *How we work* shows the modal text.
+- `PATCH /custom_blocks/9961/` (new description) → `{}`, read back in the config. `delete_custom_block "Task card"`
+  was refused by the tool because team-overview uses it (nothing sent).
+- Not covered: inputs of reusable custom blocks (`{{ input.x }}`, the key format is not clear in the bundle) and
+  custom detail views (`recordClickAction: "custom"`, which uses blocks with `parent: <list block>`, not custom
+  blocks).
+- Tests: 48 pass.
